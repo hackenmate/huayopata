@@ -26,6 +26,8 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('heading',{name:'Huayopata',exact:true}).waitFor();
    await page.waitForFunction(()=>document.querySelector('.vista h1').style.opacity==='');
    assert.equal(await page.locator('.vista-bg.lit').count(),1);
+   await page.getByRole('button',{name:'Reintentar video de fondo'}).waitFor({timeout:20000});
+   assert.equal(await page.locator('.vista-bg.lit').evaluate(e=>getComputedStyle(e).opacity),'1');
    const links=page.getByRole('navigation',{name:'Cambiar paisaje'});
    await links.getByRole('link',{name:'Té de Huyro'}).click();
    await page.getByRole('heading',{name:'Té de Huyro',exact:true}).waitFor();
@@ -40,10 +42,11 @@ const server=http.createServer((req,res)=>{
    await page.waitForFunction(()=>document.querySelector('[data-landscape="community"]').style.opacity==='');
    assert.equal(await page.locator('.vista-bg.lit').getAttribute('data-landscape'),'community');
    await page.emulateMedia({reducedMotion:'reduce'});
-   await links.getByRole('link',{name:'Abra Málaga',exact:true}).click();
+   await links.getByRole('link',{name:'Huayopata',exact:true}).click();
    await page.getByRole('heading',{name:'Huayopata',exact:true}).waitFor();
    assert.equal(await page.locator('.vista-bg.lit').evaluate(e=>getComputedStyle(e).opacity),'1');
    assert.equal(await page.locator('.vista h1').evaluate(e=>e.style.opacity),'');
+   assert.equal(await page.locator('.valley-motion').count(),0,'reduced motion must not load a film');
    await page.goto(base+'#catalogo');
    await page.getByRole('heading',{name:'Catálogo del valle'}).waitFor();
    assert.equal(await page.getByText('19 fichas',{exact:true}).count(),1);

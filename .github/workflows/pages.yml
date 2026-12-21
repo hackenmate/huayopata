@@ -57,6 +57,27 @@ jobs:
         with:
           path: source/dist
 
+  verify-media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: source
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+        env:
+          BASE_PATH: /huayopata/
+      - run: npx playwright install --with-deps chromium
+      - name: Comprobar videos públicos y alternativas
+        run: npm run test:videos
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
