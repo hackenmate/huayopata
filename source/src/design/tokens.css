@@ -1,0 +1,28 @@
+/* Huayopata visual foundations. Semantic tokens; legacy aliases preserve existing modules. */
+:root{
+ --hv-color-forest:#092d25;
+ --hv-color-valley:#0b4a3a;
+ --hv-color-leaf:#426b45;
+ --hv-color-paper:#f2eee5;
+ --hv-color-mist:#dde7df;
+ --hv-color-sun:#d7f36b; /* legible cinematic utility accent */
+ --hv-color-earth:#6b4934;
+ --hv-color-night:#031a16;
+ --hv-color-gold:#e5c37e;
+ --hv-color-clay:#87513b;
+ --hv-color-clay-dark:#70422f;
+ --hv-color-surface:#faf7ef;
+ --hv-color-line:#d2d8c4;
+ --hv-color-ink:#123c30;
+ --hv-font-body:Inter,ui-sans-serif,system-ui,sans-serif;
+ --hv-font-editorial:Georgia,'Times New Roman',serif;
+ --hv-space-xs:8px;--hv-space-sm:16px;--hv-space-md:28px;--hv-space-lg:48px;--hv-space-xl:80px;
+ --hv-radius-card:12px;--hv-radius-control:999px;
+ --hv-target-min:44px;--hv-motion-fast:180ms;--hv-motion-standard:250ms;
+ --hv-shadow-card:0 14px 35px #173d3117;
+ --hv-forest:var(--hv-color-forest);--hv-valley:var(--hv-color-valley);
+ --hv-leaf:var(--hv-color-leaf);--hv-paper:var(--hv-color-paper);--hv-mist:var(--hv-color-mist);
+ --hv-sun:var(--hv-color-sun);--hv-earth:var(--hv-color-earth);--hv-night:var(--hv-color-night);
+ --hv-clay:var(--hv-color-clay);--hv-clay-dark:var(--hv-color-clay-dark);
+ --hv-harvest:var(--hv-color-gold);--hv-cloud-paper:var(--hv-color-paper);
+}

@@ -1,0 +1,48 @@
+/* Unified Huayopata navigation across public pages */
+.hv-global-nav{position:fixed;inset:0 0 auto;z-index:90;display:grid;grid-template-columns:minmax(190px,1fr) auto minmax(190px,1fr);align-items:center;gap:20px;min-height:72px;padding:11px clamp(18px,3vw,48px);background:rgba(3,26,22,.94);border-bottom:1px solid #ffffff24;backdrop-filter:blur(14px);color:var(--hv-color-paper);font-family:Inter,system-ui,sans-serif;letter-spacing:0}
+.hv-global-nav *{box-sizing:border-box}.hv-global-nav a{color:inherit;text-decoration:none}.hv-global-nav .hv-brand{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800;letter-spacing:.08em;white-space:nowrap}.hv-global-nav .hv-official-shield{width:34px;height:34px;object-fit:contain}
+.hv-global-links{display:flex;align-items:center;gap:clamp(13px,1.7vw,27px)}.hv-global-links a{display:inline-flex;align-items:center;min-height:44px;border-bottom:2px solid transparent;font-size:13px;font-weight:650;white-space:nowrap}.hv-global-links a:hover,.hv-global-links a[aria-current=page]{border-bottom-color:var(--hv-color-sun);color:var(--hv-color-sun)}
+.hv-global-cta{justify-self:end;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:11px 19px;border-radius:999px;background:var(--hv-color-sun);color:var(--hv-color-forest)!important;font-size:13px;font-weight:750;white-space:nowrap}.hv-global-cta:hover{background:var(--hv-color-paper)}
+.hv-global-menu{display:none;position:relative}.hv-global-menu summary{display:flex;align-items:center;gap:12px;min-height:44px;list-style:none;cursor:pointer;font-size:13px;font-weight:700}.hv-global-menu summary::-webkit-details-marker{display:none}.hv-global-menu summary span{font-size:21px}.hv-global-menu[open] summary span{transform:rotate(45deg)}
+.hv-global-nav :is(a,summary):focus-visible{outline:3px solid var(--hv-color-sun);outline-offset:4px}
+.hv-global-sub{display:flex;flex-direction:column;border-top:1px solid #ffffff35;padding-top:10px;margin-top:10px}.hv-global-sub small{padding:10px 0;color:var(--hv-color-sun);font-size:10px;letter-spacing:.14em}
+@media(max-width:1100px){.hv-global-nav{gap:12px}.hv-global-links{gap:12px}.hv-global-links a{font-size:12px}.hv-global-cta{font-size:12px;padding-inline:12px}}
+@media(max-width:850px){.hv-global-nav{grid-template-columns:1fr auto;min-height:64px;padding:10px 17px}.hv-global-links,.hv-global-cta{display:none}.hv-global-menu{display:block}.hv-global-menu>nav{position:absolute;top:54px;right:0;display:flex;flex-direction:column;max-height:calc(100svh - 78px);overflow-y:auto;width:min(345px,calc(100vw - 30px));padding:14px 22px 22px;background:#103b30;border:1px solid #759382;border-radius:12px;box-shadow:0 20px 45px #0005}.hv-global-menu>nav>a,.hv-global-sub a{display:flex;align-items:center;min-height:46px;padding:12px 0;border-bottom:1px solid #ffffff25;font-size:14px;font-weight:650}.hv-global-sub a:last-child{border-bottom:0}}
+
+/* Defeat legacy homepage navigation selectors without changing page content */
+@media(max-width:850px){.hv-global-nav .hv-global-menu{display:block}.hv-global-nav .hv-global-menu>nav{display:flex;flex-direction:column}.hv-global-nav .hv-global-links{display:none}}
+
+/* Identical destinations and location cues on both navigation surfaces. */
+.hv-global-links .hv-nav-item{display:flex;align-items:center;position:relative}
+.hv-global-links a[aria-current],.hv-global-menu a[aria-current],.hv-story-menu a[aria-current]{color:var(--hv-sun,var(--hv-color-sun));border-bottom-color:currentColor}
+.hv-story-menu{position:relative}
+.hv-story-menu summary{display:grid;place-items:center;width:44px;min-height:44px;cursor:pointer;list-style:none;border-radius:50%;font-size:18px}
+.hv-story-menu summary::-webkit-details-marker{display:none}
+.hv-story-menu summary:hover,.hv-story-menu[open] summary{background:#ffffff15;color:var(--hv-color-sun)}
+.hv-global-nav .hv-story-menu>nav{position:absolute;top:52px;left:-90px;width:245px;padding:18px 22px;display:flex;flex-direction:column;gap:0;background:#103b30;border:1px solid #759382;border-radius:12px;box-shadow:0 20px 45px #0005}
+.hv-story-menu small{color:var(--hv-color-sun);font-size:10px;letter-spacing:.14em;margin-bottom:10px}
+.hv-story-menu nav a{min-height:44px;border-bottom:1px solid #ffffff25}
+.hv-global-nav :is(a,summary){transition:background .18s,color .18s,border-color .18s}
+@media(min-width:851px) and (max-width:1150px){.hv-global-nav{grid-template-columns:auto 1fr auto;gap:14px;padding-inline:18px}.hv-global-links{justify-content:center;gap:9px}.hv-global-nav .hv-brand{font-size:10px;gap:8px}}
+@media(prefers-reduced-motion:reduce){.hv-global-nav :is(a,summary){transition:none}}
+
+.hv-global-nav .hv-global-links{gap:clamp(13px,1.7vw,27px)}
+@media(min-width:851px) and (max-width:1150px){.hv-global-nav .hv-global-links{gap:9px}}
+
+/* Descubre: flecha precisa y entrada secuencial de las historias. */
+.hv-story-menu .hv-discovery-chevron{display:block;transition:transform 240ms cubic-bezier(.2,.8,.2,1)}
+.hv-story-menu[open] .hv-discovery-chevron{transform:rotate(180deg)}
+.hv-global-nav .hv-story-menu>nav{transform-origin:top center;animation:hv-discovery-panel 240ms ease-out both}
+.hv-story-menu[open] nav>a{animation:hv-discovery-item 300ms cubic-bezier(.2,.8,.2,1) both}
+.hv-story-menu[open] nav>a:nth-of-type(2){animation-delay:45ms}
+.hv-story-menu[open] nav>a:nth-of-type(3){animation-delay:90ms}
+.hv-story-menu[open] nav>a:nth-of-type(4){animation-delay:135ms}
+.hv-story-menu[open] nav>a:nth-of-type(5){animation-delay:180ms}
+.hv-mobile-group[open] .hv-global-sub>a{animation:hv-discovery-item 300ms ease-out both}
+.hv-mobile-group[open] .hv-global-sub>a:nth-child(2){animation-delay:45ms}
+.hv-mobile-group[open] .hv-global-sub>a:nth-child(3){animation-delay:90ms}
+.hv-mobile-group[open] .hv-global-sub>a:nth-child(4){animation-delay:135ms}
+.hv-mobile-group[open] .hv-global-sub>a:nth-child(5){animation-delay:180ms}
+@keyframes hv-discovery-panel{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hv-discovery-item{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.hv-story-menu .hv-discovery-chevron{transition:none}.hv-global-nav .hv-story-menu>nav,.hv-story-menu[open] nav>a,.hv-mobile-group[open] .hv-global-sub>a{animation:none}}

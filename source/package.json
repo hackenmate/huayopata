@@ -1,0 +1,40 @@
+{
+  "name": "huayopata-viva",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build && node scripts/static-routes.mjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "seed": "node scripts/seed.mjs",
+    "test:calendar": "node tests/calendar.mjs",
+    "test:architecture": "node tests/architecture.mjs",
+    "test": "npm run test:calendar && npm run test:architecture",
+    "test:smoke": "node tests/phase-one-browser.cjs",
+    "audit:security": "npm audit --audit-level=high",
+    "test:browser": "npm run test:smoke && node tests/calendar-browser.cjs"
+  },
+  "dependencies": {
+    "leaflet": "1.9.4",
+    "leaflet.markercluster": "1.5.3",
+    "lucide-react": "1.23.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/leaflet": "1.9.22",
+    "@types/leaflet.markercluster": "1.5.6",
+    "@types/node": "26.1.0",
+    "@types/react": "19.2.15",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.0",
+    "playwright": "1.66.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.4"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

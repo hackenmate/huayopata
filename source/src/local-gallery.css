@@ -1,0 +1,80 @@
+/* Authentic territorial gallery, with documented source instead of stand-in stock photos */
+.hv-local-gallery{padding:clamp(70px,9vw,125px) 7%;background:#f1e8ce;color:#123c30}
+.hv-gallery-heading{display:grid;grid-template-columns:1fr 3fr;gap:15px 5vw;margin-bottom:40px}
+.hv-gallery-heading>span{font-size:11px;font-weight:800;letter-spacing:.17em;color:#87513b;padding-top:12px}
+.hv-gallery-heading h2{font:400 clamp(42px,5.5vw,78px)/1.03 Georgia,serif;letter-spacing:-.045em}
+.hv-gallery-heading p{grid-column:2;font-size:17px;line-height:1.65;max-width:690px}
+.hv-gallery-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.hv-gallery-feature{margin:0;position:relative;min-height:590px;background:#173c30;overflow:hidden;border-radius:12px;color:#f4f0d8;isolation:isolate}
+.hv-gallery-feature>button{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden;text-align:left;cursor:zoom-in}
+.hv-gallery-feature>button:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,#071c19e8);pointer-events:none}
+.hv-gallery-feature img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.hv-gallery-feature button:hover img{transform:scale(1.025)}
+.hv-gallery-expand{position:absolute;right:23px;top:22px;background:#082b23dd;border:1px solid #ffffff80;border-radius:999px;color:white;display:flex;gap:9px;align-items:center;font-size:12px;padding:10px 15px;z-index:1}
+.hv-gallery-feature figcaption{position:absolute;inset:auto 0 0;padding:35px;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.hv-gallery-feature figcaption>span{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:.12em;color:#d7f36b}
+.hv-gallery-feature strong{font:400 clamp(31px,3.6vw,54px)/1.05 Georgia,serif;max-width:540px}
+.hv-gallery-feature small{font-size:11px;line-height:1.45;color:#e3e7d9}
+.hv-gallery-feature figcaption>a{pointer-events:auto;color:#f4f0d8;display:inline-flex;gap:9px;align-items:center;border-bottom:1px solid #d7f36b;padding:9px 0;font-size:13px;font-weight:750}
+.hv-gallery-side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.hv-gallery-side article{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(25px,3vw,42px);background:#e0e5ce;border-radius:12px}
+.hv-gallery-side article:last-child{background:#d0decd}
+.hv-gallery-side article>span{font-size:11px;font-weight:800;letter-spacing:.17em;color:#6a4e36}
+.hv-gallery-side h3{font:400 clamp(27px,2.6vw,42px)/1.11 Georgia,serif;margin:18px 0}
+.hv-gallery-side p{font-size:14px;line-height:1.65;margin-bottom:20px}
+.hv-gallery-side a{display:inline-flex;gap:8px;align-items:center;border-bottom:1px solid #69886f;padding:8px 0;font-size:13px;font-weight:750}
+.hv-gallery-credit{margin-top:16px;font-size:11px;color:#536456;line-height:1.6}.hv-gallery-credit a{text-decoration:underline}
+.hv-gallery-lightbox{position:fixed;z-index:500;inset:0;background:#051a16ee;color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:60px 20px 20px}.hv-gallery-lightbox>button{position:absolute;right:25px;top:18px;background:#d7f36b;color:#062f26;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:800}.hv-gallery-lightbox img{max-width:100%;max-height:76vh;object-fit:contain}.hv-gallery-lightbox p{font-size:12px}
+.hv-local-gallery :is(a,button):focus-visible{outline:3px solid #a75d37;outline-offset:4px}
+@media(max-width:800px){.hv-local-gallery{padding:75px 6%}.hv-gallery-heading{display:block}.hv-gallery-heading>span{display:block;margin-bottom:20px}.hv-gallery-heading p{margin-top:20px;font-size:15px}.hv-gallery-grid{grid-template-columns:1fr}.hv-gallery-feature{min-height:500px}.hv-gallery-side{grid-template-columns:1fr 1fr;grid-template-rows:auto}.hv-gallery-side article{padding:26px}}
+@media(max-width:550px){.hv-gallery-feature{min-height:460px}.hv-gallery-feature figcaption{padding:24px}.hv-gallery-side{grid-template-columns:1fr}.hv-gallery-feature strong{font-size:35px}}
+@media(prefers-reduced-motion:reduce){.hv-gallery-feature img{transition:none}.hv-gallery-feature button:hover img{transform:none}}
+
+/* Native modal keeps focus inside the photograph and returns it on close. */
+.hv-gallery-feature picture{display:block;width:100%;height:100%}
+.hv-gallery-lightbox{width:100vw;height:100svh;max-width:none;max-height:none;border:0;margin:0;background:#051a16;color:#f4f0d8;overflow:auto;box-sizing:border-box}
+.hv-gallery-lightbox:not([open]){display:none}
+.hv-gallery-lightbox::backdrop{background:#051a16f5}
+.hv-gallery-lightbox figure{margin:0;max-width:1100px;text-align:center}
+.hv-gallery-lightbox figcaption{font:12px/1.7 Inter,system-ui,sans-serif;margin-top:16px}
+.hv-gallery-lightbox a{text-decoration:underline;text-underline-offset:4px;display:inline-block;padding-block:8px}
+.hv-gallery-lightbox :is(a,button):focus-visible{outline-color:#d7f36b}
+.hv-gallery-unavailable{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;min-height:250px;padding:35px;color:#f4f0d8;background:#173c30;text-align:center;font:14px/1.6 Inter,system-ui,sans-serif}
+.hv-gallery-unavailable strong{font:34px Georgia,serif}
+.hv-gallery-unavailable button{min-height:44px;padding:10px 18px;border:1px solid #d7f36b;border-radius:999px;background:#d7f36b;color:#062f26}
+.hv-gallery-side a,.hv-gallery-feature figcaption>a{min-height:44px}
+
+/* A territorial opening with one documentary photograph and a quiet story index. */
+.hv-site .hv-discovery .hv-local-gallery{padding:clamp(90px,11vw,170px) 7% 55px;overflow:visible}
+.hv-site .hv-discovery .hv-territory-spread{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:7vw}
+.hv-site .hv-discovery .hv-territory-copy{display:block;margin:0;padding:35px 0}
+.hv-territory-copy>span{display:block;margin-bottom:30px}
+.hv-territory-copy h2{font-size:clamp(42px,5.2vw,78px);line-height:1.04;letter-spacing:-.035em}
+.hv-territory-copy h2 em{font-weight:400;color:#6f6747}
+.hv-territory-copy>p{margin-top:28px;max-width:34ch;font-size:17px;line-height:1.7}
+.hv-territory-note{border-left:1px solid #a28860;padding-left:22px;margin-top:50px;max-width:34ch}
+.hv-territory-note>span{font-size:10px;letter-spacing:.14em;color:#87513b}
+.hv-territory-note>p{font-size:13px;line-height:1.65;margin-top:12px}
+.hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{min-height:630px;margin-top:-40px;border-radius:3px}
+.hv-site .hv-discovery .hv-story-index{display:grid;grid-template-columns:1fr 2fr;grid-template-rows:auto;gap:7vw;margin-top:95px;padding-top:40px;border-top:1px solid #a6b39c;background:transparent}
+.hv-story-index>div>span{font-size:10px;letter-spacing:.16em;color:#87513b}
+.hv-story-index h3{font-size:clamp(32px,3.5vw,48px);margin:15px 0}
+.hv-site .hv-discovery .hv-story-index.hv-gallery-side nav{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card{min-height:94px;padding:18px 0;border:0;border-radius:0;background:transparent;border-bottom:1px solid #a6b39c}
+.hv-story-index.hv-gallery-side .hv-discovery-card:last-child{grid-column:auto}
+.hv-site .hv-discovery .hv-gallery-credit{max-width:800px;margin-top:35px}
+@media(max-width:800px){
+ .hv-site .hv-discovery .hv-local-gallery{padding:85px 6% 35px}
+ .hv-site .hv-discovery .hv-territory-spread{grid-template-columns:1fr;gap:45px}
+ .hv-site .hv-discovery .hv-territory-copy{padding:0}
+ .hv-territory-copy>p{max-width:40ch;font-size:16px}
+ .hv-territory-note{margin-top:30px}
+ .hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{margin:0 -2vw;min-height:520px}
+ .hv-site .hv-discovery .hv-story-index{grid-template-columns:1fr;margin-top:60px;gap:25px}
+ .hv-site .hv-discovery .hv-story-index.hv-gallery-side nav{gap:0 24px}
+}
+@media(max-width:450px){
+ .hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{min-height:440px}
+ .hv-site .hv-discovery .hv-story-index.hv-gallery-side nav{grid-template-columns:1fr}
+ .hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card{min-height:84px}
+}

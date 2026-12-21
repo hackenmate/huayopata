@@ -1,0 +1,15 @@
+HUAYOPATA VIVA — Vista previa de la fase 3
+
+1. Extrae TODOS los archivos del ZIP a una carpeta.
+2. En Windows, haz doble clic en Abrir_Huayopata.cmd.
+3. Se abrirá el navegador. Si no se abre, copia la dirección http://127.0.0.1:... que muestra la consola.
+4. Mantén la consola abierta mientras navegas. Ciérrala al terminar.
+
+No requiere compilar, npm install ni permisos de administrador.
+El lanzador utiliza Node.js si está instalado; de lo contrario, Windows PowerShell.
+En macOS/Linux con Node.js: node preview-server.cjs (copia la URL impresa al navegador).
+No abras dist/index.html directamente: las rutas y los módulos necesitan servidor HTTP.
+
+La copia incluye el sitio compilado de la fase 3 y sus archivos locales.
+Algunos datos, mapas y medios externos dependen de Internet y de los servicios originales.
+No publica nada ni modifica GitHub. El servidor escucha únicamente en tu propio equipo.

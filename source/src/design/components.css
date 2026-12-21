@@ -1,0 +1,31 @@
+/* Shared primitive styles: retain the existing layout and interaction contracts. */
+.hv-route-loading{
+ display:grid;place-items:center;min-height:100dvh;
+ padding:var(--hv-space-md);background:var(--hv-color-forest);
+ color:var(--hv-color-paper);font:500 1rem/1.6 var(--hv-font-body);
+}
+.hv-site,.hv-story-page,.cal-site{font-family:var(--hv-font-body)}
+.hv-global-nav{color:var(--hv-color-paper)}
+.hv-global-nav :is(a,summary):focus-visible{
+ outline:3px solid var(--hv-color-gold);outline-offset:4px;
+}
+.hv-journeys-tabs button,.cal-view button,.cal-button{
+ min-height:var(--hv-target-min);
+ transition-duration:var(--hv-motion-fast);
+}
+.hv-journey-panel,.cal-card{border-radius:var(--hv-radius-card)}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .hv-journeys-tabs button,.cal-view button,.cal-button{transition:none}
+}
+@media(forced-colors:active){
+ .hv-global-nav :is(a,summary):focus-visible{outline:2px solid Highlight}
+}
+.hv-route-loading>div{display:grid;gap:var(--hv-space-sm);max-width:36rem}
+.hv-route-loading h1{font:400 clamp(1.8rem,4vw,3rem)/1.15 var(--hv-font-editorial)}
+.hv-route-loading button,.hv-route-loading a{
+ min-height:var(--hv-target-min);display:flex;align-items:center;justify-content:center;
+ padding:0 var(--hv-space-sm);border:1px solid var(--hv-color-gold);
+ border-radius:var(--hv-radius-control);
+}
+.hv-route-loading button{background:var(--hv-color-gold);color:var(--hv-color-ink)}

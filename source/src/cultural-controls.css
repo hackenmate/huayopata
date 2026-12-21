@@ -1,0 +1,386 @@
+/* Surfaces for tourist tasks; scope excludes the provisional route explorer. */
+.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card{transition:transform .2s,background .2s,box-shadow .2s}
+.hv-topic-emblem{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;background:#e2ead8;color:#386346;border-radius:16px 16px 16px 5px}
+.hv-discovery-card:nth-child(3) .hv-topic-emblem{background:#efdfcf;color:#754a32}.hv-discovery-card:nth-child(4) .hv-topic-emblem{background:#eadfbd;color:#79613a}.hv-discovery-card:nth-child(5) .hv-topic-emblem{background:#dbebe5;color:#25685d}
+.hv-topic-label{flex:1;min-width:0}.hv-discovery-card>.hv-topic-label strong{font-family:Georgia,serif;font-size:24px;font-weight:400}.hv-site .hv-story-index .hv-discovery-card>svg{padding:8px;width:36px;height:36px;border-radius:50%;background:#e9eddf;color:#244d43}
+.hv-site .hv-planning-unified .hv-planning-panel{margin:0 0 16px}
+.hv-site .hv-planning-unified .hv-planning-panel>summary{transition:background .18s,box-shadow .18s}
+.hv-site .hv-planning-unified .hv-planning-panel[open]>summary{box-shadow:inset 4px 0 0 #66824b}
+.hv-site .hv-planning-unified .hv-planning-panel>summary:active{background:#dce6d0;box-shadow:inset 0 2px 6px #244d4320}
+.hv-site .hv-planning-unified .hv-planning-panel>summary:focus-visible{outline-offset:-4px}
+.hv-site .hv-landscape-reading{padding:0 22px;border:1px solid #bccbb4;border-radius:16px;background:#e6ecdc;box-shadow:0 3px 0 #d0dac5}
+.hv-site .hv-landscape-reading>summary{min-height:64px}
+.hv-site .hv-valley-actions a:last-child{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;min-height:48px;border:1px solid #f4f0d870;border-radius:14px;background:#123c30e6;color:#f4f0d8;box-shadow:inset 0 1px 0 #ffffff25}
+.hv-arrival-grid a,.hv-nature-grid article>a,.hv-story-page .hv-altitude a,.hv-story-page .hv-festival>a,.cal-site .cal-info-card .cal-editorial-link{display:inline-flex;align-items:center;gap:10px;min-height:46px;max-width:100%;padding:11px 16px;border:1px solid #a7b69a;border-radius:12px;background:#eef2e5;color:#173f33;font-size:13px;line-height:1.5;font-weight:600;text-decoration:none;box-shadow:0 2px 0 #bdcbb0;transition:transform .18s,background .18s,box-shadow .18s}
+.hv-story-page .hv-process-tabs button,.hv-story-page .hv-process-next{min-height:44px;border-radius:12px;transition:transform .18s,box-shadow .18s,background .18s}
+@media(hover:hover){.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card:hover{transform:translateY(-2px);background:#f0f2e5;box-shadow:0 4px 0 #c4d0b8,0 10px 20px #163f3410}.hv-site .hv-planning-unified .hv-planning-panel>summary:hover{background:#edf1e4}.hv-arrival-grid a:hover,.hv-nature-grid article>a:hover,.hv-story-page .hv-altitude a:hover,.hv-story-page .hv-festival>a:hover,.cal-site .cal-info-card .cal-editorial-link:hover{background:#dfe9d3;transform:translateY(-1px)}}
+.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card:active{transform:translateY(2px);box-shadow:inset 0 2px 5px #163f3418}
+.hv-arrival-grid a:active,.hv-nature-grid article>a:active,.hv-story-page .hv-process-tabs button:active,.hv-story-page .hv-process-next:active,.hv-site .hv-valley-actions a:active,.cal-site .cal-info-card .cal-editorial-link:active{transform:scale(.97)}
+@media(max-width:600px){.hv-site .hv-planning-unified .hv-planning-panel>summary{padding:18px 12px;gap:9px}.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card{padding:15px 12px;gap:12px}.hv-topic-emblem{flex-basis:42px;width:42px;height:42px}.hv-discovery-card>.hv-topic-label strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card,.hv-arrival-grid a,.hv-nature-grid article>a,.hv-story-page .hv-altitude a,.hv-story-page .hv-festival>a,.hv-story-page .hv-process-tabs button,.hv-story-page .hv-process-next,.cal-site .cal-info-card .cal-editorial-link{transition:none!important;transform:none!important}}
+
+/* Full editorial finish. Explicit module scopes preserve the provisional routes. */
+.hv-site .hv-discovery .hv-local-gallery{padding-top:clamp(72px,8vw,120px)}
+.hv-site .hv-discovery .hv-territory-copy h2{font-size:clamp(38px,4.7vw,68px);letter-spacing:-.045em;line-height:1.09}
+.hv-site .hv-discovery .hv-territory-copy h2 em{color:#62714d}
+.hv-site .hv-discovery .hv-territory-copy>p{max-width:37ch;font-size:16px;line-height:1.8;color:#405b4c}
+.hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{margin-top:0;border:0}
+.hv-site .hv-gallery-feature strong{font-size:clamp(30px,3.2vw,46px);line-height:1.12}
+.hv-site .hv-gallery-feature figcaption{padding:32px 32px 42px}
+.hv-site .hv-gallery-expand{border-radius:12px;background:#143d30ed;min-height:44px}
+.hv-site .hv-territorial-archive{padding-top:35px;border-top:1px solid #cdd2bd}
+.hv-site .hv-territorial-archive header{max-width:620px;margin-bottom:32px}
+.hv-site .hv-territorial-archive header p{font-size:15px;color:#4e6351}
+.hv-site .hv-territorial-photos{gap:24px}
+.hv-site .hv-territorial-photos figure{overflow:hidden}
+.hv-site .hv-territorial-photos button{border-radius:0;background:#e8eadd}
+.hv-site .hv-territorial-photos h4{font-size:29px}
+.hv-site .hv-territorial-photos small{color:#87513b;font-weight:700}
+.hv-site .hv-territorial-photos a{display:inline-flex;align-items:center;min-height:44px;color:#48604b}
+.hv-site .hv-discovery .hv-story-index{margin-top:64px;padding-top:40px;gap:4vw}
+.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card{border-color:#dce0d2}
+.hv-site .hv-discovery .hv-story-index .hv-topic-label small{color:#53634f;font-size:12px}
+.hv-site .hv-discovery .hv-gallery-credit,.hv-site .hv-archive-license{color:#5a6656;font-size:11px;line-height:1.8}
+
+/* Dates and cultural information share the same paper, ink and rhythm. */
+.hv-site .cal-upcoming{background:#f8f4e9;padding:clamp(64px,8vw,110px) 7%}
+.hv-site .cal-upcoming .hv-event-edition{border-radius:20px;min-height:320px;padding:32px;background:#e8eddd;border:1px solid #cad4bc;box-shadow:0 6px 0 #dce3d0}
+.hv-site .cal-upcoming .hv-event-edition:nth-child(2){background:#f0e4d1;border-color:#dfcdb1;box-shadow:0 6px 0 #e6d7bd}
+.hv-site .cal-upcoming .hv-event-edition>time{margin-bottom:28px;padding-bottom:25px;border-bottom:1px solid #6b805940}
+.hv-site .cal-upcoming .hv-event-edition h3{font-size:clamp(28px,3vw,42px);max-width:22ch;line-height:1.15}
+.hv-site .cal-upcoming .hv-event-edition .hv-event-arrow{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid #7a856355}
+.cal-site .cal-shell{max-width:1320px;margin-inline:auto}
+.cal-site :is(.cal-card,.cal-info-card,.cal-schools,.cal-program-pending){border-radius:18px;border:1px solid #d9ddcd;box-shadow:0 8px 24px #153d3008}
+.cal-site .cal-card{background:#fffdf6;overflow:hidden}
+.cal-site .cal-card-image{border-radius:0}
+.cal-site .cal-card-copy{padding:26px}
+.cal-site .cal-card-copy h3{line-height:1.16;letter-spacing:-.025em}
+.cal-site .cal-filters{padding:24px;background:#e9eddf;border:1px solid #d2dac6;border-radius:18px}
+.cal-site .cal-filters select,.cal-site .cal-month-nav select{background:#fffdf7;border:1px solid #adb99d;border-radius:10px;padding:12px;color:#163e30;max-width:100%}
+.cal-site .cal-month-grid{border-radius:16px;overflow:hidden;border:1px solid #d2dac6}
+.cal-site .cal-day{border-radius:0;background:#fffdf7}
+.cal-site .cal-day-selected{background:#183f32;color:#fffdf5}
+.cal-site .cal-agenda-item{border-radius:12px;padding-inline:18px;margin-bottom:8px;background:#fffdf580}
+.cal-site .cal-empty,.cal-site .cal-photo-pending{border-radius:16px;padding:28px;line-height:1.7}
+.cal-site .cal-event-main p{line-height:1.8;max-width:70ch}
+.cal-site .cal-event-main h2{letter-spacing:-.025em;line-height:1.15}
+
+/* Practical tools have calmer surfaces and clear open/closed states. */
+.hv-site .hv-planning-bridge{padding-block:clamp(65px,8vw,110px);border-top:1px solid #ffffff15}
+.hv-site .hv-planning-bridge h2{font-size:clamp(38px,5vw,68px);line-height:1.12}
+.hv-site .hv-planning-unified{background:#f0f2e8}
+.hv-site .hv-planning-unified .hv-planning-panels{border-top:0;display:grid;gap:16px}
+.hv-site .hv-planning-unified .hv-planning-panel{border:1px solid #cbd5bf;border-radius:18px;background:#fafbf5;box-shadow:0 3px 0 #dbe1d2;overflow:clip}
+.hv-site .hv-planning-unified .hv-planning-panel>summary{min-height:110px;padding:22px 26px;border-radius:17px;box-shadow:none;background:transparent;margin:0}
+.hv-site .hv-planning-unified .hv-planning-panel[open]>summary{background:#e3ead9;border-bottom:1px solid #ccd6be;border-radius:17px 17px 0 0}
+.hv-site .hv-planning-unified .hv-planning-panel>summary strong{font-size:clamp(25px,2.7vw,35px)}
+.hv-site .hv-planning-unified .hv-planning-body{padding-top:24px}
+.hv-site .hv-planning-unified .hv-arrival-grid article{padding:20px;background:transparent}
+.hv-site .hv-planning-unified .hv-arrival-grid p{line-height:1.8;color:#405b4c}
+.hv-site .hv-planning-unified .vd .vd-map{border-radius:16px}
+.hv-site .hv-planning-unified .vd :is(.vd-empty,.vd-map-error){border-radius:14px;padding:24px;line-height:1.7}
+.hv-site .hv-planning-unified .vd .vd-detail{border-radius:16px;border-color:#cbd5bf;box-shadow:0 12px 32px #173d3014}
+.hv-site .hv-planning-unified .vd .vd-search input{border-radius:12px;min-height:48px}
+
+/* Thematic guides: warmer paper, quieter navigation, stronger reading hierarchy. */
+.hv-story-page .hv-story-toc{background:#fbf8ee;border-bottom:1px solid #d2d9c6;box-shadow:0 4px 18px #183d3008}
+.hv-story-page .hv-story-toc a:not(.hv-return-button){border-radius:10px;padding:10px 14px;line-height:1.4}
+.hv-story-page .hv-story-toc a:not(.hv-return-button):hover{background:#e6ecdd;color:#163e30}
+.hv-story-page .hv-editorial-heading h2{letter-spacing:-.035em;line-height:1.12;max-width:22ch}
+.hv-story-page .hv-editorial-heading p{max-width:60ch;line-height:1.75}
+.hv-story-page .hv-process-panel article{line-height:1.75}
+.hv-story-page .hv-story-visit p{line-height:1.75}
+.hv-story-page .hv-story-next a{border-radius:12px}
+.hv-story-page .hv-story-next a:hover{background:#dbe4ce}
+.hv-story-page .hv-story-footer,.cal-site .cal-footer{background:#0d2d24;color:#eff1e3;border-top:1px solid #57715d}
+.hv-global-nav .hv-story-menu>nav{border-radius:18px;border-color:#ffffff30;box-shadow:0 20px 45px #00170e40;padding:20px 16px}
+.hv-global-nav .hv-story-menu nav>a{width:100%;padding:12px 16px;border:0;border-radius:10px;text-align:left;justify-content:flex-start}
+.hv-global-nav .hv-story-menu nav>a:hover{background:#ffffff12;color:#efcf94}
+.hv-global-nav .hv-story-menu small{padding:0 16px 8px;color:#e5c37e}
+.hv-site .scroll-scrub__actions .hv-story-button{border-radius:14px;padding:15px 22px;box-shadow:inset 0 1px 0 #fff6,0 3px 0 #987443;line-height:1.4}
+.hv-site .scroll-scrub__actions .hv-story-button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff6,0 1px 0 #987443}
+@media(max-width:800px){
+ .hv-site .hv-discovery .hv-territory-spread{grid-template-columns:1fr}
+ .hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{min-height:480px;border-radius:18px 18px 50px 18px}
+ .hv-site .hv-discovery .hv-story-index{grid-template-columns:1fr;gap:20px}
+ .hv-site .hv-territorial-photos{gap:16px}
+ .hv-site .hv-territorial-photos figcaption{padding:18px}
+ .hv-site .hv-planning-unified .hv-planning-panel>summary{padding:20px 16px;gap:12px}
+ .cal-site .cal-filters{padding:18px}
+}
+@media(max-width:550px){
+ .hv-site .hv-discovery .hv-local-gallery{padding:56px 6% 40px}
+ .hv-site .hv-discovery .hv-territory-copy{padding:0}
+ .hv-site .hv-discovery .hv-territory-copy h2{font-size:38px}
+ .hv-site .hv-discovery .hv-territory-copy>p{font-size:15px}
+ .hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{min-height:440px}
+ .hv-site .hv-gallery-feature figcaption{padding:24px 24px 34px}
+ .hv-site .hv-discovery .hv-story-index.hv-gallery-side nav{grid-template-columns:1fr}
+ .hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card{min-height:84px}
+ .hv-site .cal-upcoming{padding:56px 6%}
+ .hv-site .cal-upcoming .hv-event-edition{padding:24px;min-height:300px}
+ .hv-site .hv-planning-unified .hv-planning-body{padding:20px 14px 24px}
+ .hv-site .hv-planning-unified .hv-arrival-grid article{padding:16px 0}
+ .hv-story-page .hv-story-toc{gap:6px;padding:10px 12px}
+ .hv-story-page .hv-story-toc a:not(.hv-return-button){padding:10px 8px;font-size:11px}
+ .cal-site .cal-card-copy{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){.hv-story-page .hv-story-next a,.hv-site .scroll-scrub__actions .hv-story-button{transition:none;transform:none!important}}
+
+/* Whole-site art direction: mountain, cultivation, heritage, community, travel. */
+.hv-story-page{--chapter-accent:#6f8056;--chapter-tint:#edf1e4}
+.hv-story-page.hv-topic-abra-malaga{--chapter-accent:#426a70;--chapter-tint:#e5eeeb}
+.hv-story-page.hv-topic-cafe{--chapter-accent:#956345;--chapter-tint:#f0e4d8}
+.hv-story-page.hv-topic-wamanmarka{--chapter-accent:#857457;--chapter-tint:#eae6dc}
+.hv-story-page.hv-topic-comunidades{--chapter-accent:#a45f45;--chapter-tint:#f1e5d8}
+.hv-site .scroll-scrub__copy{padding-left:24px;border-left:2px solid #e5c37e99}
+.hv-site .scroll-scrub__eyebrow{letter-spacing:.19em;color:#edcf94}
+.hv-site .scroll-scrub__title{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em;line-height:1.06}
+.hv-site .scroll-scrub__body{font-size:17px;color:#f4f3e9;text-shadow:0 1px 8px #001d1760}
+.hv-story-page .hv-story-hero{min-height:78svh;padding:140px 7% 72px;align-items:end}
+.hv-story-page .hv-story-hero:before{background:linear-gradient(90deg,#072a22ed 0%,#072a22a3 50%,#072a2214 100%),linear-gradient(0deg,#08291f80,transparent 60%)}
+.hv-story-page .hv-story-hero>div{max-width:900px;border-left:2px solid #e5c37e;padding-left:30px}
+.hv-story-page .hv-story-hero h1{font-size:clamp(42px,6.5vw,94px);line-height:1.06;letter-spacing:-.04em;max-width:18ch}
+.hv-story-page .hv-story-hero p{font-size:17px;line-height:1.75;max-width:62ch;color:#f3f3e6}
+.hv-story-page .hv-story-hero span{color:#e5c37e}
+.hv-story-page .hv-story-hero a{padding:14px 20px;border:1px solid #edcf9480;border-radius:12px;background:#f6edda;color:#123c30;box-shadow:0 3px 0 #9a8255;min-height:48px}
+.hv-story-page .hv-story-intro{padding:clamp(40px,4.5vw,64px) 7%;grid-template-columns:1fr 3fr;gap:5vw;background:#faf7ef;border-bottom:1px solid #dce0d1}
+.hv-story-page .hv-story-intro>span{color:var(--chapter-accent);line-height:1.7}
+.hv-story-page .hv-story-intro>p{font-size:clamp(19px,1.65vw,24px);line-height:1.65;max-width:60ch}
+.hv-story-page .hv-process-explorer.is-tea{background:linear-gradient(135deg,#eaf0df,#cadbbb)}
+.hv-story-page .hv-process-explorer.is-coffee{background:linear-gradient(125deg,#362a25,#654534);color:#faf1e3}
+.hv-story-page .hv-process-tabs button{flex:1;padding:12px;min-height:48px;border-color:transparent;justify-content:center}
+.hv-story-page .hv-process-panel article h3{font-size:clamp(30px,3.4vw,46px)}
+.hv-story-page .hv-process-next{margin-top:24px;padding:12px 18px;border:1px solid #b9c6a6;border-radius:12px}
+.hv-story-page .hv-altitude{background:#e4edeb;color:#1c4447;border-block:1px solid #c3d4ce}
+.hv-story-page .hv-altitude h2{font-size:clamp(36px,4.6vw,64px);line-height:1.1}
+.hv-story-page .hv-altitude li{background:#f8faf2;padding:22px 26px;border-radius:14px;margin-bottom:18px;box-shadow:0 3px 0 #c7d8ce}
+.hv-story-page .hv-biodiversity{background:#e6eee6}
+.hv-story-page .hv-biodiversity header{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;max-width:none;align-items:end}
+.hv-story-page .hv-biodiversity header>span{grid-column:1/-1;color:#426a59}
+.hv-story-page .hv-biodiversity h2{margin:0;font-size:clamp(34px,4.3vw,60px)}
+.hv-story-page .hv-biodiversity header p{font-size:15px;line-height:1.8}
+.hv-story-page .hv-wildlife-photo{background:#fcfaf0;border:1px solid #d5deca;border-radius:20px;overflow:hidden;box-shadow:0 14px 30px #193e320b}
+.hv-story-page .hv-wildlife-open{border-radius:0}
+.hv-story-page .hv-wildlife-photo figcaption{padding:24px}
+.hv-story-page .hv-biodiversity-note{padding:24px;border:1px solid #cad6be;background:#f1f5e9;border-radius:14px;max-width:none}
+.hv-story-page .hv-chapter-complement{background:var(--chapter-tint);gap:6vw;padding-block:72px}
+.hv-story-page .hv-chapter-complement h2{font-size:clamp(32px,3.8vw,54px);letter-spacing:-.03em}
+.hv-story-page .hv-chapter-complement dl>div{padding:20px 22px;background:#fffdf575;border:1px solid #bfc9b550;border-radius:12px;margin-bottom:10px}
+.hv-story-page .hv-chapter-photo{border-radius:18px;box-shadow:0 14px 35px #123c3017}
+.hv-story-page .hv-heritage-explore{background:#29352e;color:#f4efdf;padding-block:80px}
+.hv-story-page .hv-heritage-explore>.hv-chapter-complement{background:transparent;padding-block:28px}
+.hv-story-page .hv-heritage-explore .hv-chapter-complement dl>div{background:#ffffff08;border-color:#ddd5bd30}
+.hv-story-page .hv-heritage-reading{gap:40px}
+.hv-story-page .hv-heritage-reading article{padding:28px;border:1px solid #b9b29d40;border-radius:16px;background:#ffffff05}
+.hv-story-page .hv-community-editorial{background:#f1e4d3;color:#3d4733}
+.hv-story-page .hv-community-grid article{background:#fbf7ee;border:1px solid #d3c9b4;border-radius:20px;padding:32px;box-shadow:0 5px 0 #e2d5bf}
+.hv-story-page .hv-valley-experiences{background:#e6edde}
+.hv-story-page .hv-valley-experience-grid>article{border:1px solid #c2cfb5;border-radius:20px;background:#f8f9ef;padding:28px;overflow:hidden}
+.hv-story-page .hv-topic-film{border-block:8px solid #f3edde}
+.hv-story-page .hv-topic-film>div{padding:40px 7%;background:linear-gradient(transparent,#051b15f5)}
+.hv-story-page .hv-story-visit{padding:72px 7%;background:var(--chapter-tint);gap:6vw;align-items:start}
+.hv-story-page .hv-story-visit h2{font-size:clamp(36px,4vw,56px);line-height:1.1}
+.hv-story-page .hv-story-visit ul{border:0;counter-reset:visit}
+.hv-story-page .hv-story-visit li{position:relative;padding:22px 24px 22px 62px;margin-bottom:12px;background:#fffdf3;border:1px solid #cbd2bf;border-radius:14px;font-size:16px;line-height:1.7;counter-increment:visit}
+.hv-story-page .hv-story-visit li:before{content:counter(visit,decimal-leading-zero);position:absolute;left:20px;top:23px;color:var(--chapter-accent);font:italic 20px Georgia,serif}
+.hv-story-page .hv-story-next{padding:72px 7%;background:#f9f5eb}
+.hv-story-page .hv-story-next>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:16px;border:0;margin-top:32px}
+.hv-story-page .hv-story-next>div:last-child a{gap:16px;padding:18px;border:1px solid #d3d9c5;background:#eef1e4;border-radius:16px}
+.hv-story-page .hv-story-next a img{width:76px;height:94px;object-fit:cover;border-radius:10px}
+.hv-story-page .hv-story-next a span:first-of-type{display:none}
+.hv-story-page .hv-story-next a strong{font-size:25px;line-height:1.2}
+
+/* Calendar landing and event pages receive their own complete treatment. */
+.cal-site .cal-hero{min-height:560px}
+.cal-site .cal-hero-copy{padding-top:80px}
+.cal-site .cal-hero h1{font-size:clamp(42px,6vw,84px);line-height:1.08;letter-spacing:-.035em}
+.cal-site .cal-hero-copy>p:not(.cal-eyebrow){max-width:48ch;line-height:1.8}
+.cal-site .cal-credit{background:#e9e5d8;line-height:1.8}
+.cal-site .cal-event-heading h1{font-size:clamp(40px,6vw,80px);line-height:1.08;max-width:18ch}
+.cal-site .cal-event-body{gap:48px;padding-top:60px}
+.cal-site .cal-info-card{background:#e9eedf;padding:30px;border-top:4px solid #8b6a43}
+.cal-site .cal-program-pending{background:#ede9da;padding:28px;border-left:4px solid #9b704c;line-height:1.8}
+.cal-site .cal-activities article{padding:24px;border:1px solid #d2d9c4;border-radius:16px;background:#fffdf5;margin-bottom:14px}
+.cal-site .cal-sources{padding:24px;border-radius:16px;background:#e9eddf;line-height:1.9}
+.cal-site .cal-school-grid a{background:#fffdf5;padding:22px;border:1px solid #d6dccb;line-height:1.6}
+.cal-site .cal-secondary>summary{background:#e8eddd;padding:22px;border-radius:14px}
+.cal-site .cal-secondary{border-top:0}
+
+/* Directory, contact cards, practical information and footer. */
+.hv-site .hv-planning-unified .vd .vd-directory-head{border-top:0;gap:30px}
+.hv-site .hv-planning-unified .vd .vd-directory-head h2{font-size:clamp(32px,3.8vw,52px);line-height:1.12}
+.hv-site .hv-planning-unified .vd .vd-map-layout{border-radius:20px;border:1px solid #bfcbb0;box-shadow:0 12px 32px #173d3010;background:#fbfcf5}
+.hv-site .hv-planning-unified .vd .vd-result{margin:8px;border:1px solid #d4dcc8;border-radius:12px;background:#fafbf5;overflow:hidden}
+.hv-site .hv-planning-unified .vd .vd-result.is-selected{background:#dce9ce;border-color:#617e4d;box-shadow:inset 3px 0 0 #42663b}
+.hv-site .hv-planning-unified .vd .vd-select{padding:18px 12px;min-height:100px}
+.hv-site .hv-planning-unified .vd .vd-select strong{font-size:17px;line-height:1.35}
+.hv-site .hv-planning-unified .vd .vd-filters button{border-radius:10px;min-height:44px}
+.hv-site .hv-planning-unified .vd .vd-detail{background:#f6f8ef;padding:28px}
+.hv-site .hv-planning-unified .vd .vd-detail-head h3{font:400 30px/1.15 Georgia,serif}
+.hv-site .hv-planning-unified .vd .vd-emergency{background:#f6ebe1;border-radius:20px;border-top-width:4px;margin-top:36px}
+.hv-site .hv-planning-unified .vd .vd-emergency-contacts article{padding:24px;border-radius:14px;background:#fffaf4}
+.hv-site .hv-planning-unified .vd .vd-emergency-call{padding:10px 14px;border-radius:10px;background:#f1ddd1;border:1px solid #d9b3a1;font-size:24px}
+.hv-site .hv-planning-unified .hv-faq details{background:#fffdf4;border:1px solid #cdd7bd;border-radius:12px;padding:18px 22px;margin:10px 0}
+.hv-site .hv-planning-unified .hv-faq summary{min-height:44px;align-content:center;font-size:17px}
+.hv-site .hv-planning-unified .hv-faq p{font-size:15px;line-height:1.8;padding-block:12px}
+.hv-site .hv-footer,.hv-story-page .hv-story-footer,.cal-site .cal-footer{padding:60px 7%;background:#0b2c23;color:#e9eddf;border-top:1px solid #56745e}
+.hv-site .hv-footer strong,.hv-story-page .hv-story-footer>a{font:400 clamp(26px,3vw,40px)/1.2 Georgia,serif;letter-spacing:-.02em}
+.hv-site .hv-footer a,.hv-story-page .hv-story-footer div a{min-height:44px;line-height:1.6;padding-block:8px}
+@media(max-width:800px){
+ .hv-story-page .hv-story-hero{min-height:78svh;padding:110px 6% 54px}
+ .hv-story-page .hv-story-hero>div{padding-left:20px}
+ .hv-story-page .hv-story-intro{display:block;padding:48px 6%}
+ .hv-story-page .hv-biodiversity header{grid-template-columns:1fr}
+ .hv-story-page .hv-story-next>div:last-child{grid-template-columns:1fr}
+ .hv-story-page .hv-story-visit{display:block;padding:54px 6%}
+ .hv-story-page .hv-story-visit ul{margin-top:28px}
+ .hv-story-page .hv-heritage-reading article{padding:22px}
+ .cal-site .cal-event-body{gap:28px}
+ .hv-site .hv-planning-unified .vd .vd-detail{padding:20px}
+}
+@media(max-width:550px){
+ .hv-site .scroll-scrub__copy{padding-left:16px}
+ .hv-site .scroll-scrub__title{font-size:clamp(32px,9vw,46px)}
+ .hv-site .scroll-scrub__body{font-size:15px;line-height:1.65}
+ .hv-story-page .hv-story-hero h1{font-size:42px}
+ .hv-story-page .hv-story-hero p{font-size:15px;line-height:1.7}
+ .hv-story-page .hv-process-tabs{display:grid;grid-template-columns:1fr 1fr}
+ .hv-story-page .hv-process-tabs button{font-size:13px;padding:10px}
+ .hv-story-page .hv-chapter-complement{padding:48px 6%}
+ .hv-story-page .hv-wildlife-photo figcaption{padding:20px}
+ .hv-story-page .hv-community-grid article,.hv-story-page .hv-valley-experience-grid>article{padding:22px}
+ .hv-story-page .hv-story-next{padding:54px 6%}
+ .hv-story-page .hv-story-next a strong{font-size:21px}
+ .hv-story-page .hv-story-next>div:last-child a{padding:14px;gap:12px;grid-template-columns:60px 1fr 18px}
+ .hv-story-page .hv-story-next a img{width:60px;height:80px}
+ .cal-site .cal-hero{min-height:540px;height:auto}
+ .cal-site .cal-hero-copy{padding:60px 24px}
+ .cal-site .cal-event-heading h1{font-size:40px}
+ .cal-site .cal-event-hero{min-height:420px}
+ .hv-site .hv-footer,.hv-story-page .hv-story-footer,.cal-site .cal-footer{padding:44px 6%}
+}
+
+/* Interaction finish: shared tactile language without animating reading content. */
+:is(.hv-story-page,.cal-site,.hv-planning-unified,.hv-discovery) :is(a,button,summary,input,select):focus-visible{outline:3px solid #bc873e;outline-offset:4px;scroll-margin-block:100px}
+.hv-story-page .hv-heritage-reading button{min-height:58px;padding:16px 20px;border:1px solid #d5d6bd45;border-radius:12px;margin-bottom:10px;background:#ffffff08;color:#f4efdf;transition:background .18s,border-color .18s,transform .18s}
+.hv-story-page .hv-heritage-reading button[aria-pressed=true]{background:#e6dcc1;color:#22372d;border-color:#e6dcc1;box-shadow:inset 0 1px 0 #fff8}
+.hv-story-page .hv-topic-film button{min-height:48px;padding:12px 20px;gap:12px;border-radius:14px;border:1px solid #eee5ce80;background:#f8f3e9;color:#173e32;box-shadow:0 3px 0 #a8ad96;transition:transform .16s,box-shadow .16s}
+.hv-story-page .hv-story-next a{transition:background .18s,border-color .18s,transform .18s}
+.cal-site .cal-agenda-item{border:1px solid #d7deca;gap:20px;transition:background .18s,border-color .18s,transform .18s}
+.cal-site .cal-agenda-item time{font-variant-numeric:tabular-nums;color:#76573a}
+.hv-planning-unified .vd-detail-actions :is(a,button){min-height:46px;border-radius:12px;padding:12px 16px;line-height:1.4;transition:background .18s,transform .16s,box-shadow .16s}
+.hv-planning-unified .vd-detail-actions .vd-primary{background:#214d3b;color:#fffdf4;box-shadow:0 3px 0 #102e22}
+:is(.hv-story-page .hv-topic-film button,.hv-story-page .hv-heritage-reading button,.hv-planning-unified .vd-detail-actions a,.hv-planning-unified .vd-detail-actions button):active{transform:translateY(2px);box-shadow:none}
+:is(.hv-story-page,.cal-site,.hv-planning-unified) button:disabled{cursor:not-allowed;opacity:.55;box-shadow:none}
+.hv-story-page :is(.hv-chapter-photo figcaption,.hv-story-visit p),.cal-site .cal-event-main p{overflow-wrap:break-word}
+@media(hover:hover){
+ .hv-story-page .hv-story-next a:hover{background:#e4ead8;border-color:#92a37f;transform:translateY(-2px)}
+ .cal-site .cal-agenda-item:hover{background:#edf1e2;border-color:#93a57f;transform:translateX(3px)}
+ .hv-story-page .hv-heritage-reading button:not([aria-pressed=true]):hover{background:#ffffff18;border-color:#d5d6bd90}
+ .hv-planning-unified .vd-detail-actions .vd-primary:hover{background:#316147}
+}
+@media(max-width:600px){
+ .hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{min-height:390px;border-radius:18px 18px 48px 18px}
+ .hv-site .hv-gallery-feature figcaption{padding:24px}
+ .hv-site .hv-territorial-photos figcaption{padding:20px}
+ .hv-site .cal-upcoming .hv-event-edition{min-height:250px;padding:24px}
+ .hv-site .hv-planning-unified .hv-planning-panel>summary{padding:20px 16px;min-height:96px}
+ .hv-site .hv-planning-unified .hv-planning-panel>summary strong{font-size:26px;line-height:1.2}
+ .hv-site .hv-planning-unified .vd .vd-detail-head h3{font-size:26px;overflow-wrap:break-word}
+ .hv-planning-unified .vd-detail-actions{gap:10px;flex-wrap:wrap}
+ .hv-planning-unified .vd-detail-actions .vd-primary{justify-content:center;width:100%}
+ .cal-site .cal-filters{padding:18px;gap:16px}
+ .cal-site .cal-agenda-item{padding:18px 14px;gap:12px}
+ .cal-site .cal-info-card{padding:24px}
+ .hv-story-page .hv-story-visit li{padding:20px 18px 20px 54px}
+ .hv-story-page .hv-story-visit li:before{left:16px;top:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hv-story-page .hv-story-next a,.hv-story-page .hv-topic-film button,.hv-story-page .hv-heritage-reading button,.cal-site .cal-agenda-item,.hv-planning-unified .vd-detail-actions :is(a,button){transition:none;transform:none}
+}
+
+/* Reflow: content determines height; narrow screens retain every control. */
+.cal-site .cal-hero{height:auto;max-height:none}
+.cal-site .cal-hero-copy{padding-bottom:90px}
+.cal-site .cal-event-hero{height:auto;min-height:65svh;max-height:none;display:flex;align-items:flex-end}
+.cal-site .cal-event-heading{position:relative;inset:auto;width:100%;padding:150px clamp(24px,6vw,110px) 54px}
+.cal-site .cal-event-heading h1{overflow-wrap:break-word}
+.cal-site .cal-filters{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+.cal-site .cal-filters label,.cal-site .cal-agenda-item>div,.hv-story-page .hv-story-next a strong{min-width:0;overflow-wrap:break-word}
+.cal-site .cal-toolbar{flex-wrap:wrap}
+.cal-site .cal-month-nav{flex-wrap:wrap;max-width:100%}
+.cal-site .cal-month-nav button{min-width:44px;min-height:44px}
+.hv-story-page .hv-story-next>div:last-child a{grid-template-columns:76px minmax(0,1fr) 20px}
+.hv-story-page .hv-story-next>div:last-child a:hover{padding-left:18px}
+@media(max-width:850px){
+ .cal-site .cal-filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .cal-site .cal-filters{grid-template-columns:minmax(0,1fr)}
+ .cal-site .cal-month-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 76px 44px;gap:6px}
+ .cal-site .cal-month-nav>button:last-child{grid-column:1/-1;border-radius:10px;background:#e7eddb}
+ .cal-site .cal-month-nav select,.cal-site .cal-month-nav label:last-of-type select{width:100%;max-width:100%;padding:10px 4px;font-size:14px}
+ .cal-site .cal-month-nav button{padding:8px}
+ .cal-site .cal-hero{min-height:0}
+ .cal-site .cal-hero-copy{padding:52px 24px 86px}
+ .cal-site .cal-event-hero{min-height:420px}
+ .cal-site .cal-event-heading{padding:100px 24px 40px}
+ .cal-site .cal-event-heading h1{font-size:clamp(32px,9vw,40px)}
+ .hv-story-page .hv-story-hero h1{font-size:clamp(34px,9vw,42px);overflow-wrap:break-word}
+ .hv-story-page .hv-story-next>div:last-child a{grid-template-columns:60px minmax(0,1fr) 18px}
+ .hv-story-page .hv-story-next>div:last-child a:hover{padding-left:14px}
+ .hv-story-page .hv-story-next a strong{font-size:clamp(18px,5.4vw,22px)}
+}
+
+/* User-supplied interactive artwork, separate from documentary media. */
+.hv-story-page .hv-tea-gold{padding:clamp(48px,7vw,96px) 7%;background:#ece9d9;color:#203e30}
+.hv-tea-gold header{max-width:720px;margin-bottom:28px}.hv-tea-gold header>span{font-size:11px;letter-spacing:.14em;font-weight:700;color:#725c32}.hv-tea-gold h2{font:400 clamp(32px,4vw,58px)/1.1 Georgia,serif;margin:16px 0}.hv-tea-gold p{font-size:16px;line-height:1.7;max-width:60ch}.hv-tea-gold figure{margin:0}.hv-tea-gold iframe{display:block;width:100%;aspect-ratio:1024/572;border:0;border-radius:20px;background:#253c2d;box-shadow:0 16px 40px #203e301a}.hv-tea-gold figcaption{font:12px/1.7 system-ui;color:#5b6250;max-width:85ch;padding-top:16px}
+@media(max-width:550px){.hv-story-page .hv-tea-gold{padding:44px 5%}.hv-tea-gold iframe{border-radius:12px}}
+
+/* Editorial composition: photographs and open reading surfaces. */
+.hv-site .hv-discovery .hv-territory-spread{grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);align-items:center;gap:6vw}
+.hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{border-radius:4px;box-shadow:none;min-height:520px}
+.hv-site .hv-discovery .hv-territory-note{background:transparent;border-left:0;border-top:1px solid #c9cdbb;border-radius:0;padding:20px 0;margin-top:28px}
+.hv-site .hv-discovery .hv-story-index.hv-gallery-side{display:block;padding-top:32px;margin-top:40px;border-top:1px solid #c9cdbb}
+.hv-site .hv-discovery .hv-story-index>div{display:flex;align-items:baseline;justify-content:space-between;gap:24px;margin-bottom:24px}
+.hv-site .hv-discovery .hv-story-index h3{font-size:clamp(28px,3vw,42px);margin:0}.hv-site .hv-discovery .hv-story-index h3 br{display:none}
+.hv-site .hv-discovery .hv-story-index.hv-gallery-side nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card{display:flex;flex-direction:column;align-items:flex-start;gap:16px;min-height:176px;border:0;border-left:1px solid #c9cdbb;border-radius:0;background:transparent;box-shadow:none;padding:20px;position:relative}
+.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card:first-child{border-left:0}
+.hv-site .hv-discovery .hv-story-index .hv-topic-emblem{background:transparent;width:auto;height:30px;flex-basis:auto;border-radius:0}
+.hv-site .hv-discovery .hv-story-index .hv-topic-label strong{font-size:25px}.hv-site .hv-discovery .hv-story-index .hv-topic-label small{display:block;margin-top:8px;line-height:1.6}
+.hv-site .hv-discovery .hv-story-index .hv-discovery-card>svg{position:absolute;right:14px;top:18px;background:transparent;width:28px;height:28px;padding:5px}
+.hv-site .hv-territorial-photos figure{border:0;border-radius:0;box-shadow:none;background:transparent}
+.hv-site .hv-territorial-photos figcaption{padding:20px 0}
+.hv-story-page .hv-process-layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(30px,5vw,76px);align-items:start}
+.hv-story-page .hv-process-layout>.hv-guide-film{background:transparent;border:0;box-shadow:none;border-radius:4px;overflow:visible}
+.hv-story-page .hv-guide-film-screen{overflow:hidden;border-radius:4px}
+.hv-story-page .hv-guide-film figcaption{padding:24px 0;color:inherit}
+/* Keep surface, ink and padding together: coffee must not inherit a bare card. */
+.hv-story-page .hv-process-panel{padding:clamp(24px,3vw,44px);background:#f8f3e8;color:#243e30;border:1px solid #ffffff30;box-shadow:0 12px 30px #14251a0b;border-radius:20px;min-width:0}
+.hv-story-page .is-coffee .hv-process-panel{background:#f6ede1;color:#422e25}
+.hv-story-page .hv-process-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:transparent;padding:0 0 24px;border-bottom:1px solid #93857445;border-radius:0;gap:10px}
+.hv-story-page .is-coffee .hv-process-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hv-story-page .hv-process-tabs button{background:transparent;border:1px solid currentColor;color:inherit;box-shadow:none;border-radius:8px}
+.hv-story-page .hv-process-tabs button[aria-selected=true]{background:#674631;color:#fff8eb;border-color:#674631;box-shadow:0 2px 5px #422e2520}
+.hv-story-page .is-tea .hv-process-tabs button[aria-selected=true]{background:#214936;color:#fff8e6;border-color:#214936}
+.hv-story-page .hv-process-panel article{padding:26px 0 0}.hv-story-page .hv-process-panel article>span{margin-bottom:20px}
+.hv-story-page .hv-process-panel article>svg{display:none}
+.hv-story-page .hv-process-panel h3{margin:18px 0;font-size:clamp(34px,4vw,56px)}
+.hv-story-page .hv-process-next{color:inherit;border-color:currentColor;background:transparent}
+@media(hover:hover){.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card:hover{background:#e8eddd;transform:none;box-shadow:none}}
+@media(max-width:900px){.hv-site .hv-discovery .hv-territory-spread{grid-template-columns:1fr}.hv-site .hv-discovery .hv-story-index.hv-gallery-side nav{grid-template-columns:repeat(3,minmax(0,1fr))}.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card{border:0;border-bottom:1px solid #c9cdbb}.hv-story-page .hv-process-layout{grid-template-columns:1fr}.hv-story-page .hv-process-layout>.hv-guide-film{max-width:760px;width:100%}}
+@media(max-width:550px){.hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{min-height:380px}.hv-site .hv-discovery .hv-story-index>div{display:block}.hv-site .hv-discovery .hv-story-index h3{margin-top:12px}.hv-site .hv-discovery .hv-story-index.hv-gallery-side nav{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card{padding:18px 12px;min-height:154px}.hv-site .hv-discovery .hv-story-index .hv-topic-label strong{font-size:22px}.hv-site .hv-discovery .hv-story-index.hv-gallery-side .hv-discovery-card:last-child{grid-column:1/-1;min-height:124px}.hv-story-page .hv-process-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-story-page .is-coffee .hv-process-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.hv-story-page .hv-process-tabs button{justify-content:center}}
+
+/* Decorative valley relief: abstract lines, never a geographic map. */
+.hv-site .hv-discovery{background:#f5f0e3}
+.hv-site .hv-discovery .hv-local-gallery{position:relative;isolation:isolate;background:
+ radial-gradient(ellipse at 0% 32%,#b5c59b35,transparent 48%),
+ radial-gradient(ellipse at 100% 75%,#caa47724,transparent 42%),
+ linear-gradient(180deg,#dce4d5 0,#edf0e4 110px,#f5f0e3 310px,#f5f0e3 100%)}
+.hv-site .hv-discovery .hv-local-gallery:before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201440%20600%22%20fill%3D%22none%22%3E%3Cg%20stroke%3D%22%2371816a%22%20stroke-width%3D%221.2%22%20opacity%3D%22.28%22%3E%3Cpath%20d%3D%22M-100%20450C40%20130%20140%20380%20290%20170S490%2050%20590-80M-100%20475C40%20155%20160%20405%20310%20195S510%2075%20610-55M-100%20500C40%20180%20180%20430%20330%20220S530%20100%20630-30M-100%20525C40%20205%20200%20455%20350%20245S550%20125%20650-5M-100%20550C40%20230%20220%20480%20370%20270S570%20150%20670%2020M1080%20680C1010%20480%201250%20450%201200%20290S1320%20110%201510%2070M1105%20705C1035%20505%201275%20475%201225%20315S1345%20135%201535%2095M1130%20730C1060%20530%201300%20500%201250%20340S1370%20160%201560%20120M1155%20755C1085%20555%201325%20525%201275%20365S1395%20185%201585%20145M1180%20780C1110%20580%201350%20550%201300%20390S1420%20210%201610%20170%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:100% auto;background-position:center top;background-repeat:repeat-y;mask-image:linear-gradient(90deg,#000,transparent 37%,transparent 65%,#000)}
+.hv-site .hv-discovery .hv-local-gallery:after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0;opacity:.28;background-image:radial-gradient(#6b715236 .55px,transparent .8px);background-size:5px 7px;mask-image:linear-gradient(90deg,#000,transparent 30%,transparent 70%,#000)}
+.hv-site .hv-discovery .hv-territorial-archive{border-top-color:#aebc9d70}
+@media(max-width:600px){.hv-site .hv-discovery .hv-local-gallery:before{background-size:900px auto;opacity:.6;mask-image:linear-gradient(90deg,#000,transparent 22%,transparent 78%,#000)}.hv-site .hv-discovery .hv-local-gallery:after{opacity:.16}}
+@media(forced-colors:active){.hv-site .hv-discovery .hv-local-gallery:before,.hv-site .hv-discovery .hv-local-gallery:after{display:none}}
