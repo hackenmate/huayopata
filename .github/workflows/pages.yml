@@ -15,11 +15,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: source
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v6
@@ -27,18 +28,42 @@ jobs:
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Preparar archivos estáticos
-        run: |
-          mkdir -p _site
-          cp -a index.html 404.html .nojekyll assets calendario descubre interactive servicios-huayopata.json _site/
-          test -f _site/index.html
-          test -d _site/assets
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: source/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci --no-audit --no-fund
+
+      - name: Compilar sitio
+        run: npm run build
+        env:
+          BASE_PATH: /huayopata/
+
+      - name: Verificar contenido y arquitectura
+        run: npm test
+
+      - name: Preparar Chromium para pruebas locales
+        run: npx playwright install --with-deps chromium
+
+      - name: Verificar navegación y animaciones
+        run: npm run test:motion
 
       - name: Empaquetar sitio
         uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: source/dist
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Publicar
         id: deployment
         uses: actions/deploy-pages@v4

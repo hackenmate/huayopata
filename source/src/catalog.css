@@ -37,5 +37,7 @@
 .atlas article h2{font-size:clamp(31px,3.2vw,48px);margin:18px 0}
 .atlas article p{line-height:1.6;margin-bottom:18px}
 .atlas-note{background:#e8eddf;padding:14px;border-radius:12px}
-.atlas dialog[open]{animation:enterView .28s ease-out}
 @media(max-width:850px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.atlas .atlas-item{padding:14px;min-height:140px}.atlas nav button{font-size:14px;padding:9px 11px}.atlas-head label{width:100%}.atlas nav{margin:14px 0}.atlas-item strong{font-size:21px;overflow-wrap:anywhere}.atlas-item small{font-size:12px;letter-spacing:.025em}.atlas-item>svg{width:62px;height:62px}.atlas-tools{font-size:14px}.atlas{padding-inline:4vw}}
+
+.atlas :is(a,button,input):focus-visible{outline:2px solid #235c44;outline-offset:4px}
+.atlas-item:focus-visible{outline-color:#b17c28!important}

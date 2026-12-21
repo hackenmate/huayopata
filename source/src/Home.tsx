@@ -8,7 +8,8 @@ import JourneyInterlude from './JourneyInterlude';
 import {MapPinned,CloudSun,Handshake,ChevronDown} from 'lucide-react';
 import ModuleBoundary from './ModuleBoundary';
 import ValleyHome from './ValleyHome';
-import { lazy, Suspense, useEffect, useState } from "react";
+import {gsap,useScopedMotion} from './lib/motion';
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 
 const Catalog=lazy(()=>import('./Catalog'));
 const ValleyDirectory = lazy(() => import("@/valley-directory"));
@@ -17,13 +18,23 @@ export default function Index(){
 const [hash,setHash]=useState(()=>location.hash.slice(1));
 const map=['mapa','servicios-del-valle','mapa-servicios','quedate','emergencias','directorio-del-valle'].includes(hash);
 const panel=hash.split('/')[0]==='catalogo'?'catalog':map?'map':(['planifica','guia-llegada','dudas-visita'].includes(hash)?'plan':(['rutas','experiencias'].includes(hash)?'routes':(['descubre','galeria','naturaleza','celebra','archivo'].includes(hash)?'discover':'home')));
+const panelRef=useRef<HTMLDivElement>(null);
+useScopedMotion(panelRef,[hash],(root,compact)=>{
+ // Keep the map's containing block stable so Leaflet and anchored links
+ // do not inherit a temporary transform.
+ if(panel==='catalog')return;
+ if(map)gsap.fromTo(root,{opacity:.68},{opacity:1,duration:.24,ease:'power2.out',clearProps:'opacity'});
+ else gsap.fromTo(root,{opacity:.58,y:compact?5:10},{
+  opacity:1,y:0,duration:.32,ease:'power2.out',clearProps:'opacity,transform'
+ });
+});
 useEditorialReveal(hash);
 useEffect(()=>{const update=()=>setHash(location.hash.slice(1));window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update)},[]);
 useEffect(()=>{window.scrollTo({top:0,behavior:'instant'});if(hash==='guia-llegada'||hash==='dudas-visita'){const d=document.getElementById(hash) as HTMLDetailsElement;if(d)d.open=true}},[hash]);
 useEffect(()=>{if(map&&hash!=='servicios-del-valle'&&hash!=='mapa'){const go=()=>{const el=document.getElementById(hash);if(el)el.scrollIntoView();return !!el};if(go())return;const observer=new MutationObserver(()=>{if(go())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});return()=>observer.disconnect()}},[hash]);
 return <main className={'hv-site portal '+panel}>
 <SiteHeader key={panel} view={panel}/>
-{panel==='home'?<ValleyHome hash={hash}/>:<div className="valley-panel" key={hash}>
+{panel==='home'?<ValleyHome hash={hash}/>:<div ref={panelRef} className="valley-panel" key={hash}>
 {(map||panel==="discover")&&<nav className="valley-sub">
 {panel==='discover'&&<><a href="#catalogo">Catálogo</a><a href="#descubre">El distrito</a><a href="#naturaleza">Naturaleza</a><a href="#celebra">Próximas fechas</a></>}
 {panel==='map'&&<><a href="#catalogo">Catálogo</a><a href="#planifica">Planifica</a><a href="#mapa">Mapa</a><a href="#quedate">Alojamiento</a><a href="#emergencias">Emergencias</a></>}

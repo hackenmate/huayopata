@@ -1,11 +1,20 @@
 import {useEffect,useRef,useState} from 'react';
 import {Pause,Play} from 'lucide-react';
+import {gsap,useScopedMotion} from './lib/motion';
 
 export default function Scenery({url,blocked,saved,setSaved}:{url:string;blocked:boolean;saved:boolean;setSaved:(value:boolean)=>void}){
  const ref=useRef<HTMLVideoElement>(null);
  const [ready,setReady]=useState(false);
  const [error,setError]=useState(false);
  const [requested,setRequested]=useState(!saved);
+ // The backdrop appears only after a frame actually plays. A failed video
+ // leaves the current poster visible, with no animation or hidden controls.
+ useScopedMotion(ref,[ready,error,url],(video,compact)=>{
+  if(!ready||error)return;
+  gsap.fromTo(video,{opacity:0},{
+   opacity:1,duration:compact ? .48 : .85,ease:'power2.out',clearProps:'opacity'
+  });
+ });
  useEffect(()=>{
    const v=ref.current;
    if(!v||!requested)return;

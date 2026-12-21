@@ -4,6 +4,7 @@ import data from './catalog.json';
 import {sitePath} from './lib/site';
 import {attractions} from './attractions';
 import './catalog.css';
+import {gsap,useScopedMotion} from './lib/motion';
 
 const groups:Record<string,string>={todos:'Todo',produccion:'Té, café y cacao',naturaleza:'Naturaleza',patrimonio:'Patrimonio',eventos:'Fiestas y ferias',servicios:'Mercado local',comunidades:'Comunidades',archivo:'Archivo histórico'};
 const icons:Record<string,typeof Leaf>={produccion:Leaf,naturaleza:Mountain,patrimonio:Landmark,eventos:CalendarDays,servicios:Store,comunidades:Users};
@@ -32,20 +33,38 @@ export default function Catalog({initial}:{initial?:string}){
  const [q,search]=useState(''),[page,go]=useState(0);
  const [selected,pick]=useState(rows[0]);
  const dialog=useRef<HTMLDialogElement>(null);
+ const section=useRef<HTMLElement>(null);
+ const [opened,setOpened]=useState(false);
+ useScopedMotion(section,[group,page],(root,compact)=>{
+  const items=root.querySelectorAll('.atlas-grid .atlas-item');
+  if(!items.length)return;
+  // Six or fewer cards per page; typing in the search field is immediate.
+  const tl=gsap.timeline({defaults:{ease:'power2.out',overwrite:'auto'}});
+  tl.fromTo(items,{opacity:.46},{opacity:1,duration:.28,stagger:compact ? .025 : .045,clearProps:'opacity'},0)
+    .fromTo(root.querySelectorAll('.atlas-grid .atlas-item strong'),{y:compact?4:9},{
+     y:0,duration:.35,stagger:compact ? .025 : .045,clearProps:'transform'
+    },0);
+ });
+ useScopedMotion(dialog,[opened,selected.id],(element,compact)=>{
+  if(!opened||!element.open)return;
+  gsap.fromTo(element,{opacity:.5,y:compact?5:12,scale:compact?1:.985},{
+   opacity:1,y:0,scale:1,duration:.31,ease:'power2.out',clearProps:'opacity,transform'
+  });
+ });
  const results=rows.filter(r=>(group==='archivo'?r.archive:!r.archive&&(group==='todos'||group===r.group))&&norm([r.nombre,r.group==='produccion'?'producción':groups[r.group],r.codigo_mincetur,r.archive?'':notes[r.key]].join(' ')).includes(norm(q)));
  const pages=Math.ceil(results.length/6);
  function switchGroup(value:string){change(value);go(0);search('')}
  const r=selected,k=r.key,path=paths[k],product=r.group==='produccion',provider=['43','44'].includes(k);
- return <section className="atlas">
+ return <section ref={section} className="atlas">
  <div className="atlas-head"><h1>Catálogo del valle</h1><label><Search size={19}/><input type="search" placeholder="Buscar en esta sección" aria-label="Buscar en esta sección" value={q} onChange={e=>{search(e.target.value);go(0)}}/></label></div>
  <nav aria-label="Categorías del catálogo">{Object.entries(groups).map(([id,name])=><button key={id} aria-pressed={group===id} onClick={()=>switchGroup(id)}>{name}</button>)}</nav>
  <div className="atlas-tools"><span aria-live="polite">{results.length} {results.length===1?'ficha':'fichas'}{group==='archivo'?' · Referencias de 2015–2019 sin acceso confirmado':''}</span><a href="#mapa">Mapa y servicios</a></div>
- <div className="atlas-grid">{results.slice(page*6,page*6+6).map(x=>{const Icon=icons[x.group]||Leaf;const img=!x.archive&&images[x.key];return <button className={'atlas-item '+x.group} key={x.id} onClick={()=>{pick(x);dialog.current?.showModal()}}>
+ <div className="atlas-grid">{results.slice(page*6,page*6+6).map(x=>{const Icon=icons[x.group]||Leaf;const img=!x.archive&&images[x.key];return <button className={'atlas-item '+x.group} key={x.id} onClick={()=>{pick(x);dialog.current?.showModal();setOpened(true)}}>
  {img?<img src={sitePath('assets/'+img+'.webp')} alt=""/>:<Icon size={100} strokeWidth={1}/>}
  <small>{x.archive?'Archivo histórico':x.group==='produccion'?'Producción local':groups[x.group]}</small><strong>{x.nombre.split(' (validar')[0]}</strong></button>})}</div>
  {!results.length&&<p>Sin coincidencias en esta sección. <button onClick={()=>switchGroup(group)}>Limpiar búsqueda</button></p>}
  {pages>1&&<div className="atlas-pages"><button disabled={!page} aria-label="Página anterior" onClick={()=>go(page-1)}><ChevronLeft/></button>{page+1} de {pages}<button disabled={page+1>=pages} aria-label="Página siguiente" onClick={()=>go(page+1)}><ChevronRight/></button></div>}
- <dialog ref={dialog} aria-labelledby="atlas-title" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
+ <dialog ref={dialog} onClose={()=>setOpened(false)} aria-labelledby="atlas-title" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
  <article><button className="atlas-close" aria-label="Cerrar ficha" onClick={()=>dialog.current?.close()}><X/></button>
  <small>{r.archive?'Archivo histórico · 2015–2019':r.codigo_mincetur?'MINCETUR · '+r.codigo_mincetur:groups[r.group]}</small><h2 id="atlas-title">{r.nombre}</h2>
  <p>{r.archive?'El plan local recoge esta referencia en su cuadro '+r.cuadro+'. Su ubicación, estado actual y condiciones de acceso siguen pendientes de verificación. No hay una ruta habilitada confirmada.':notes[k]||attractions.find(x=>x.id==='attraction-'+k)?.description}</p>

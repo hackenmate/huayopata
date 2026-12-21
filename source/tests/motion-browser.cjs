@@ -1,0 +1,73 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),http=require('node:http'),path=require('node:path');
+const root=path.resolve('dist'),prefix='/huayopata/';
+const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.json':'application/json','.mp4':'video/mp4'};
+const server=http.createServer((req,res)=>{
+ const pathname=new URL(req.url,'http://localhost').pathname;
+ if(!pathname.startsWith(prefix)){res.writeHead(404);return res.end()}
+ let file=path.resolve(root,pathname.slice(prefix.length));
+ if(!file.startsWith(root+path.sep)&&file!==root){res.writeHead(404);return res.end()}
+ if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
+ if(!fs.existsSync(file)){file=path.join(root,'404.html');res.statusCode=404}
+ res.setHeader('Content-Type',mime[path.extname(file)]||'application/octet-stream');res.end(fs.readFileSync(file));
+});
+(async()=>{
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base='http://127.0.0.1:'+server.address().port+prefix;
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox']});
+ try{
+  for(const width of [390,1440]){
+   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'no-preference'});
+   const errors=[];page.on('pageerror',error=>errors.push(error.message));
+   // Test with local content and failed external services, without touching public endpoints.
+   await page.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
+   await page.goto(base);
+   await page.getByRole('heading',{name:'Huayopata',exact:true}).waitFor();
+   await page.waitForFunction(()=>document.querySelector('.vista h1').style.opacity==='');
+   assert.equal(await page.locator('.vista-bg.lit').count(),1);
+   const links=page.getByRole('navigation',{name:'Cambiar paisaje'});
+   await links.getByRole('link',{name:'Té de Huyro'}).click();
+   await page.getByRole('heading',{name:'Té de Huyro',exact:true}).waitFor();
+   await page.waitForFunction(()=>document.querySelector('[data-landscape="tea"]').style.opacity==='');
+   assert.equal(await page.locator('[data-landscape="tea"]').evaluate(e=>getComputedStyle(e).opacity),'1');
+   assert.equal(await page.locator('[data-landscape="abra"]').evaluate(e=>getComputedStyle(e).opacity),'0');
+   // Interrupt animations with rapid changes. The final selected scene owns the visible poster.
+   await links.getByRole('link',{name:'Café',exact:true}).click();
+   await links.getByRole('link',{name:'Wamanmarka',exact:true}).click();
+   await links.getByRole('link',{name:'Comunidades',exact:true}).click();
+   await page.getByRole('heading',{name:'Comunidades',exact:true}).waitFor();
+   await page.waitForFunction(()=>document.querySelector('[data-landscape="community"]').style.opacity==='');
+   assert.equal(await page.locator('.vista-bg.lit').getAttribute('data-landscape'),'community');
+   await page.emulateMedia({reducedMotion:'reduce'});
+   await links.getByRole('link',{name:'Abra Málaga',exact:true}).click();
+   await page.getByRole('heading',{name:'Huayopata',exact:true}).waitFor();
+   assert.equal(await page.locator('.vista-bg.lit').evaluate(e=>getComputedStyle(e).opacity),'1');
+   assert.equal(await page.locator('.vista h1').evaluate(e=>e.style.opacity),'');
+   await page.goto(base+'#catalogo');
+   await page.getByRole('heading',{name:'Catálogo del valle'}).waitFor();
+   assert.equal(await page.getByText('19 fichas',{exact:true}).count(),1);
+   await page.getByRole('button',{name:'Archivo histórico',exact:true}).click();
+   assert.equal(await page.getByText(/28 fichas/).count(),1);
+   await page.getByRole('button',{name:'Todo',exact:true}).click();
+   await page.getByRole('searchbox').fill('cacao');
+   await page.getByRole('button',{name:'Producción local Cacao de Huayopata'}).click();
+   await page.getByRole('dialog').waitFor();
+   assert.equal(await page.getByRole('link',{name:'Consultar contactos de cacao'}).getAttribute('href'),prefix+'?tema=cacao#mapa');
+   await page.getByRole('button',{name:'Cerrar ficha'}).click();
+   await page.getByRole('dialog').waitFor({state:'hidden'});
+   await page.emulateMedia({reducedMotion:'no-preference'});
+   await page.getByRole('searchbox').fill('');
+   await page.getByRole('button',{name:'Naturaleza',exact:true}).click();
+   await page.waitForFunction(()=>[...document.querySelectorAll('.atlas-item')].every(e=>e.style.opacity===''));
+   await page.locator('.atlas-item').first().click();
+   await page.getByRole('dialog').waitFor();
+   await page.keyboard.press('Escape');
+   await page.getByRole('dialog').waitFor({state:'hidden'});
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   assert.deepEqual(errors,[]);
+   await page.close();
+   console.log('PASS scenic transitions, interruptions, reduced motion, catalogue and dialog at '+width+'px');
+  }
+ }finally{await browser.close();server.close()}
+})().catch(e=>{console.error(e);server.close();process.exitCode=1});
