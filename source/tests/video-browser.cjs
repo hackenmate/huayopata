@@ -19,7 +19,7 @@ const stories=[['abra','Huayopata'],['tea','Té de Huyro'],['coffee','Café'],['
  const failures=[];
  try{
  for(const width of [1440,390]){
-  const page=await browser.newPage({viewport:{width,height:width===390?844:900},reducedMotion:'no-preference'});
+  const page=await browser.newPage({viewport:{width,height:width===390?844:900},reducedMotion:'no-preference',hasTouch:width===390});
   await page.goto(base);
   const nav=page.getByRole('navigation',{name:'Cambiar paisaje'});
   for(const [id,label] of stories){
@@ -37,17 +37,24 @@ const stories=[['abra','Huayopata'],['tea','Té de Huyro'],['coffee','Café'],['
   try{
    await nav.getByRole('link',{name:'Té de Huyro',exact:true}).click();
    await page.waitForFunction(()=>{const v=document.querySelector('.valley-motion');return document.querySelector('[data-landscape].lit')?.dataset.landscape==='tea'&&v?.currentTime>.1&&!v.paused},null,{timeout:30000});
-   await page.getByRole('button',{name:'Pausar fondo'}).click();
+   const tapFilm=async()=>{const x=Math.round(width*.85),y=230;if(width===390)await page.touchscreen.tap(x,y);else await page.mouse.click(x,y)};
+   assert.equal(await page.locator('.vista video[controls]').count(),0);
+   assert.equal(await page.getByRole('button',{name:'Ver video',exact:true}).count(),0);
+   assert.equal(await page.getByRole('button',{name:'Historia siguiente'}).count(),0);
+   await tapFilm();
    await page.waitForFunction(()=>document.querySelector('.valley-motion')?.paused);
-   await page.getByRole('button',{name:'Reproducir fondo'}).click();
+   assert.equal(await page.locator('.film-surface').getAttribute('data-film-state'),'paused');
+   await tapFilm();
    await page.waitForFunction(()=>!document.querySelector('.valley-motion')?.paused);
-   await page.getByRole('button',{name:'Ver video'}).click();
-   await page.getByRole('dialog').waitFor();
-   await page.waitForFunction(()=>{const v=document.querySelector('dialog video');return v?.videoWidth>0&&v.currentTime>.1},null,{timeout:35000});
-   assert.equal(await page.locator('.valley-motion').evaluate(v=>v.paused),true);
-   await page.getByRole('button',{name:'Cerrar video'}).click();
-   await page.getByRole('dialog').waitFor({state:'hidden'});
-   console.log('PASS live pause, resume, modal at '+width+'px');
+   await page.locator('.film-surface').focus();
+   await page.keyboard.press('Space');
+   await page.waitForFunction(()=>document.querySelector('.valley-motion')?.paused);
+   await page.keyboard.press('Enter');
+   await page.waitForFunction(()=>!document.querySelector('.valley-motion')?.paused);
+   await nav.getByRole('link',{name:'Comunidades',exact:true}).click();
+   await page.waitForFunction(()=>document.querySelector('[data-landscape].lit')?.dataset.landscape==='community');
+   assert.equal(await page.locator('.vista').getAttribute('data-paused'),'false');
+   console.log('PASS video surface click/tap, keyboard pause/resume, navigation without redundant controls at '+width+'px');
    if(process.env.SCREENSHOT_DIR)await page.screenshot({path:path.join(process.env.SCREENSHOT_DIR,'hero-'+width+'.png'),animations:'disabled'});
   }catch(error){failures.push(width+'px controls '+error.message);console.log('FAIL controls '+width+'px '+error.message)}
   if(width===390){
@@ -57,6 +64,19 @@ const stories=[['abra','Huayopata'],['tea','Té de Huyro'],['coffee','Café'],['
     await page.waitForFunction(()=>{const v=document.querySelector('.valley-motion');return v?.currentSrc.includes('coffee-process.mp4')&&v.currentTime>.1&&!v.paused},null,{timeout:35000});
     console.log('PASS mobile film failure, desktop encoding fallback');
    }catch(error){failures.push('fallback '+error.message);console.log('FAIL fallback '+error.message)}
+  }
+  if(width===390){
+   try{
+    await page.goto(base+'descubre/comunidades/');
+    const bird=page.locator('.hv-bird-video video');
+    await bird.scrollIntoViewIfNeeded();
+    assert.equal(await bird.evaluate(v=>v.controls),false);
+    await bird.tap();
+    await page.waitForFunction(()=>{const v=document.querySelector('.hv-bird-video video');return v?.currentTime>.1&&!v.paused},null,{timeout:15000});
+    await bird.tap();
+    await page.waitForFunction(()=>document.querySelector('.hv-bird-video video')?.paused);
+    console.log('PASS inline bird video tap to play/pause');
+   }catch(error){failures.push('inline '+error.message);console.log('FAIL inline '+error.message)}
   }
   await page.close();
  }

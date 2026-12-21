@@ -29,3 +29,8 @@
  border-radius:var(--hv-radius-control);
 }
 .hv-route-loading button{background:var(--hv-color-gold);color:var(--hv-color-ink)}
+
+/* Video surfaces accept clicks/taps and keyboard activation instead of toolbars. */
+video[data-click-video]{cursor:pointer;touch-action:manipulation}
+video[data-click-video]:focus-visible{outline:3px solid #e0ac55;outline-offset:-4px}
+.hv-topic-film>div{pointer-events:none}

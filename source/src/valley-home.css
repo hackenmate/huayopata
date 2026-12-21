@@ -10,7 +10,7 @@
 .vista:before{content:'';z-index:-1;opacity:1;background:linear-gradient(180deg,#031a1ace,transparent 25%,transparent 55%,#021d19f5),linear-gradient(90deg,#061f1fd6,rgba(3,30,24,.45) 42%,transparent 83%)}
 .vista-body{margin:auto 0;padding:32px 0}
 .portal .hv-journey-panel{animation:enterView .45s ease-out both}
-.vista-location,.vista-actions,.vista-actions a,.vista-actions button,.vista-row,.vista-row div,.vista-base nav span,.direct-map{display:flex;align-items:center;gap:10px}
+.vista-location,.vista-actions,.vista-actions a,.vista-row,.vista-row div,.vista-base nav span,.direct-map{display:flex;align-items:center;gap:10px}
 .vista-location{color:#ffdf99;letter-spacing:.17em;font-weight:650;font-size:14px;text-transform:uppercase}
 .portal .vista h1{font:400 clamp(62px,8.8vw,148px)/1.08 Georgia,serif;color:#fffaf1;letter-spacing:-.055em;margin:10px 0 14px}
 .portal .vista p{font-size:clamp(17px,1.45vw,23px);line-height:1.55;max-width:530px;color:#f7fbf5;margin:0;text-wrap:pretty}
@@ -19,11 +19,9 @@
 .vista button{background:none;border:0;padding:0}
 .vista-actions a,.direct-map{background:#f5ce80;padding:16px 24px;border-radius:45px;color:#112e25}
 .vista-actions a:hover,.direct-map:hover{background:#ffe3a6;transform:translateY(-2px)}
-.vista-actions span,.vista-row button,.vista dialog button{border-radius:50%;border:1px solid #ffffff9e;background:#16362c52;display:grid;place-items:center;width:43px;height:43px}
-.vista button:hover span,.vista-row button:hover{background:#ffffff42}
 .vista-row{justify-content:space-between;margin-bottom:13px}
 .vista-row strong{font:400 29px Georgia,serif;letter-spacing:-.025em}
-.vista-row button{width:39px;height:39px}
+
 .vista-base nav{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
 .vista-base nav a{position:relative;height:clamp(106px,15vh,183px);isolation:isolate;overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px #ffffff40}
 .vista-base nav img,.vista-base nav a:after{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;z-index:-2;transition:transform .55s}
@@ -31,11 +29,6 @@
 .vista-base nav span{position:absolute;left:8%;bottom:13%;font-size:clamp(14px,1.25vw,21px);font-weight:600}
 .vista-base nav a[aria-current]{box-shadow:0 0 0 2px #ffd383;color:#ffde99}
 .vista-base nav a:hover img{transform:scale(1.09)}
-.vista dialog{margin:auto;border:0;border-radius:20px;background:#071e19;color:white;width:min(90vw,960px);padding:0}
-.vista dialog::backdrop{background:#00120fd9}
-.vista dialog video{width:100%;max-height:78dvh;display:block}
-.vista dialog button{position:absolute;right:12px;top:12px;z-index:1;background:#061c19cf}
-.vista dialog p{padding:70px 24px}.vista dialog a{color:#ffdc91;text-decoration:underline}
 .valley-panel{padding-top:80px;color:#103929}
 .valley-sub{display:flex;gap:20px;padding:12px 5%;background:#e2eada;flex-wrap:wrap}
 .valley-sub a{font-size:15px;padding:6px 0}
@@ -54,9 +47,8 @@
 .vista-location{font-size:12px;letter-spacing:.09em}
 .portal .vista p{font-size:16px;line-height:1.45}
 .vista-actions{gap:16px;margin-top:18px}
-.vista-actions a,.vista-actions button{font-size:14px;gap:6px}
 .vista-actions a{padding:13px 14px}
-.vista-actions span{width:34px;height:34px}
+
 .vista-body{padding:22px 0}
 .vista-row strong{font-size:24px}
 .vista-base nav{grid-template-columns:repeat(6,1fr)}
@@ -79,23 +71,23 @@
 }
 .vista .valley-motion{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
 .vista .valley-motion.visible{opacity:1}
-.vista .motion-control{position:absolute;right:6%;top:46%;width:46px;height:46px;display:grid;place-items:center;color:#fff;background:#031e19a8;border:1px solid #ffffff91;border-radius:50%;backdrop-filter:blur(10px)}
-.vista .motion-control:hover{background:#062b24}
+
+
 .vista:before{background:linear-gradient(180deg,#021a19d9,transparent 27%,transparent 54%,#011a17f7),linear-gradient(90deg,#051c1bd9,#031d1a80 43%,transparent 89%)}
 .vista-body{text-shadow:0 2px 14px #00140fab}
 .vista-actions a{text-shadow:none}
-@media(max-width:1000px){.vista .motion-control{top:100px;right:5%}.vista:before{background:linear-gradient(#041a18ca,#031c189c 32%,#021915af 68%,#03211c)}}
-@media(max-width:750px){.vista .motion-control{top:76px;width:37px;height:37px}.vista-body{padding-top:44px}}
-.vista .motion-control{z-index:3}
+@media(max-width:1000px){.vista:before{background:linear-gradient(#041a18ca,#031c189c 32%,#021915af 68%,#03211c)}}
+@media(max-width:750px){.vista-body{padding-top:44px}}
+
 .vista-row .shop-local{color:#ffe1a2;margin-left:auto;font-size:15px;border-bottom:1px solid #ffe1a28c;padding:5px 0;margin-right:14px}
-@media(max-width:750px){.vista-row .shop-local{font-size:14px;margin-right:0}.vista-row strong{font-size:20px}.vista-row button{width:34px;height:34px}.vista-row,.vista-row div{gap:6px}}
+@media(max-width:750px){.vista-row .shop-local{font-size:14px;margin-right:0}.vista-row strong{font-size:20px}.vista-row,.vista-row div{gap:6px}}
 @media(max-width:390px){.vista-row strong{font-size:18px}.vista-row .shop-local{font-size:13px}}
 @media(min-width:851px) and (max-width:1150px){.hv-site.portal .hv-global-nav .hv-global-links{gap:5px!important}.hv-site.portal .hv-global-nav .hv-global-links .hv-nav-item>a{padding-inline:5px!important;font-size:14px!important}.portal.home .hv-global-nav{padding-inline:2%!important}}
 
 .vista :is(a,button):focus-visible{outline:2px solid #ffe1a2;outline-offset:5px}
 
 /* Cinematic composition: one full-bleed view, a restrained typography block,
-   persistent chapter navigation, and a visible motion control. */
+   persistent chapter navigation, and direct film interaction. */
 .portal.home .hv-global-nav{
  background:linear-gradient(180deg,#061c19bd,transparent)!important;
 }
@@ -116,8 +108,8 @@
 .portal .vista .vista-body p{font-size:clamp(16px,1.3vw,21px);max-width:510px;line-height:1.62;color:#e9eee6;text-shadow:0 2px 18px #09251e}
 .vista-actions{gap:23px;margin-top:26px}
 .vista-actions a{font-size:15px;padding:14px 22px;background:var(--film-gold);border-radius:7px;gap:11px;box-shadow:0 5px 25px #051d182b}
-.vista-actions button{font-size:14px;gap:10px}
-.vista-actions span{width:40px;height:40px;backdrop-filter:blur(8px);border-color:#ffffff7f}
+
+
 .vista-base{border-top:1px solid #e9efe63b;padding-top:17px}
 .vista-row{margin-bottom:16px}
 .vista-row .vista-chapter{gap:18px}
@@ -125,7 +117,7 @@
 .vista-chapter>span{display:flex;gap:7px;align-items:center;font-size:11px;font-variant-numeric:tabular-nums;color:var(--film-gold);white-space:nowrap}
 .vista-chapter i{width:14px;height:1px;background:#efd49980}
 .vista-row .shop-local{border-bottom:1px solid #f3d29465;font-size:14px;margin-right:17px;letter-spacing:.015em}
-.vista-row button{width:39px;height:39px;border-color:#ffffff56;background:#17382d66}
+
 .vista-base nav{gap:13px}
 .vista-base nav a{height:clamp(92px,13.4vh,150px);border-radius:8px;box-shadow:0 0 0 1px #e6edd22d;background:#102b23}
 .vista-base nav a:after{background:linear-gradient(180deg,transparent 5%,#031a1755 42%,#041e19eb 100%)}
@@ -135,10 +127,6 @@
 .vista-base nav span{left:13px;bottom:13px;gap:8px;font-size:clamp(13px,1.15vw,17px);line-height:1.2;flex-direction:row;align-items:center}
 .scene-line{height:3px;position:absolute;bottom:0;left:0;right:0;background:var(--film-gold);transform-origin:left;opacity:0}
 .vista-base nav a[aria-current] .scene-line{opacity:1}
-.film-controls{display:flex;align-items:center;gap:9px;position:absolute;right:6%;top:44%;z-index:3}
-.film-state{font-size:11px;letter-spacing:.025em;color:#e3e8df;white-space:nowrap;text-shadow:0 1px 8px #071d18;background:#092c2399;border-radius:4px;padding:5px 9px}
-.vista .film-controls .motion-control{position:static;width:43px;height:43px;border-color:#ffffff66;background:#071f19b0}
-.vista dialog{border:1px solid #f0dbab33;border-radius:10px;box-shadow:0 16px 75px #00171080;overflow:hidden}
 @media (max-width:1050px){.vista{padding-inline:4%}.vista-body{max-width:640px}.vista-base nav span{left:10px;font-size:13px}}
 @media (max-width:750px){
  .vista{padding:82px 5% max(20px,env(safe-area-inset-bottom))}
@@ -150,27 +138,38 @@
  .portal .vista .vista-body p{font-size:15px;line-height:1.5;max-width:390px}
  .vista-actions{gap:14px;margin-top:20px}
  .vista-actions a{padding:12px 14px;font-size:13px;gap:7px}
- .vista-actions button{font-size:13px;gap:7px}
- .vista-actions span{width:34px;height:34px}
+ 
+ 
  .vista-base{padding-top:12px}
  .vista-row{margin-bottom:10px}
  .vista-row .vista-chapter{gap:8px;flex-direction:column;align-items:start}
  .vista-row .vista-chapter strong{font-size:20px}
  .vista-chapter>span{font-size:10px;gap:5px}
  .vista-row .shop-local{margin-left:auto;margin-right:2px;font-size:12px}
- .vista-row button{width:33px;height:33px}
+ 
  .vista-base nav{gap:8px}
  .vista-base nav a{height:clamp(64px,9.5svh,94px);border-radius:7px}
  .vista-base nav span{left:9px;bottom:9px;gap:4px;font-size:12px}
  .vista-base nav span svg{width:14px;height:14px}
- .film-controls{right:5%;top:80px;gap:6px}
- .film-state{font-size:10px;padding:5px 7px}
- .vista .film-controls .motion-control{width:33px;height:33px}
 }
 @media (max-width:380px){.vista-base nav span{font-size:11px}.vista-row .vista-chapter strong{font-size:17px}.vista-row .shop-local{font-size:11px}}
 @media(max-height:730px) and (min-width:751px){.vista{padding-block:80px 20px}.vista-body{padding-block:20px}.portal .vista h1{font-size:clamp(60px,8vw,100px)}.vista-base nav a{height:90px}.vista-actions{margin-top:13px}}
 @media(prefers-reduced-motion:reduce){.vista-bg,.valley-motion,.scene-line{transform:none!important}}
-.film-caption{padding:12px 52px 12px 17px;font-size:12px;line-height:1.3;color:#e1d7bc;background:#0b261f}
-.vista dialog button{top:7px;right:9px;width:32px;height:32px}
-.vista dialog button svg{width:17px;height:17px}
-@media(min-width:751px) and (max-width:1050px){.film-controls{top:85px;right:4%}.vista-body{padding-top:52px}}
+
+@media(min-width:751px) and (max-width:1050px){.vista-body{padding-top:52px}}
+
+/* The film is its own control: a transparent accessible hit surface behind
+   real navigation links. All visual chrome stays out of the landscape. */
+.vista .film-surface{
+ position:absolute;inset:0;z-index:0;width:100%;height:100%;
+ padding:0;border:0;border-radius:0;background:transparent!important;
+ cursor:pointer;touch-action:pan-y;box-shadow:none!important;
+}
+.vista .film-surface:hover,.vista .film-surface:active{background:transparent;transform:none}
+.vista .film-surface:focus-visible{outline:2px solid #ffe1a2;outline-offset:-5px}
+.vista-body,.vista-base{position:relative;z-index:1;pointer-events:none}
+.vista-body :is(a,button),.vista-base :is(a,button){pointer-events:auto}
+.vista-row .shop-local{margin-right:0}
+.film-credit{position:absolute;z-index:1;right:6%;top:calc(clamp(90px,11vh,128px) + 3px);color:#ebeee6c9;font-size:10px;font-weight:500;letter-spacing:.025em;pointer-events:none;text-shadow:0 1px 8px #071d18}
+@media(max-width:750px){.film-credit{right:5%;top:84px}.vista-row .vista-chapter{flex-direction:row;align-items:center;gap:9px}.vista-row .vista-chapter strong{font-size:19px}}
+@media(max-width:380px){.vista-row .vista-chapter strong{font-size:16px}}
