@@ -173,3 +173,46 @@
 .film-credit{position:absolute;z-index:1;right:6%;top:calc(clamp(90px,11vh,128px) + 3px);color:#ebeee6c9;font-size:10px;font-weight:500;letter-spacing:.025em;pointer-events:none;text-shadow:0 1px 8px #071d18}
 @media(max-width:750px){.film-credit{right:5%;top:84px}.vista-row .vista-chapter{flex-direction:row;align-items:center;gap:9px}.vista-row .vista-chapter strong{font-size:19px}}
 @media(max-width:380px){.vista-row .vista-chapter strong{font-size:16px}}
+
+/* Native vertical track. One active film, with local posters underneath. */
+.film-track{height:500vh;overflow-anchor:none}
+.film-track .vista{position:sticky;top:0;height:100vh;height:100dvh;min-height:0;box-sizing:border-box}
+.film-track .vista-body{min-height:0}
+.portal.home .film-track .vista .vista-actions .tour-start{
+ display:inline-flex;align-items:center;gap:14px;padding:14px 24px;min-height:46px;
+ border-radius:40px;background:#ffdf9a;color:#15392d;font-size:15px
+}
+.portal.home .film-track .vista-actions a{border-radius:40px}
+.portal.home .film-track .vista .vista-body .tour-intro{
+ font:italic clamp(21px,2.05vw,34px)/1.28 Georgia,serif;color:#fffaf1;max-width:31ch;text-wrap:balance
+}
+.portal.home .film-track .vista .tour-start:hover{background:#fff0cb}
+.film-track .vista-base nav a[aria-current]{box-shadow:0 0 0 2px #ffd790}
+@media(max-width:750px){
+ .portal.home .film-track .vista .vista-body .tour-intro{font-size:clamp(19px,5.4vw,26px)}
+ .portal.home .film-track .vista .vista-actions .tour-start{padding:12px 19px;font-size:14px}
+ .film-track .vista-title h1{font-size:clamp(32px,10.6vw,66px)}
+}
+@media(max-height:740px){
+ .film-track .vista{padding-block:80px 14px}
+ .film-track .vista-body{padding:18px 0}
+ .film-track .vista-actions{margin-top:12px}
+ .film-track .vista-row{margin-bottom:6px}
+ .film-track .vista-base{padding-top:7px}
+ .film-track .vista-base nav a{height:clamp(50px,8vh,70px)}
+ .portal .film-track .vista .vista-body p{font-size:14px;line-height:1.3}
+ .film-track .vista-title h1{font-size:clamp(31px,9vw,62px)}
+}
+@media(max-height:565px){
+ .film-track .vista{padding:66px 4% 10px}
+ .film-track .vista-body{padding:8px 0}
+ .film-track .vista-title h1{font-size:clamp(26px,8vh,42px);margin:0}
+ .film-track .vista-title{padding:0;margin:0}
+ .film-track .vista-row,.film-track .vista-location,.film-track .vista-base nav span svg{display:none}
+ .film-track .vista-base nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ .film-track .vista-base nav a:nth-child(n){grid-column:auto;height:50px}
+ .film-track .vista-base nav span{font-size:clamp(9px,1.8vw,13px);left:3px;bottom:6px;overflow-wrap:anywhere}
+ .film-track .vista-actions{margin-top:7px}
+ .film-track .vista-actions a,.portal.home .film-track .vista .vista-actions .tour-start{font-size:13px;padding:8px 14px;min-height:38px}
+}
+@media(max-height:390px){.film-track .vista-body p{display:none}}

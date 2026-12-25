@@ -22,8 +22,9 @@ const stories=[['abra','Huayopata'],['tea','Té de Huyro'],['coffee','Café'],['
   const page=await browser.newPage({viewport:{width,height:width===390?844:900},reducedMotion:'no-preference',hasTouch:width===390});
   await page.goto(base);
   const nav=page.getByRole('navigation',{name:'Cambiar paisaje'});
+  await nav.waitFor();
   for(const [id,label] of stories){
-   await nav.getByRole('link',{name:label,exact:true}).click();
+   await page.evaluate(i=>window.scrollTo({top:innerHeight*i,behavior:'instant'}),stories.findIndex(item=>item[0]===id));
    try{
     await page.waitForFunction(id=>{const v=document.querySelector('.valley-motion');return document.querySelector('[data-landscape].lit')?.dataset.landscape===id&&v?.classList.contains('visible')&&v.videoWidth>0&&v.currentTime>.18&&!v.paused},id,{timeout:30000});
     const result=await page.locator('.valley-motion').evaluate(v=>({url:v.currentSrc,width:v.videoWidth,height:v.videoHeight,seconds:+v.duration.toFixed(2),time:v.currentTime}));

@@ -7,7 +7,6 @@ import PlanningIcon from './PlanningIcon';
 import JourneyInterlude from './JourneyInterlude';
 import {MapPinned,CloudSun,Handshake,ChevronDown} from 'lucide-react';
 import ModuleBoundary from './ModuleBoundary';
-import ValleyTour from './ValleyTour';
 import ValleyHome from './ValleyHome';
 import {gsap,useScopedMotion} from './lib/motion';
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
@@ -31,11 +30,11 @@ useScopedMotion(panelRef,[hash],(root,compact)=>{
 });
 useEditorialReveal(hash);
 useEffect(()=>{const update=()=>setHash(location.hash.slice(1));window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update)},[]);
-useEffect(()=>{window.scrollTo({top:0,behavior:'instant'});if(hash==='guia-llegada'||hash==='dudas-visita'){const d=document.getElementById(hash) as HTMLDetailsElement;if(d)d.open=true}},[hash]);
+useEffect(()=>{if(panel==='home')return;window.scrollTo({top:0,behavior:'instant'});if(hash==='guia-llegada'||hash==='dudas-visita'){const d=document.getElementById(hash) as HTMLDetailsElement;if(d)d.open=true}},[hash]);
 useEffect(()=>{if(map&&!hash.startsWith('mapa/ruta/')&&hash!=='servicios-del-valle'&&hash!=='mapa'){const go=()=>{const el=document.getElementById(hash);if(el)el.scrollIntoView();return !!el};if(go())return;const observer=new MutationObserver(()=>{if(go())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});return()=>observer.disconnect()}},[hash]);
 return <main className={'hv-site portal '+panel}>
 <SiteHeader key={panel} view={panel}/>
-{panel==='home'?<><ValleyHome hash={hash}/><ValleyTour/></>:<div ref={panelRef} className="valley-panel" key={hash}>
+{panel==='home'?<ValleyHome hash={hash}/>:<div ref={panelRef} className="valley-panel" key={hash}>
 {(map||panel==="discover")&&<nav className="valley-sub">
 {panel==='discover'&&<><a href="#catalogo">Catálogo</a><a href="#descubre">El distrito</a><a href="#naturaleza">Naturaleza</a><a href="#celebra">Próximas fechas</a></>}
 {panel==='map'&&<><a href="#catalogo">Catálogo</a><a href="#planifica">Planifica</a><a href="#mapa">Mapa</a><a href="#quedate">Alojamiento</a><a href="#emergencias">Emergencias</a></>}

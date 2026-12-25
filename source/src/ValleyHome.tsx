@@ -1,4 +1,4 @@
-import {useState,useRef,useEffect} from 'react';
+import {useState,useRef,useEffect,useLayoutEffect} from 'react';
 import {Mountain,Leaf,Coffee,Landmark,Users,MapPin,Compass,ArrowDown} from 'lucide-react';
 import {sitePath} from './lib/site';
 import {useContent} from './lib/content';
@@ -17,7 +17,30 @@ const icons=[Mountain,Leaf,Coffee,Landmark,Users];
 const photo=(name:string)=>sitePath('assets/'+(name.includes('/')?'':'content/')+name+'.webp');
 export default function ValleyHome({hash}:{hash:string}){
  const {scenes}=useContent();
- const idx=Math.max(0,cards.findIndex(item=>item[0]===hash));
+ const fromHash=Math.max(0,cards.findIndex(item=>item[0]===hash));
+ const [idx,setIdx]=useState(fromHash);
+ const track=useRef<HTMLDivElement>(null);
+ const jump=(i:number)=>{
+  const rail=track.current;
+  if(!rail)return;
+  const y=rail.getBoundingClientRect().top+window.scrollY;
+  window.scrollTo({top:y+i*(rail.offsetHeight-window.innerHeight)/(cards.length-1),behavior:'instant'});
+  setIdx(i);
+ };
+ // Keep native scrolling, including PageUp, PageDown, touch and the scrollbar.
+ useLayoutEffect(()=>{
+  jump(fromHash);
+  const sync=()=>{
+   const rail=track.current;
+   if(!rail)return;
+   const range=Math.max(1,rail.offsetHeight-window.innerHeight);
+   const progress=Math.min(1,Math.max(0,-rail.getBoundingClientRect().top/range));
+   setIdx(Math.round(progress*(cards.length-1)));
+  };
+  window.addEventListener('scroll',sync,{passive:true});
+  window.addEventListener('resize',sync);
+  return()=>{window.removeEventListener('scroll',sync);window.removeEventListener('resize',sync)};
+ },[hash]);
  const [id,,image,title,body,slug,cta]=cards[idx];
  const stage=useRef<HTMLElement>(null);
  const previousScene=useRef(id);
@@ -70,22 +93,18 @@ export default function ValleyHome({hash}:{hash:string}){
  const filmKey=films.join('|');
  const poster=photo(image);
  const touch=useRef([0,0]);
- function move(step:number){location.hash=cards[(idx+step+cards.length)%cards.length][0]}
- return <section ref={stage} className="vista" data-paused={paused} aria-label="Historias de Huayopata" onTouchStart={e=>{touch.current=[e.touches[0].clientX,e.touches[0].clientY]}} onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current[0];if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-touch.current[1])*1.6)move(dx<0?1:-1)}} onKeyDown={e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}}>
+ function move(step:number){jump((idx+step+cards.length)%cards.length)}
+ return <div ref={track} className="film-track" style={{height:cards.length*100+'dvh'}}><section ref={stage} className="vista" data-paused={paused} aria-label="Historias de Huayopata" onTouchStart={e=>{touch.current=[e.touches[0].clientX,e.touches[0].clientY]}} onTouchEnd={e=>{const dx=e.changedTouches[0].clientX-touch.current[0];if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-touch.current[1])*1.6)move(dx<0?1:-1)}} onKeyDown={e=>{if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)}}>
  {cards.map(([key,,src])=><div key={key} data-landscape={key} className={'vista-bg '+(key===id?'lit':'')} style={{backgroundImage:'url('+photo(src)+')'}}/>)}
  <Scenery key={id+filmKey} sources={films} saved={paused} setSaved={setPaused} poster={poster} position={small?scene?.mobileObjectPosition:undefined}/>
  <div className="vista-body" aria-live="polite"><div key={id}>
  <span className="vista-location"><MapPin size={18}/> La Convención · Cusco, Perú</span>
  <div className="vista-title"><h1>{title}</h1></div><p className={idx===0?'tour-intro':undefined}>{body}</p>
- <div className="vista-actions">{idx===0&&hash!=='abra'?<button type="button" className="tour-start" onClick={()=>{
-  const start=document.getElementById('recorrido');
-  start?.focus({preventScroll:true});
-  if(start)window.scrollTo({top:start.getBoundingClientRect().top+window.scrollY-80,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
- }}>Recorrer el valle <ArrowDown size={18}/></button>:<a href={sitePath('descubre/'+slug+'/')}><Compass size={20}/>{cta}</a>}
+ <div className="vista-actions">{idx===0&&hash!=='abra'?<button type="button" className="tour-start" onClick={()=>jump(1)}>Recorrer el valle <ArrowDown size={18}/></button>:<a href={sitePath('descubre/'+slug+'/')}><Compass size={20}/>{cta}</a>}
  </div>
  </div></div>
  <div className="vista-base"><div className="vista-row"><div className="vista-chapter"><strong>Explora el valle</strong><span aria-label={'Historia '+(idx+1)+' de '+cards.length}>{String(idx+1).padStart(2,'0')}<i/> {String(cards.length).padStart(2,'0')}</span></div><a className="shop-local" href="#catalogo/produccion">Té, café y cacao</a></div>
- <nav aria-label="Cambiar paisaje">{cards.map(([key,label,src],i)=>{const Icon=icons[i];return <a key={key} href={'#'+key} aria-current={idx===i?'true':undefined}><img src={photo(src)} alt=""/><span><Icon size={18}/>{label}</span><i aria-hidden="true" className="scene-line"/></a>})}</nav></div>
+ <nav aria-label="Cambiar paisaje">{cards.map(([key,label,src],i)=>{const Icon=icons[i];return <a key={key} href={'#'+key} onClick={e=>{if(!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();jump(i)}}} aria-current={idx===i?'true':undefined}><img src={photo(src)} alt=""/><span><Icon size={18}/>{label}</span><i aria-hidden="true" className="scene-line"/></a>})}</nav></div>
 
- </section>
+ </section></div>
 }

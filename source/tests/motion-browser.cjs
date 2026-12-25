@@ -28,24 +28,18 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('.vista-bg.lit').count(),1);
    await page.getByRole('button',{name:'Reintentar video de fondo'}).waitFor({timeout:20000});
    assert.equal(await page.locator('.vista-bg.lit').evaluate(e=>getComputedStyle(e).opacity),'1');
+   const chapters=['abra','tea','coffee','wamanmarka','community'];
+   assert.equal(await page.locator('.hv-tour, .hv-tour-routes').count(),0);
    await page.getByRole('button',{name:'Recorrer el valle'}).click();
-   await page.waitForFunction(()=>document.querySelector('#recorrido').getBoundingClientRect().top<110);
-   assert.equal(await page.locator('.hv-tour article').count(),4);
-   for(const card of await page.locator('.hv-tour article').all()){
-    await card.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
-    const pic=width<801?card.locator('img'):page.locator('.hv-tour-photo .selected');
-    const src=await card.locator('img').getAttribute('src');
-    await page.waitForFunction(src=>Array.from(document.querySelectorAll('.hv-tour img')).some(img=>img.getAttribute('src')===src&&img.offsetWidth>0&&img.naturalWidth>0&&(img.closest('article')||img.classList.contains('selected'))),src);
-    assert.ok(await pic.isVisible());
+   await page.waitForFunction(()=>document.querySelector('.vista-bg.lit')?.getAttribute('data-landscape')==='tea',null,{timeout:5000});
+   for(const i of [2,3,4,3,2,1,0]){
+    await page.evaluate(i=>window.scrollTo({top:innerHeight*i,behavior:'instant'}),i);
+    await page.waitForFunction(id=>document.querySelector('.vista-bg.lit')?.getAttribute('data-landscape')===id,chapters[i],{timeout:5000});
+    assert.equal(await page.locator('.vista-base [aria-current]').count(),1);
+    assert.ok(await page.locator('.vista').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<3));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    }
-   const planner=page.locator('.hv-tour-routes');
-   await planner.getByRole('button',{name:'3 días'}).click();
-   await planner.getByText('Conocerlo sin prisa',{exact:true}).waitFor();
-   await planner.getByRole('button',{name:'2 días'}).click();
-   await planner.getByRole('button',{name:'1 día'}).click();
-   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-   console.log('PASS continuous journey, four local photos and trip lengths at '+width+'px');
+   console.log('PASS 5 single-stage stories, vertical scroll both directions, no duplicate gallery '+width);
    const links=page.getByRole('navigation',{name:'Cambiar paisaje'});
    await links.getByRole('link',{name:'Té de Huyro'}).click();
    await page.getByRole('heading',{name:'Té de Huyro',exact:true}).waitFor();
@@ -107,7 +101,8 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    await page.goto(base+'#rutas');
    const trail=page.locator('.trail');
-   await trail.getByRole('button',{name:'3 días'}).click();
+   for(const label of ['2 días','1 día','3 días'])await trail.getByRole('button',{name:label}).click();
+   await trail.getByText('Conocerlo sin prisa',{exact:true}).waitFor();
    await trail.getByRole('button',{name:'Reproducir recorrido'}).click();
    await trail.getByRole('button',{name:'Pausar recorrido'}).click();
    await trail.getByRole('button',{name:'Parada siguiente'}).click();
