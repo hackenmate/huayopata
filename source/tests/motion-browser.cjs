@@ -84,7 +84,7 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('searchbox').fill('Calquiña');
    await page.locator('.atlas-item').click();
    await page.getByRole('dialog').getByText('Calquiña',{exact:true}).waitFor();
-   assert.ok(await page.locator('dialog figure img').evaluate(img=>img.naturalWidth>0));
+   await page.waitForFunction(()=>document.querySelector('dialog[open] figure img')?.naturalWidth>0,null,{timeout:9000});
    await page.keyboard.press('Escape');
    console.log('PASS 19 photo cards, 4 pages, location search and photo details at '+width+'px');
    await page.getByRole('button',{name:'Archivo histórico',exact:true}).click();
