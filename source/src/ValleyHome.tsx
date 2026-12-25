@@ -110,7 +110,7 @@ export default function ValleyHome({hash}:{hash:string}){
       <span className="vista-location"><MapPin size={17} aria-hidden="true"/> {label}</span>
       <div className="vista-title"><h1 id="chapter-cover"><span>Distrito de</span>{' '}<span>Huayopata</span></h1></div>
       <p className="hv-cover-lead">{body}</p>
-      <div className="vista-actions"><a href="#abra" onClick={e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const first=document.getElementById("abra");if(first){e.preventDefault();first.scrollIntoView({behavior:preferStill()?"instant":"smooth",block:"start"})}}}>{cta} <ArrowDown size={20} aria-hidden="true"/></a></div>
+      <div className="vista-actions"><a href="#abra" onClick={e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const first=document.getElementById("abra");if(first){e.preventDefault();window.scrollTo({top:window.scrollY+first.getBoundingClientRect().top,behavior:preferStill()?"instant":"smooth"})}}}>{cta} <ArrowDown size={20} aria-hidden="true"/></a></div>
       <small className="hv-cover-project">Guía turística independiente</small>
      </div></div>
      <figure className="hv-cover-photo">
