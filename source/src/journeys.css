@@ -1,0 +1,58 @@
+.trail{--pine:#0e392e;--sand:#ffdf9f;background:#f5f3e9;color:var(--pine);padding:clamp(28px,4vw,68px) 6vw;font:16px/1.5 system-ui}
+.hv-tour-routes .trail{background:#10372e;color:#fffaf0}
+.trail-top,.trail-actions,.trail-tabs,.trail-plan li,.trail-plan button,.trail-plan a,.trail-scene a,.trail-scene button{display:flex;align-items:center}
+.trail-top{justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.trail-cap,.trail-plan small{font:700 11px/1.45 system-ui;letter-spacing:.15em;text-transform:uppercase}
+.trail .trail-top h2,.trail .trail-plan h3,.trail-caption strong{font:400 clamp(34px,4vw,66px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:8px 0;color:inherit;text-wrap:balance}
+.trail-tabs{gap:6px}
+.trail button,.trip-guide button,.trip-choices button{cursor:pointer;border:0;background:none;color:inherit;font:inherit}
+.trail .trail-tabs button{border:1px solid #819889;border-radius:30px;font:650 14px system-ui;padding:12px 22px;min-height:46px}
+.trail-tabs button[aria-pressed=true],.trail-tabs button:hover{background:var(--pine);color:white}
+.hv-tour-routes .trail-tabs button:is([aria-pressed=true],:hover){color:var(--pine);background:var(--sand)}
+.trail-grid{display:grid;grid-template-columns:55% 45%;border-radius:20px;overflow:hidden;background:#fffdf5;color:var(--pine);border:1px solid #17312426}
+.trail-scene{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;background:#13352b;min-height:530px;color:white;padding:clamp(24px,3.2vw,56px);overflow:hidden}
+.trail-scene>img,.trail-scene:after{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.trail-scene:after{content:"";z-index:-1;background:linear-gradient(#061b1855,transparent 24%,#061d19a6 55%,#031a16fc)}
+.trail-scene>img,.trip-guide>img,.trail-caption{animation:trip-photo .85s ease-out both}
+@keyframes trip-photo{from{opacity:.45;transform:scale(1.05)}to{opacity:1;transform:scale(1)}}
+.trail-count,.trail-scene .trail-play{position:absolute;top:22px;left:24px;background:#062b24bf;border-radius:40px;padding:10px 16px;font:600 13px system-ui;letter-spacing:.12em}
+.trail .trail-scene button{border-radius:50%;width:46px;height:46px;background:#092e29a3;border:1px solid #ffffff90;color:white;justify-content:center}
+.trail-scene .trail-play{left:auto;right:22px;padding:10px}
+.trail-scene button:hover{background:#10372e}
+.trail-caption{margin-top:126px}
+.trail-caption .trail-cap{color:var(--sand)}
+.trail-caption strong{display:block;font-size:clamp(38px,4.4vw,82px);overflow-wrap:anywhere}
+.trail .trail-caption p{max-width:44ch;color:white;line-height:1.55;margin:14px 0 24px}
+.trail-actions{gap:9px;flex-wrap:wrap}
+.trail .trail-actions a{min-height:46px;gap:9px;border-radius:32px;background:var(--sand);padding:10px 20px;color:#113c31;text-decoration:none;font:650 15px system-ui;margin-right:auto}
+.trail-meter{position:absolute;bottom:0;inset-inline:0;height:5px;background:#ffffff4a}
+.trail-meter i{display:block;background:var(--sand);height:100%;transform-origin:left;transition:transform .6s ease}
+.trail-plan{padding:clamp(24px,2.8vw,50px);align-self:center;min-width:0}
+.trail-plan .trail-cap,.trail-plan small{color:#835121}
+.trail .trail-plan h3{font-size:clamp(31px,3vw,54px)}
+.trail .trail-plan p,.trail .trail-bottom{font:15px/1.55 system-ui;color:inherit;margin:12px 0}
+.trail-plan ol{list-style:none;padding:0;margin:19px 0;display:grid;gap:4px}
+.trail-plan li{border-radius:10px;padding:4px 8px;border:1px solid transparent}
+.trail-plan li:is(.chosen,:hover){background:#e9eddf;border-color:#d0dbbe}
+.trail .trail-plan button{flex:1;gap:14px;text-align:left;font:600 16px/1.3 system-ui;padding:4px;min-width:0}
+.trail-plan img{width:64px;height:49px;object-fit:cover;border-radius:6px}
+.trail-plan small{display:block;font-size:10px;letter-spacing:.09em;margin-bottom:3px}
+.trail-plan li a{width:44px;min-height:44px;justify-content:center;color:#10372e}
+.trail .trail-plan .trail-advice,.trail .trail-bottom{font-size:13px}
+.trail .trail-more{font:650 14px system-ui;color:var(--pine);min-height:44px;text-underline-offset:4px}
+.trail .trail-bottom{margin:20px 0 0}
+.trail :is(button,a):focus-visible,.vd .trip-guide :is(button,a):focus-visible{outline:3px solid #d39832;outline-offset:2px}
+@media(max-width:950px){
+.trail-grid{grid-template-columns:1fr}
+.trail-scene{min-height:460px}
+.trail{padding:32px 4vw}
+.trail-top{margin-bottom:16px}
+.trail .trail-tabs button{padding:10px 18px}
+.trail-plan{padding:24px 18px}
+.trail .trail-actions a{padding:10px 13px;font-size:14px}
+.trail-actions{gap:6px}
+.trail .trail-plan button{font-size:15px;gap:9px}
+.trail-scene{padding:24px 18px 28px}
+.trail-plan img{width:52px}
+}
+@media(prefers-reduced-motion:reduce){.trail-scene>img,.trip-guide>img,.trail-caption{animation:none}.trail-meter i{transition:none}}

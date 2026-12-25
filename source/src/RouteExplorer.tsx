@@ -1,30 +1,50 @@
-import {useState} from 'react';
-import {ArrowRight,Clock3,MapPin,Mountain,Leaf,Landmark} from 'lucide-react';
+import {useEffect,useState} from 'react';
+import {ArrowUpRight,ChevronLeft,ChevronRight,MapPinned,Pause,Play} from 'lucide-react';
 import {sitePath} from './lib/site';
+import {journeys,readTrip,stagePhoto,tripHash} from './journeys';
+import './journeys.css';
 
-type Stop={label:string;detail:string;url?:string};
-type Journey={days:number;name:string;tag:string;description:string;stops:Stop[];note:string};
-const journeys:Journey[]=[
- {days:1,name:'El valle en una jornada',tag:'PAISAJE Y SABORES',description:'Una primera mirada a la transición andina y a la producción local.',stops:[
- {label:'Abra Málaga',detail:'Paisaje de altura y cambio de clima.',url:sitePath('/descubre/abra-malaga')},
- {label:'Descenso hacia el valle',detail:'Paradas únicamente en zonas seguras y autorizadas.'},
- {label:'Huyro · té o café',detail:'Visita a una finca que confirme atención.',url:sitePath('/descubre/te')}],note:'Recorrido orientativo. Consulta transporte, carretera y disponibilidad antes de salir.'},
- {days:2,name:'Sabores y memoria',tag:'AGROTURISMO Y PATRIMONIO',description:'Más tiempo para conversar con productores y conocer el patrimonio del valle.',stops:[
- {label:'Día 1 · Abra Málaga y Huyro',detail:'Transición ecológica y llegada al valle.',url:sitePath('/descubre/abra-malaga')},
- {label:'Día 1 · Experiencia productiva',detail:'Té o café con un anfitrión confirmado.',url:sitePath('/descubre/cafe')},
- {label:'Día 2 · Wamanmarka',detail:'Patrimonio con condiciones de acceso verificadas.',url:sitePath('/descubre/wamanmarka')},
- {label:'Día 2 · Gastronomía local',detail:'Consulta el directorio para encontrar una parada.'}],note:'Wamanmarka requiere confirmar el permiso y el acceso vigente.'},
- {days:3,name:'Conocerlo sin prisa',tag:'NATURALEZA Y CULTURA',description:'Una propuesta pausada que añade naturaleza y tiempo en el valle.',stops:[
- {label:'Día 1 · Altura y bosque',detail:'Abra Málaga y llegada al valle.',url:sitePath('/descubre/abra-malaga')},
- {label:'Día 2 · Té, café y comunidad',detail:'Experiencias coordinadas y descanso en Huyro.',url:sitePath('/descubre/comunidades')},
- {label:'Día 3 · Patrimonio o naturaleza',detail:'Wamanmarka o una salida a Pasto Grande, según acceso.',url:sitePath('/descubre/wamanmarka')}],note:'Pasto Grande no tiene inicio de sendero ni coordenadas de acceso verificadas en el mapa; coordina con un responsable local.'}
-];
 export default function RouteExplorer(){
- const [index,setIndex]=useState(0);const journey=journeys[index];
- return <section className="hv-journeys" id="rutas" aria-labelledby="journeys-title">
- <div className="hv-journeys-head"><span>EXPLORA A TU RITMO</span><h2 id="journeys-title">¿Cuánto tiempo le darías al valle?</h2><p>Tres ideas para organizar tu visita. Elige la duración para ver las paradas de cada recorrido.</p></div>
- <div className="hv-journeys-tabs" role="group" aria-label="Duración propuesta">{journeys.map((item,i)=><button key={item.days} aria-pressed={index===i} onClick={()=>setIndex(i)}>{item.days} {item.days===1?'día':'días'}</button>)}</div>
- <div className="hv-journey-panel" key={journey.days}><div className="hv-journey-copy"><span>{journey.tag}</span><h3>{journey.name}</h3><p>{journey.description}</p><div className="hv-journey-note"><Clock3 size={18}/><span>Duración orientativa por jornadas; tiempos de traslado por confirmar.</span></div><p className="hv-journey-caution">{journey.note}</p><a className="hv-journey-cta" href="#mapa">Consultar mapa y servicios <ArrowRight size={18}/></a></div><ol className="hv-journey-stops">{journey.stops.map((stop,i)=><li key={stop.label}><span>{String(i+1).padStart(2,'0')}</span><div><strong>{stop.label}</strong><p>{stop.detail}</p>{stop.url&&<a href={stop.url}>Explorar historia <ArrowRight size={15}/></a>}</div></li>)}</ol></div>
- <div className="hv-journeys-foot"><Mountain size={18}/><Leaf size={18}/><Landmark size={18}/><span>Rutas inspiracionales, no paquetes turísticos ni indicaciones GPS. Confirma accesos, anfitriones y condiciones del viaje.</span></div>
- </section>;
+ const initial=readTrip(location.hash);
+ const [route,setRoute]=useState(initial?.route??0);
+ const [step,setStep]=useState(initial?.step??0);
+ const [playing,play]=useState(false);
+ const trip=journeys[route],stop=trip.stops[step],size=trip.stops.length;
+ function select(i:number){play(false);setStep((i+size)%size)}
+ useEffect(()=>{
+  if(!playing)return;
+  const timer=window.setTimeout(()=>{if(step===size-1)play(false);else setStep(step+1)},7500);
+  const pause=()=>{if(document.hidden)play(false)};
+  document.addEventListener('visibilitychange',pause);
+  return()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',pause)};
+ },[playing,step,size]);
+ return <section className="trail" id="rutas" aria-labelledby="journeys-title">
+  <div className="trail-top"><div><span className="trail-cap">Rutas por Huayopata</span>
+   <h2 id="journeys-title">¿Cuánto tiempo tienes?</h2></div>
+   <div className="trail-tabs" role="group" aria-label="Duración propuesta">{journeys.map((item,i)=><button key={item.name} aria-pressed={route===i} onClick={()=>{select(0);setRoute(i)}}>{i+1} {i?'días':'día'}</button>)}</div>
+  </div>
+  <div className="trail-grid">
+   <div className="trail-scene">
+    <img key={route+'-'+step} src={stagePhoto(stop)} alt={stop.caption}/>
+    <div className="trail-count">0{step+1} / 0{size}</div>
+    <button className="trail-play" aria-label={playing?'Pausar recorrido':'Reproducir recorrido'} onClick={()=>{if(!playing&&step===size-1)setStep(0);play(!playing)}}>{playing?<Pause/>:<Play/>}</button>
+    <div className="trail-caption" aria-live={playing?'off':'polite'}><span className="trail-cap">Día {stop.day} · {stop.caption}</span>
+     <strong>{stop.title}</strong><p>{stop.detail}</p>
+     <div className="trail-actions"><a href={tripHash('mapa',route,step)}><MapPinned size={17}/> Ver en el mapa</a>
+     <button aria-label="Parada anterior" onClick={()=>select(step-1)}><ChevronLeft/></button>
+     <button aria-label="Parada siguiente" onClick={()=>select(step+1)}><ChevronRight/></button></div>
+    </div>
+    <div className="trail-meter"><i style={{transform:'scaleX('+((step+1)/size)+')'}}/></div>
+   </div>
+   <div className="trail-plan"><span className="trail-cap">{trip.tag}</span><h3>{trip.name}</h3><p>{trip.description}</p>
+    <ol>{trip.stops.map((s,i)=><li key={s.title} className={i===step?'chosen':''}>
+     <button aria-pressed={i===step} onClick={()=>select(i)}><img src={stagePhoto(s)} alt=""/><span><small>Día {s.day}{s.caption.startsWith('Opción')?' · '+s.caption.split(' · ')[0]:''}</small>{s.title}</span></button>
+     {s.story&&<a aria-label={'Explorar historia de '+s.title} href={sitePath('/descubre/'+s.story+'/')}><ArrowUpRight size={19}/></a>}
+    </li>)}</ol>
+    <p className="trail-advice">{trip.note}</p>
+    <a href="#mapa" className="trail-more">Consultar mapa y servicios ↗</a>
+   </div>
+  </div>
+  <p className="trail-bottom">Itinerarios orientativos. Confirma traslados, accesos y disponibilidad antes de viajar. Los puntos del mapa no indican un trayecto GPS.</p>
+ </section>
 }

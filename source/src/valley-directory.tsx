@@ -7,6 +7,8 @@ import "leaflet/dist/leaflet.css";
 import "leaflet.markercluster/dist/MarkerCluster.css";
 import {type ServicePlace} from "./service-data";
 import "./valley-directory.css";
+import {journeys,readTrip,stagePhoto,tripHash} from './journeys';
+import {ChevronLeft as BackStage,ChevronRight as NextStage} from 'lucide-react';
 import {attractions} from "./attractions";
 const cats=[
 {id:"naturaleza",name:"Naturaleza",short:"Naturaleza",line:"Bosques, agua y paisajes.",icon:Sprout,img:""},
@@ -58,7 +60,10 @@ function createPin(p:ServicePlace,number:string){
 const visitTip=(p:ServicePlace)=>p.category==="emergencias"?"Indica qué ocurrió, tu ubicación y cuántas personas necesitan ayuda.":p.category==="dormir"?"Consulta habitaciones, precio y horario de ingreso.":p.category==="comer"?"Consulta el horario de atención y el menú del día.":p.category==="sabores"?"Coordina la visita o degustación antes de acudir.":"Consulta atención, horario y disponibilidad antes de ir.";
 export default function ValleyDirectory({active=true}:{active?:boolean}){
  const {places:servicePlaces,status:contentStatus}=useContent();
- const [topicContext,setTopicContext]=useState(()=>{const value=new URLSearchParams(window.location.search).get("tema");return value==="te"||value==="cafe"||value==="cacao"?value:null});
+ const [trip,setTrip]=useState(()=>readTrip(location.hash));
+ const guide=useRef<HTMLDivElement>(null);
+ const stage=trip?journeys[trip.route].stops[trip.step]:null;
+ const [topicContext,setTopicContext]=useState(()=>{if(trip)return null;const value=new URLSearchParams(window.location.search).get("tema");return value==="te"||value==="cafe"||value==="cacao"?value:null});
  const [mobileView,setMobileView]=useState<"mapa"|"lugares"|"guardados">(topicContext?"lugares":"mapa"),[category,setCategory]=useState(topicContext?"sabores":"todos"),[query,setQuery]=useState(""),[savedOnly,setSavedOnly]=useState(false),[saved,setSaved]=useState<string[]>([]),[ready,setReady]=useState(false),[selected,setSelected]=useState<ServicePlace|null>(null),[notice,setNotice]=useState(""),[expanded,setExpanded]=useState(false);
  const [mapReady,setMapReady]=useState(false),[tilesReady,setTilesReady]=useState(false),[mapError,setMapError]=useState(""),[loadMap,setLoadMap]=useState(false),[mapAttempt,setMapAttempt]=useState(0),[fit,setFit]=useState(0);
  const mount=useRef<HTMLDivElement>(null),map=useRef<LeafletMap|null>(null),layer=useRef<MarkerClusterGroup|null>(null),markers=useRef<Record<string,Marker>>({}),lib=useRef<typeof import("leaflet")|null>(null);
@@ -66,7 +71,10 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
  const selectFromMap=(p:ServicePlace)=>{setSelected(p);setMobileView("mapa")};
  const selectedRef=useRef(selectFromMap); selectedRef.current=selectFromMap;
  useEffect(()=>{if(selected&&window.innerWidth<=760)requestAnimationFrame(()=>detailRef.current?.focus({preventScroll:true}))},[selected]);
- const places=useMemo(()=>[...attractions,...servicePlaces],[servicePlaces]);
+ const places=useMemo(()=>[...attractions.map(p=>{
+  const files:Record<string,string>={'attraction-pasto-grande':'12460','attraction-12465':'12465','attraction-12942':'12942','attraction-6916':'6916','attraction-6911':'6911','attraction-abra-malaga':'3700'};
+  return files[p.id]?{...p,image:sitePath('assets/catalog/'+files[p.id]+'.webp')}:p;
+ }),...servicePlaces],[servicePlaces]);
  const visible=useMemo(()=>places.filter(p=>(!topicContext||(p.category==="sabores"&&new RegExp("\\b"+topicContext+"\\b").test(norm(p.name+" "+p.kind+" "+p.description))))&&(category==="todos"||(category==="atractivos"&&["naturaleza","patrimonio"].includes(p.category))||p.category===category)&&(!savedOnly||saved.includes(p.id))&&norm(p.name+" "+p.area+" "+p.kind+" "+p.description+" "+(p.phone||"")).includes(norm(query.trim()))),[category,query,savedOnly,saved,places,topicContext]);
  const mapped=useMemo(()=>visible.filter(p=>p.lat!=null&&p.lng!=null),[visible]);
  const current=selected&&visible.some(p=>p.id===selected.id)?selected:null;
@@ -113,15 +121,48 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
   }
   return()=>{cancelled=true};
  },[current,mapReady,mapped,mobileView]);
+ // Animate to a documented point only. Unlocated stops keep the district overview.
+ useEffect(()=>{
+  const m=map.current,L=lib.current;
+  if(!m||!mapReady||!L||!stage||current||mobileView!=='mapa')return;
+  m.stop();m.invalidateSize({pan:false});
+  const point=mapped.find(p=>p.id===stage.pin);
+  if(!point){
+   if(mapped.length)m.fitBounds(L.latLngBounds(mapped.map(p=>[p.lat!,p.lng!])),{padding:[38,38],maxZoom:14,animate:false});
+   return;
+  }
+  const coords=L.latLng(point.lat!,point.lng!);
+  const halo=L.circleMarker(coords,{radius:26,color:'#975317',weight:3,fillColor:'#ffcc60',fillOpacity:.32,interactive:false,className:'trip-halo'}).addTo(m);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)m.setView(coords,stage.zoom,{animate:false});
+  else m.flyTo(coords,stage.zoom,{duration:1.15});
+  return()=>{halo.remove();if(map.current===m)m.stop()};
+ },[stage,mapReady,mapped,current,mobileView]);
+ useEffect(()=>{
+  if(!trip)return;
+  const handle=requestAnimationFrame(()=>{
+   const el=guide.current;
+   if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-98,behavior:'instant'});
+  });
+  return()=>cancelAnimationFrame(handle);
+ },[trip]);
+ function guideTo(route:number,step:number){
+  clearTopic();setSelected(null);setSavedOnly(false);setQuery('');setCategory('todos');setMobileView('mapa');
+  setTrip({route,step});
+  history.replaceState(null,'',tripHash('mapa',route,step));
+ }
+ function leaveTour(){
+  if(!trip)return;
+  setTrip(null);setFit(v=>v+1);history.replaceState(null,'','#mapa');
+ }
  function clearTopic(){
   setTopicContext(null);
   const url=new URL(window.location.href);
   if(url.searchParams.has("tema")){url.searchParams.delete("tema");window.history.replaceState(null,"",url)}
  }
- function showAll(keepQuery=false){
+ function showAll(keepQuery=false){leaveTour();
   clearTopic();setCategory("todos");if(!keepQuery)setQuery("");setSavedOnly(false);setSelected(null);setMobileView("lugares");
  }
- function showSaved(enabled:boolean){
+ function showSaved(enabled:boolean){leaveTour();
   clearTopic();setCategory("todos");setQuery("");setSavedOnly(enabled);setSelected(null);setMobileView(enabled?"guardados":"lugares");
  }
  const categoryLabel=category==="todos"?"Todas las categorías":category==="atractivos"?"Atractivos":cats.find(c=>c.id===category)?.short||category;
@@ -129,20 +170,33 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
  function selectPlace(p:ServicePlace,trigger:HTMLButtonElement){selectionTrigger.current=trigger;setMobileView("lugares");setSelected(p);if(window.innerWidth<=760)requestAnimationFrame(()=>document.querySelector(".vd-detail")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"}))}
  function toggle(p:ServicePlace){setSaved(s=>s.includes(p.id)?s.filter(id=>id!==p.id):[...s,p.id]);setNotice(saved.includes(p.id)?"Lugar retirado de tus guardados.":"Lugar guardado en este navegador.")}
  function download(){const list=places.filter(p=>saved.includes(p.id));const t=["MIS LUGARES · HUAYOPATA VIVA","Confirma atención y acceso antes de visitar.",...list.map(p=>p.name+"\n"+p.area+"\n"+routeLink(p)+"\n"+(p.phone||"")+"\n"+p.source)].join("\n\n");const url=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="Mis-lugares-Huayopata.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice("Tus lugares están descargados. Los mapas necesitan conexión.")}
- function locate(){if(!navigator.geolocation){setNotice("Tu navegador no ofrece ubicación.");return}setNotice("Buscando tu ubicación…");navigator.geolocation.getCurrentPosition(pos=>{const L=lib.current,m=map.current;if(!L||!m)return;L.circleMarker([pos.coords.latitude,pos.coords.longitude],{radius:8}).addTo(m).bindPopup("Tu ubicación aproximada").openPopup();m.setView([pos.coords.latitude,pos.coords.longitude],14,{animate:false});setNotice("Ubicación mostrada. No se guarda en este sitio.")},()=>setNotice("No se pudo obtener tu ubicación. Puedes explorar el mapa manualmente."),{timeout:10000,maximumAge:60000})}
+ function locate(){leaveTour();if(!navigator.geolocation){setNotice("Tu navegador no ofrece ubicación.");return}setNotice("Buscando tu ubicación…");navigator.geolocation.getCurrentPosition(pos=>{const L=lib.current,m=map.current;if(!L||!m)return;L.circleMarker([pos.coords.latitude,pos.coords.longitude],{radius:8}).addTo(m).bindPopup("Tu ubicación aproximada").openPopup();m.setView([pos.coords.latitude,pos.coords.longitude],14,{animate:false});setNotice("Ubicación mostrada. No se guarda en este sitio.")},()=>setNotice("No se pudo obtener tu ubicación. Puedes explorar el mapa manualmente."),{timeout:10000,maximumAge:60000})}
  return <section className="vd" id="quedate" aria-labelledby="stay-title">
- <div className="vd-tool-intro"><span className="vd-eyebrow">MAPA Y SERVICIOS</span><div><h2 id="stay-title">Encuentra lo que necesitas.</h2><p>Busca un lugar, filtra por tipo o explora el mapa. Los accesos y horarios deben confirmarse antes de salir.</p></div></div>
- <div className="vd-directory" id="directorio-del-valle"><div className="vd-directory-head"><div><span className="vd-eyebrow">EL VALLE, CERCA DE TI</span><h2>Una buena parada.<br/><em>Justo por aquí.</em></h2></div><p>Descubre atractivos y servicios de Huayopata. Acerca el mapa o filtra por categoría. Toca un punto o una ficha para conocer el lugar y abrir las indicaciones.</p></div>
+ <div className="vd-tool-intro valley-map-head"><span className="vd-eyebrow">MAPA Y SERVICIOS</span><div><h2 id="stay-title">El valle en el mapa</h2><p>Elige una ruta para recorrer sus paradas o busca un lugar por nombre y categoría.</p></div></div>
+ <div className="vd-directory" id="directorio-del-valle">
 
  <div className="vd-map-entry" id="mapa"><span id="mapa-servicios" className="vd-anchor" aria-hidden="true"/>
  <div className="vd-map-access"><p>Los números de la lista coinciden con los puntos del mapa. Toca un grupo para acercarte.</p><a href="#emergencias"><ShieldCheck size={17}/> Contactos de emergencia</a></div>
  {topicContext&&<div className="vd-topic-context" role="status"><div><strong>{topicContext==="te"?"Lugares relacionados con el té":topicContext==="cacao"?"Lugares relacionados con el cacao":"Lugares relacionados con el café"}</strong><p>Referencias del directorio. Consulta atención y coordina antes de ir.</p><a href={sitePath(topicContext==="cacao"?"/#catalogo/produccion":"/descubre/"+topicContext+"/#visita")}>← Volver</a></div><button onClick={()=>showAll()}>Ver todos los lugares</button></div>}
- <div className="vd-controls vd-controls-simplified" id="resultados-servicios"><label className="vd-search"><Search size={20}/><span className="vd-sr">Buscar servicios</span><input aria-label="Buscar servicios" type="search" placeholder="Buscar lugar o zona…" value={query} onChange={e=>{setQuery(e.target.value);setMobileView("lugares");setSelected(null)}}/>{query&&<button aria-label="Limpiar búsqueda" onClick={()=>setQuery("")}><X size={17}/></button>}</label><button className="vd-saved" aria-pressed={savedOnly} onClick={()=>showSaved(!savedOnly)}><Heart size={18}/> <span>Guardados</span><b>{saved.length}</b></button></div>
- <div className="vd-filter-row"><details className="vd-filter-panel"><summary><SlidersHorizontal size={17}/> Filtrar <span>{category==="todos"?"Todos":category==="atractivos"?"Atractivos":cats.find(c=>c.id===category)?.short||"Todos"}</span></summary><div className="vd-filters" aria-label="Filtrar servicios">{[{id:"todos",short:"Todos"},{id:"atractivos",short:"Atractivos"},...cats].map(c=><button key={c.id} aria-pressed={category===c.id} onClick={()=>{clearTopic();setCategory(c.id);setMobileView("lugares");setSelected(null)}}>{c.short}<span>{c.id==="todos"?places.length:c.id==="atractivos"?attractions.length:places.filter(p=>p.category===c.id).length}</span></button>)}</div></details>{saved.length>0&&<button className={"vd-download-link"+(mobileView==="guardados"?" is-saved-view":"")} onClick={download}><Download size={16}/> Descargar guardados</button>}</div>
+ {!trip&&!topicContext&&<div className="trip-choices" role="group" aria-label="Recorrer una ruta en el mapa">{journeys.map((j,i)=>
+ <button key={j.name} onClick={()=>guideTo(i,0)}><img src={stagePhoto(j.stops[[0,1,3][i]])} alt=""/><span><small>{i+1} {i?'días':'día'}</small>{j.name}</span><NextStage size={18}/></button>)}</div>}
+ <div className="vd-controls vd-controls-simplified" id="resultados-servicios"><label className="vd-search"><Search size={20}/><span className="vd-sr">Buscar servicios</span><input aria-label="Buscar servicios" type="search" placeholder="Buscar lugar o zona…" value={query} onChange={e=>{leaveTour();setQuery(e.target.value);setMobileView("lugares");setSelected(null)}}/>{query&&<button aria-label="Limpiar búsqueda" onClick={()=>setQuery("")}><X size={17}/></button>}</label><button className="vd-saved" aria-pressed={savedOnly} onClick={()=>showSaved(!savedOnly)}><Heart size={18}/> <span>Guardados</span><b>{saved.length}</b></button></div>
+ <div className="vd-filter-row"><details className="vd-filter-panel"><summary><SlidersHorizontal size={17}/> Filtrar <span>{category==="todos"?"Todos":category==="atractivos"?"Atractivos":cats.find(c=>c.id===category)?.short||"Todos"}</span></summary><div className="vd-filters" aria-label="Filtrar servicios">{[{id:"todos",short:"Todos"},{id:"atractivos",short:"Atractivos"},...cats].map(c=><button key={c.id} aria-pressed={category===c.id} onClick={()=>{leaveTour();clearTopic();setCategory(c.id);setMobileView("lugares");setSelected(null)}}>{c.short}<span>{c.id==="todos"?places.length:c.id==="atractivos"?attractions.length:places.filter(p=>p.category===c.id).length}</span></button>)}</div></details>{saved.length>0&&<button className={"vd-download-link"+(mobileView==="guardados"?" is-saved-view":"")} onClick={download}><Download size={16}/> Descargar guardados</button>}</div>
  <div className="vd-filter-context"><p>{savedOnly?"Tus guardados":categoryLabel}{topicContext?" · "+(topicContext==="te"?"Té":topicContext==="cacao"?"Cacao":"Café"):""}{query.trim()?<> · Búsqueda: <strong>«{query.trim()}»</strong></>:null}</p>{(category!=="todos"||topicContext||savedOnly||query)&&<button onClick={()=>showAll()}>Restablecer búsqueda</button>}</div>
- <div className="vd-mobile-tabs" role="group" aria-label="Vista del directorio"><button aria-pressed={mobileView==="mapa"} onClick={()=>setMobileView("mapa")}><MapPin size={16} aria-hidden="true"/>Mapa</button><button aria-pressed={mobileView==="lugares"} onClick={()=>{setMobileView("lugares");setSavedOnly(false)}}><Search size={16} aria-hidden="true"/>Lugares</button><button aria-pressed={mobileView==="guardados"} onClick={()=>showSaved(true)}><Heart size={16} aria-hidden="true"/>Guardados ({saved.length})</button></div>
+ <div className="vd-mobile-tabs" role="group" aria-label="Vista del directorio"><button aria-pressed={mobileView==="mapa"} onClick={()=>setMobileView("mapa")}><MapPin size={16} aria-hidden="true"/>Mapa</button><button aria-pressed={mobileView==="lugares"} onClick={()=>{leaveTour();setMobileView("lugares");setSavedOnly(false)}}><Search size={16} aria-hidden="true"/>Lugares</button><button aria-pressed={mobileView==="guardados"} onClick={()=>showSaved(true)}><Heart size={16} aria-hidden="true"/>Guardados ({saved.length})</button></div>
+ {trip&&stage&&<div className="trip-guide" ref={guide}>
+  <img key={stage.photo} src={stagePhoto(stage)} alt={stage.caption}/>
+  <div aria-live="polite"><small>Día {stage.day} · Parada {trip.step+1} de {journeys[trip.route].stops.length}{stage.caption.startsWith('Opción')?' · '+stage.caption.split(' · ')[0]:''}</small>
+   <strong>{stage.title}</strong><span>{stage.pin&&!mapped.some(p=>p.id===stage.pin)?'Referencia no disponible en esta vista':stage.reference}</span></div>
+  <div className="trip-nav">
+   <button aria-label="Parada anterior en el mapa" disabled={!trip.step} onClick={()=>guideTo(trip.route,trip.step-1)}><BackStage/></button>
+   <button aria-label="Parada siguiente en el mapa" disabled={trip.step===journeys[trip.route].stops.length-1} onClick={()=>guideTo(trip.route,trip.step+1)}><NextStage/></button>
+   <a href={tripHash('rutas',trip.route,trip.step)}>Ver itinerario</a>
+   <button onClick={leaveTour}>Mapa libre</button>
+  </div>
+ </div>}
  <div className={"vd-map-layout vd-mobile-"+mobileView+(expanded?" vd-expanded":"")}><div className="vd-results"><div className="vd-result-count" aria-live="polite"><SlidersHorizontal size={15}/>{visible.length} fichas · {mapped.length} puntos en el mapa</div><div className="vd-list">{visible.map(p=><article key={p.id} className={"vd-result"+(current?.id===p.id?" is-selected":"")}><button className="vd-select" onClick={e=>selectPlace(p,e.currentTarget)} aria-pressed={current?.id===p.id}><span className={"vd-list-icon vd-color-"+p.category}><Icon place={p}/></span><span><small>{p.kind} · {p.area}</small><strong>{p.name}</strong><span className="vd-location-label">{p.contactOnly?"Atención telefónica · "+(p.phoneDisplay||p.phone):p.lat!=null?<>Punto {String(mapped.findIndex(item=>item.id===p.id)+1).padStart(2,"0")} · Ubicado en el mapa</>:"Ubicación exacta por confirmar"}</span></span></button><button className="vd-heart" aria-label={(saved.includes(p.id)?"Quitar guardado: ":"Guardar: ")+p.name} aria-pressed={saved.includes(p.id)} onClick={()=>toggle(p)}><Heart size={19} fill={saved.includes(p.id)?"currentColor":"none"}/></button></article>)}{!visible.length&&<div className="vd-empty">{savedOnly&&!saved.length?<Heart aria-hidden="true"/>:<Search aria-hidden="true"/>}<h3>{savedOnly&&!saved.length?"Tu viaje empieza con un lugar":"No encontramos esa parada"}</h3><p>{savedOnly&&!saved.length?"Toca el corazón de una ficha para guardarla aquí y consultarla después.":savedOnly?"Ningún guardado coincide con esta búsqueda. Prueba otro nombre.":"No hay coincidencias en esta selección. Revisa los filtros o prueba otro nombre."}</p>{query.trim()&&(category!=="todos"||topicContext||savedOnly)&&<button onClick={()=>showAll(true)}>Buscar «{query.trim()}» en todo el directorio</button>}<button onClick={()=>showAll()}>{savedOnly&&!saved.length?"Descubrir lugares":"Mostrar todos los lugares"}</button></div>}</div></div>
- <div className="vd-map-side"><div className="vd-map-tools"><span><MapPin size={15}/> Huayopata · Perú</span><div><button disabled={!mapReady} onClick={()=>setFit(x=>x+1)}>Ver puntos</button><button disabled={!mapReady} onClick={locate} aria-label="Mostrar mi ubicación"><LocateFixed size={18}/></button><button onClick={()=>setExpanded(!expanded)} aria-pressed={expanded}>{expanded?"Reducir":"Ampliar"}</button></div></div><div className="vd-map" ref={mount} aria-label="Mapa interactivo de servicios de Huayopata"/>{(!mapReady||!tilesReady)&&!mapError&&<div className="vd-map-loading" role="status">Preparando el mapa del valle…</div>}{mapError&&<div className="vd-map-recovery" role="status"><p>{mapError}</p><button onClick={()=>{setMapError("");setMapAttempt(v=>v+1)}}>Reintentar mapa ↻</button></div>}
+ <div className="vd-map-side"><div className="vd-map-tools"><span><MapPin size={15}/> Huayopata · Perú</span><div><button disabled={!mapReady} onClick={()=>{leaveTour();setFit(x=>x+1)}}>Ver puntos</button><button disabled={!mapReady} onClick={locate} aria-label="Mostrar mi ubicación"><LocateFixed size={18}/></button><button onClick={()=>setExpanded(!expanded)} aria-pressed={expanded}>{expanded?"Reducir":"Ampliar"}</button></div></div><div className="vd-map" ref={mount} aria-label="Mapa interactivo de servicios de Huayopata"/>{(!mapReady||!tilesReady)&&!mapError&&<div className="vd-map-loading" role="status">Preparando el mapa del valle…</div>}{mapError&&<div className="vd-map-recovery" role="status"><p>{mapError}</p><button onClick={()=>{setMapError("");setMapAttempt(v=>v+1)}}>Reintentar mapa ↻</button></div>}
  <div ref={detailRef} className="vd-detail" tabIndex={-1} aria-label={current?"Ficha de "+current.name:"Detalle del lugar"} aria-live="polite">{current?<><div className="vd-detail-head"><span className={"vd-list-icon vd-color-"+current.category}><Icon place={current}/></span><div><small>{current.kind} · {current.area}</small><h3>{current.name}</h3></div><button aria-label="Cerrar ficha" onClick={()=>{setSelected(null);selectionTrigger.current?.focus({preventScroll:true})}}><X size={18}/></button></div>{current.image&&<img className="vd-detail-photo" src={current.image} alt={"Imagen del capítulo "+current.name} loading="lazy"/>}<p>{current.description}</p>{current.topic&&<a className="vd-topic-link" href={sitePath("/descubre/"+current.topic)}>Explorar esta historia <ArrowUpRight size={17}/></a>}<div className="vd-place-facts"><div><span>UBICACIÓN</span><strong>{current.area}</strong><small>{current.lat!=null?`${current.lat.toFixed(5)}, ${current.lng?.toFixed(5)}`:current.contactOnly?"Contacto telefónico; sin marcador en el mapa":"Punto exacto por confirmar"}</small></div><div><span>{current.category==="emergencias"?"AL PEDIR AYUDA":"ANTES DE VISITAR"}</span><strong>{visitTip(current)}</strong><small>{current.category==="emergencias"?"Sigue las indicaciones del operador.":"Horario y disponibilidad no confirmados."}</small></div></div>{current.lat==null&&!current.contactOnly&&<p className="vd-unlocated">Sin punto confirmado en este mapa. Consulta la ubicación con el establecimiento.</p>}<div className="vd-detail-actions">{!current.contactOnly&&<a className="vd-primary" href={current.lat!=null?routeLink(current):searchLink(current)} target="_blank" rel="noreferrer"><Navigation size={16}/>{current.lat!=null?"Cómo llegar":"Buscar ubicación"}</a>}{current.phone&&<a href={"tel:"+current.phone}><Phone size={16}/> Llamar {current.phoneDisplay||current.phone}</a>}{current.whatsapp&&<a href={current.whatsapp} target="_blank" rel="noreferrer">WhatsApp ↗</a>}<button aria-pressed={saved.includes(current.id)} onClick={()=>toggle(current)}><Heart size={16}/>{saved.includes(current.id)?"Guardado":"Guardar"}</button></div><div className="vd-source"><span>Fuente: </span><a href={current.source} target="_blank" rel="noreferrer">{current.sourceLabel} <ExternalLink size={12}/></a><span> · {current.note}</span>{current.coordinateSource&&<a href={current.coordinateSource} target="_blank" rel="noreferrer"> Referencia cartográfica ↗</a>}{current.phoneSource&&<a href={current.phoneSource} target="_blank" rel="noreferrer"> Fuente del teléfono ↗</a>}</div></>:<div className="vd-map-invite"><MapPin/><div><h3>Tu próxima pausa empieza con un punto.</h3><p>Selecciona un lugar. Aquí encontrarás cómo llegar, su referencia y el contacto disponible.</p></div></div>}</div></div></div>
  {contentStatus==="backup"&&<p role="status" className="vd-notice">Mostrando la copia guardada de los servicios; no se pudo consultar la base de datos.</p>}<div className="vd-map-foot"><a href={sitePath("/calendario/")}>Celebraciones del distrito · Calendario vivo ↗</a><p>Selección de referencias públicas, con mayor cobertura en Huyro y el corredor de Amaybamba. No es un censo completo ni indica disponibilidad en tiempo real. Confirma atención antes de ir.</p><a href={sitePath("/servicios-huayopata.json")} download>Datos y fuentes ↓</a><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Corregir un punto ↗</a></div><p className="vd-notice" role="status">{notice}</p>
  </div>

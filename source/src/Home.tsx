@@ -17,8 +17,8 @@ const ValleyDirectory = lazy(() => import("@/valley-directory"));
 
 export default function Index(){
 const [hash,setHash]=useState(()=>location.hash.slice(1));
-const map=['mapa','servicios-del-valle','mapa-servicios','quedate','emergencias','directorio-del-valle'].includes(hash);
-const panel=hash.split('/')[0]==='catalogo'?'catalog':map?'map':(['planifica','guia-llegada','dudas-visita'].includes(hash)?'plan':(['rutas','experiencias'].includes(hash)?'routes':(['descubre','galeria','naturaleza','celebra','archivo'].includes(hash)?'discover':'home')));
+const map=hash.startsWith('mapa/ruta/')||['mapa','servicios-del-valle','mapa-servicios','quedate','emergencias','directorio-del-valle'].includes(hash);
+const panel=hash.split('/')[0]==='catalogo'?'catalog':map?'map':(['planifica','guia-llegada','dudas-visita'].includes(hash)?'plan':(hash.startsWith('rutas/ruta/')||['rutas','experiencias'].includes(hash)?'routes':(['descubre','galeria','naturaleza','celebra','archivo'].includes(hash)?'discover':'home')));
 const panelRef=useRef<HTMLDivElement>(null);
 useScopedMotion(panelRef,[hash],(root,compact)=>{
  // Keep the map's containing block stable so Leaflet and anchored links
@@ -32,7 +32,7 @@ useScopedMotion(panelRef,[hash],(root,compact)=>{
 useEditorialReveal(hash);
 useEffect(()=>{const update=()=>setHash(location.hash.slice(1));window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update)},[]);
 useEffect(()=>{window.scrollTo({top:0,behavior:'instant'});if(hash==='guia-llegada'||hash==='dudas-visita'){const d=document.getElementById(hash) as HTMLDetailsElement;if(d)d.open=true}},[hash]);
-useEffect(()=>{if(map&&hash!=='servicios-del-valle'&&hash!=='mapa'){const go=()=>{const el=document.getElementById(hash);if(el)el.scrollIntoView();return !!el};if(go())return;const observer=new MutationObserver(()=>{if(go())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});return()=>observer.disconnect()}},[hash]);
+useEffect(()=>{if(map&&!hash.startsWith('mapa/ruta/')&&hash!=='servicios-del-valle'&&hash!=='mapa'){const go=()=>{const el=document.getElementById(hash);if(el)el.scrollIntoView();return !!el};if(go())return;const observer=new MutationObserver(()=>{if(go())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});return()=>observer.disconnect()}},[hash]);
 return <main className={'hv-site portal '+panel}>
 <SiteHeader key={panel} view={panel}/>
 {panel==='home'?<><ValleyHome hash={hash}/><ValleyTour/></>:<div ref={panelRef} className="valley-panel" key={hash}>

@@ -178,3 +178,52 @@
 .vd .vd-search:focus-within{outline:2px solid #87513b;outline-offset:3px}
 .vd .vd-search input:focus-visible{outline:none}
 .vd .vd-empty button{display:block;margin:8px auto;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+
+/* Trip navigator */
+.portal.map .vd{padding:26px 5vw 55px}
+.vd .valley-map-head{display:flex;justify-content:space-between;align-items:center;padding:4px 0 17px}
+.valley-map-head>div{display:flex;align-items:center;flex:1;gap:4vw;justify-content:space-between}
+.vd .valley-map-head h2{font-size:clamp(34px,3.5vw,60px);margin:0}
+.vd .valley-map-head p{max-width:40ch;margin:0}
+.vd .valley-map-head>.vd-eyebrow{display:none}
+.vd .vd-directory{margin-top:12px}
+.vd .trip-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+.vd .trip-choices button,.vd .trip-guide{display:flex;align-items:center;gap:16px;text-align:left;border-radius:12px;overflow:hidden;background:#10392e;color:white;padding:0 16px 0 0;border:0;cursor:pointer}
+.vd .trip-choices button:hover{background:#225543}
+.vd .trip-choices img{width:30%;height:98px;object-fit:cover;transition:transform .45s}
+.vd .trip-choices button:hover img{transform:scale(1.06)}
+.vd .trip-choices span,.vd .trip-guide strong{flex:1;font:400 clamp(20px,1.7vw,28px)/1.12 Georgia,serif;letter-spacing:-.02em}
+.vd .trip-choices small,.vd .trip-guide small{display:block;color:#ffdf9f;text-transform:uppercase;font:700 11px/1.45 system-ui;letter-spacing:.12em;margin-bottom:4px}
+.vd .trip-guide{cursor:auto;margin-bottom:12px}
+.vd .trip-guide>img{width:18%;height:116px;object-fit:cover}
+.vd .trip-guide strong{display:block}
+.vd .trip-guide span{display:block;font:14px/1.4 system-ui;color:#e3eddf;margin-top:4px}
+.vd .trip-nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-left:auto}
+.vd .trip-nav :is(button,a){display:inline-flex;color:white;border:1px solid #ffffff73;min-height:44px;min-width:44px;align-items:center;justify-content:center;border-radius:40px;font:600 14px system-ui;padding:9px;text-decoration:none;background:none;cursor:pointer}
+.vd .trip-nav a{padding-inline:16px;background:#ffdf9f;color:#173b31}
+.vd .trip-nav button:disabled{opacity:.4;cursor:default}
+.vd .trip-nav button:enabled:hover{background:#ffffff23}
+.vd .trip-halo{animation:hvFocus 1.15s ease-out both}
+@keyframes hvFocus{from{opacity:0}to{opacity:1}}
+.vd .vd-map-layout{border-radius:15px}
+.vd .vd-detail .vd-detail-photo{width:100%;height:clamp(170px,20vw,290px);object-fit:cover;border-radius:10px}
+@media(max-width:980px){
+ .vd .trip-guide{display:grid;grid-template-columns:110px 1fr;padding:10px;gap:10px}
+ .vd .trip-guide>img{width:100%;height:94px;border-radius:8px}
+ .vd .trip-nav{grid-column:1/-1;margin:0;justify-content:center}
+ .vd .trip-choices button{gap:9px;padding-right:8px}
+ .vd .trip-choices span{font-size:18px}
+}
+@media(max-width:760px){
+ .portal.map .vd{padding:18px 4vw 32px}
+ .vd .valley-map-head>div{display:block}
+ .vd .valley-map-head p{margin-top:9px}
+ .vd .trip-choices{grid-template-columns:1fr;gap:6px}
+ .vd .trip-choices img{width:24%;height:64px}
+ .vd .trip-guide{grid-template-columns:25% 1fr}
+ .vd .trip-guide span{font-size:12px}
+ .vd .trip-nav{gap:4px}
+ .vd .trip-nav :is(button,a){font-size:12px;padding:6px}
+ .vd .trip-guide small{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.vd .trip-halo{animation:none}.vd .trip-choices button:hover img{transform:none}}
