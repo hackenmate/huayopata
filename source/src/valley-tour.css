@@ -1,0 +1,43 @@
+.portal.home .hv-global-nav[data-away="true"]{background:#0b3029f7!important;box-shadow:0 2px 14px #071c181a!important}
+.portal.home .hv-global-nav{transition:background-color .3s}
+.portal.home .vista .vista-actions{flex-wrap:wrap}
+.portal.home .vista .vista-actions a{border-radius:40px}
+.portal.home .vista .vista-actions .tour-start{display:inline-flex;align-items:center;gap:14px;padding:14px 24px;min-height:46px;border-radius:40px;background:#ffdf9a;color:#15392d;font-size:15px}
+.portal.home .vista .vista-actions .tour-start:hover{background:#fff0cb}
+.portal.home .vista .vista-body .tour-intro{font:italic clamp(21px,2.05vw,34px)/1.28 Georgia,serif;color:#fffaf1;max-width:31ch;text-wrap:balance}
+.hv-tour{display:grid;grid-template-columns:51% minmax(0,1fr);background:#f7f4ea;color:#103d30;scroll-margin-top:0}
+.hv-tour-photo{position:sticky;top:0;height:100svh;overflow:hidden;background:#10372e}
+.hv-tour-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .72s ease}
+.hv-tour-photo img.selected{opacity:1}
+.hv-tour article{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 6vw 70px}
+.hv-tour article>img{display:none}
+.hv-tour small{font:700 12px/1.5 system-ui;letter-spacing:.16em;text-transform:uppercase;color:#805021}
+.portal .hv-tour h2{font:400 min(5.65vw,106px)/1.02 Georgia,serif;letter-spacing:-.05em;margin:24px 0;color:#103d30;text-wrap:balance}
+.hv-tour p{font:400 clamp(17px,1.3vw,22px)/1.65 system-ui;max-width:38ch;margin:0 0 26px;color:#344f45}
+.hv-tour a,.hv-tour-end a{display:inline-flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid currentColor;text-decoration:none;color:inherit;font:600 15px system-ui}
+.hv-tour a:hover{color:#855020}
+.hv-tour-routes .hv-journeys{background:#10372e;color:#faf6e8}
+.hv-tour-routes .hv-journeys-head :is(span,h2,p),.hv-tour-routes .hv-journeys-foot,.hv-tour-routes .hv-journeys-foot span{color:#faf6e8}
+.hv-tour-routes .hv-journeys-head span,.hv-tour-routes .hv-journeys-foot svg{color:#ffdf9a}
+.hv-tour-routes .hv-journey-panel{color:#10372e}
+.hv-tour-routes .hv-journeys-tabs button{border-color:#ffdf9a;background:transparent;color:#fff}
+.hv-tour-routes .hv-journeys-tabs button:is(:hover,[aria-pressed=true]){background:#ffdf9a;color:#10372e}
+.hv-tour-end{display:flex;align-items:center;gap:12px 3vw;padding:28px 6vw;flex-wrap:wrap;background:#082720;color:#faf6e8}
+.hv-tour-end strong{margin-right:auto;font:26px Georgia,serif}
+.hv-tour-end a{border:0}
+.hv-tour-end a:hover{text-decoration:underline}
+@media(max-width:800px){
+ .hv-tour{display:block;scroll-margin-top:74px}
+ .hv-tour-photo{display:none}
+ .hv-tour article{min-height:0;padding:40px 6vw 28px}
+ .hv-tour article>img{display:block;object-fit:cover;width:100%;height:clamp(250px,48svh,500px);margin-bottom:28px}
+ .portal .hv-tour h2{font-size:clamp(38px,12vw,72px);margin:15px 0}
+ .hv-tour-end strong{width:100%}
+ .hv-tour-end{column-gap:22px}
+ .portal.home .vista .vista-body .tour-intro{font-size:clamp(19px,5.4vw,26px)}
+ .portal.home .vista .vista-actions .tour-start{padding:12px 19px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .portal.home .hv-global-nav,.hv-tour-photo img{transition:none}
+ .hv-tour-routes .hv-journey-panel{animation:none}
+}

@@ -1,5 +1,5 @@
 import {useState,useRef,useEffect} from 'react';
-import {Mountain,Leaf,Coffee,Landmark,Users,MapPin,Compass} from 'lucide-react';
+import {Mountain,Leaf,Coffee,Landmark,Users,MapPin,Compass,ArrowDown} from 'lucide-react';
 import {sitePath} from './lib/site';
 import {useContent} from './lib/content';
 import Scenery from './Scenery';
@@ -7,7 +7,7 @@ import {scrollScrubScenes} from './scroll-scrub-scenes';
 import {gsap,useScopedMotion} from './lib/motion';
 import './valley-home.css';
 const cards=[
- ['abra','Huayopata','world/huayopata-intro-poster','Huayopata','Entre Abra Málaga y la ceja de selva, recorre el distrito que reúne paisajes andinos, té, café y cacao.','abra-malaga','Explorar Abra Málaga'],
+ ['abra','Huayopata','world/huayopata-intro-poster','Huayopata','De la niebla del Abra Málaga a los campos de té de Huyro.','abra-malaga','Explorar Abra Málaga'],
  ['tea','Té de Huyro','tea','Té de Huyro','De las hojas recién cosechadas a una taza de té verde o negro. Conoce el trabajo de los productores de Huyro.','te','Descubrir el té'],
  ['coffee','Café','coffee','Café del valle','Del fruto maduro al grano seco, descubre cómo las familias del valle trabajan el café.','cafe','Conocer el café'],
  ['wamanmarka','Wamanmarka','wamanmarka','Wamanmarka','Conoce el pasado inca del valle de Amaybamba a través de sus patios y recintos de piedra. La visita requiere permiso previo.','wamanmarka','Explorar el sitio'],
@@ -76,8 +76,12 @@ export default function ValleyHome({hash}:{hash:string}){
  <Scenery key={id+filmKey} sources={films} saved={paused} setSaved={setPaused} poster={poster} position={small?scene?.mobileObjectPosition:undefined}/>
  <div className="vista-body" aria-live="polite"><div key={id}>
  <span className="vista-location"><MapPin size={18}/> La Convención · Cusco, Perú</span>
- <div className="vista-title"><h1>{title}</h1></div><p>{body}</p>
- <div className="vista-actions"><a href={hash==='abra'||idx!==0?sitePath('descubre/'+slug+'/'):'#catalogo'}><Compass size={20}/>{idx===0&&hash!=='abra'?'Explorar Huayopata':cta}</a>
+ <div className="vista-title"><h1>{title}</h1></div><p className={idx===0?'tour-intro':undefined}>{body}</p>
+ <div className="vista-actions">{idx===0&&hash!=='abra'?<button type="button" className="tour-start" onClick={()=>{
+  const start=document.getElementById('recorrido');
+  start?.focus({preventScroll:true});
+  start?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }}>Recorrer el valle <ArrowDown size={18}/></button>:<a href={sitePath('descubre/'+slug+'/')}><Compass size={20}/>{cta}</a>}
  </div>
  </div></div>
  <div className="vista-base"><div className="vista-row"><div className="vista-chapter"><strong>Explora el valle</strong><span aria-label={'Historia '+(idx+1)+' de '+cards.length}>{String(idx+1).padStart(2,'0')}<i/> {String(cards.length).padStart(2,'0')}</span></div><a className="shop-local" href="#catalogo/produccion">Té, café y cacao</a></div>

@@ -28,6 +28,24 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('.vista-bg.lit').count(),1);
    await page.getByRole('button',{name:'Reintentar video de fondo'}).waitFor({timeout:20000});
    assert.equal(await page.locator('.vista-bg.lit').evaluate(e=>getComputedStyle(e).opacity),'1');
+   await page.getByRole('button',{name:'Recorrer el valle'}).click();
+   await page.waitForFunction(()=>document.querySelector('#recorrido').getBoundingClientRect().top<110);
+   assert.equal(await page.locator('.hv-tour article').count(),4);
+   for(const card of await page.locator('.hv-tour article').all()){
+    await card.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+    const pic=width<801?card.locator('img'):page.locator('.hv-tour-photo .selected');
+    const src=await card.locator('img').getAttribute('src');
+    await page.waitForFunction(src=>Array.from(document.querySelectorAll('.hv-tour img')).some(img=>img.getAttribute('src')===src&&img.offsetWidth>0&&img.naturalWidth>0&&(img.closest('article')||img.classList.contains('selected'))),src);
+    assert.ok(await pic.isVisible());
+   }
+   const planner=page.locator('.hv-tour-routes');
+   await planner.getByRole('button',{name:'3 días'}).click();
+   await planner.getByText('Conocerlo sin prisa',{exact:true}).waitFor();
+   await planner.getByRole('button',{name:'2 días'}).click();
+   await planner.getByRole('button',{name:'1 día'}).click();
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+   console.log('PASS continuous journey, four local photos and trip lengths at '+width+'px');
    const links=page.getByRole('navigation',{name:'Cambiar paisaje'});
    await links.getByRole('link',{name:'Té de Huyro'}).click();
    await page.getByRole('heading',{name:'Té de Huyro',exact:true}).waitFor();
