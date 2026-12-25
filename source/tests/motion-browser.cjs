@@ -129,7 +129,7 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('button',{name:'Mapa libre'}).click();
    await page.getByLabel('Buscar servicios',{exact:true}).fill('Wamanmarka');
    await page.locator('.vd-heart').first().click();
-   await page.locator('.vd-saved').click();
+   await page.locator(width===390?'.vd-mobile-tabs button:last-child':'.vd-saved').click();
    await page.locator('.vd-download-link').waitFor({timeout:5000});
    await page.locator('.vd-select').first().click();
    await page.locator('.vd-detail-photo').waitFor();
