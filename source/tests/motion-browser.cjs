@@ -96,6 +96,7 @@ const server=http.createServer((req,res)=>{
    await page.goto(base+'#catalogo');
    await page.getByRole('heading',{name:'Qué ver y hacer'}).waitFor();
    assert.equal(await page.getByText('19 fichas',{exact:true}).count(),1);
+   assert.match(await page.locator('.atlas-grid .atlas-item strong').first().innerText(),/Abra Málaga/);
    assert.equal(await page.locator('.atlas-tools a').count(),0);
    assert.ok(await page.locator('.atlas-card-copy').first().evaluate(e=>getComputedStyle(e).color==='rgb(23, 61, 49)'||getComputedStyle(e).color==='rgb(17, 61, 50)'));
    const photos=new Set();

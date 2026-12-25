@@ -131,3 +131,18 @@ html body .hv-global-nav.hv-tourism-nav .hv-story-menu>summary{width:44px}
 }
 .hv-destination-facts a{display:inline-flex;align-items:center;min-height:44px}
 .hv-story-card .hv-topic-label strong,.hv-story-card .hv-topic-label small{display:block}
+
+/* Place the trip decision and documentary photograph together above the fold. */
+.hv-site .hv-discovery .hv-territory-spread{align-items:start;gap:clamp(32px,5vw,75px)}
+.hv-site .hv-discovery .hv-territory-copy{min-width:0}
+.hv-site .hv-territory-copy>p{margin:16px 0 20px}
+.hv-destination-facts p{width:100%;max-width:none!important;margin:0!important;justify-self:stretch;display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:10px;padding:4px 0}
+.hv-destination-facts p a{width:100%;min-height:44px;overflow-wrap:anywhere}
+.hv-destination-facts{margin-bottom:18px}
+.hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{min-height:clamp(480px,42vw,650px)}
+.hv-gallery-feature>button{padding:0!important}
+@media(max-width:800px){
+ .hv-site .hv-discovery .hv-territory-spread{gap:32px}
+ .hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{min-height:420px}
+}
+@media(max-width:365px){.hv-destination-facts p{grid-template-columns:84px minmax(0,1fr);gap:8px}}

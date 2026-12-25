@@ -37,7 +37,11 @@ function imageFor(row:{id:string;key:string;archive:boolean}){
 }
 const photoSrc=(file:string)=>sitePath('assets/'+file+'.webp');
 const norm=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-const rows=data.registros.map(r=>({...r,key:r.id.split('-').at(-1)!,archive:r.id.startsWith('historico'),group:r.categoria==='cultura_y_servicios'?'servicios':r.categoria})).sort((a,b)=>Number(b.group==='produccion')-Number(a.group==='produccion'));
+const rows=data.registros.map(r=>({...r,key:r.id.split('-').at(-1)!,archive:r.id.startsWith('historico'),group:r.categoria==='cultura_y_servicios'?'servicios':r.categoria}));
+// Lead with the most relevant documented attractions, then local products and services.
+const featured=['3700','6915','12465','12460','39','41'];
+const rank=(key:string)=>featured.includes(key)?featured.indexOf(key):featured.length;
+rows.sort((a,b)=>Number(a.archive)-Number(b.archive)||rank(a.key)-rank(b.key));
 export default function Catalog({initial}:{initial?:string}){
  const [group,change]=useState(initial&&Object.hasOwn(groups,initial)?initial:'todos');
  const [q,search]=useState(''),[page,go]=useState(0);
@@ -87,7 +91,7 @@ export default function Catalog({initial}:{initial?:string}){
  {detail.cc&&<> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer" target="_blank">CC BY-SA 4.0</a> · Adaptación WebP</>}
  </figcaption></figure>}
  <div className="atlas-copy">
- <small>{r.archive?'Archivo histórico · 2015–2019':r.codigo_mincetur?'MINCETUR · '+r.codigo_mincetur:groups[r.group]}</small><h2 id="atlas-title">{r.nombre}</h2>
+ <small>{r.archive?'Archivo histórico · 2015–2019':groups[r.group]}</small><h2 id="atlas-title">{r.nombre}</h2>
  {detail&&<div className="atlas-location"><MapPin size={17}/>{detail.place}</div>}
  <p>{r.archive?'El plan local recoge esta referencia en su cuadro '+r.cuadro+'. Su ubicación, estado actual y condiciones de acceso siguen pendientes de verificación. No hay una ruta habilitada confirmada.':notes[k]||attractions.find(x=>x.id==='attraction-'+k)?.description}</p>
  {!r.archive&&r.codigo_mincetur&&<p className="atlas-note">{r.pendiente}</p>}
@@ -95,9 +99,9 @@ export default function Catalog({initial}:{initial?:string}){
  {!r.archive&&['45','46'].includes(k)&&<a href="https://omeka.uci.ac.cr/biblioteca/files/original/a2d49079319afc91851b4258a752e5ae.pdf" target="_blank" rel="noreferrer">Estudio del valle · UCI</a>}
  {product&&<a href={sitePath('?tema='+path+'#mapa')}>Consultar contactos de {path==='te'?'té':path==='cafe'?'café':path}</a>}
  {!r.archive&&k==='40'&&<a href={photos['40'].href} target="_blank" rel="noreferrer">Conocer La Chakra de Julia</a>}
- {path&&path!=='cacao'&&<a href={sitePath((r.group==='eventos'?'calendario/':'descubre/')+path+'/')}>{r.group==='eventos'?'Ver calendario':'Explorar historia'}</a>}
+ {path&&path!=='cacao'&&<a href={sitePath((r.group==='eventos'?'calendario/':'descubre/')+path+'/')}>{r.group==='eventos'?'Ver fechas de la celebración':r.group==='produccion'?'Conocer el producto':'Conocer el lugar'}</a>}
  {provider&&<a href={r.fuente} target="_blank" rel="noreferrer">Consultar al establecimiento</a>}
- {!r.archive&&!provider&&!path&&<a href="#mapa">Servicios del valle</a>}
+ {!r.archive&&!provider&&!path&&<a href="#mapa">Abrir mapa y servicios</a>}
  {!provider&&r.fuente!==detail?.href&&<a href={r.fuente} target="_blank" rel="noreferrer">{r.archive?'Ver documento histórico':'Consultar fuente'}</a>}
  </div></div></article></dialog></section>
 }
