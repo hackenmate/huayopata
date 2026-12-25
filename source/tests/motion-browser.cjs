@@ -35,7 +35,7 @@ const server=http.createServer((req,res)=>{
     window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+el.querySelector('.film-chapter').offsetHeight*portion,behavior:'instant'});
    },{id,portion});
    assert.equal(await chapter('abra').evaluate(e=>getComputedStyle(e,'::before').content),'none');
-   assert.match(await chapter('abra').locator('.vista-bg').evaluate(e=>getComputedStyle(e).filter),/brightness\(1\.12\)/);
+   assert.match(await chapter('abra').locator('.vista-bg').evaluate(e=>getComputedStyle(e).filter),/brightness\(0\.98\)/);
    // At halfway the outgoing picture still fills the screen and the incoming
    // picture rises over it, with an actual feathered alpha blend at their edge.
    await scroll('abra',.5);

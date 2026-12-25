@@ -180,7 +180,7 @@
    lets its film remain in place until the incoming film completely covers it. */
 .film-track{
  --film-height:100vh;
- --film-luminance:1.12;
+ --film-luminance:.98;
  position:relative;isolation:isolate;background:#112e26;overflow-anchor:none
 }
 @supports(height:100dvh){.film-track{--film-height:100dvh}}
@@ -202,7 +202,7 @@
 }
 /* Keep the film and its own poster bright, with no viewport-wide shading. */
 .film-track .film-chapter::before{content:none!important;background:none!important}
-.film-track .film-chapter :is(.vista-bg,.valley-motion){filter:brightness(var(--film-luminance)) saturate(1.035)}
+.film-track .film-chapter :is(.vista-bg,.valley-motion){filter:brightness(var(--film-luminance)) saturate(1.015)}
 .portal.home .hv-global-nav{background:transparent!important}
 .portal.home .hv-global-nav :is(.hv-brand,.hv-global-links .hv-nav-item>a,.hv-global-menu>summary){text-shadow:0 1px 4px #11231fbc}
 .film-track .vista-body{min-height:0;padding:0;max-width:780px;position:relative;text-shadow:none}

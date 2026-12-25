@@ -46,7 +46,7 @@ const stories=[['abra','Huayopata'],['coffee','Café'],['tea','Té de Huyro'],['
    await playing('abra');
    await playing('coffee');
    assert.equal(await page.locator('.film-chapter[data-in-view=true] .valley-motion.visible').count(),2);
-   assert.match(await chapter('coffee').locator('video').evaluate(e=>getComputedStyle(e).filter),/brightness\(1\.12\)/);
+   assert.match(await chapter('coffee').locator('video').evaluate(e=>getComputedStyle(e).filter),/brightness\(0\.98\)/);
    await page.waitForFunction(()=>{const n=parseFloat(getComputedStyle(document.querySelector('[data-chapter="coffee"]')).getPropertyValue('--blend-edge'));return n>15&&n<36});
    console.log('PASS both adjacent films playing during the scroll at '+width+'px');
    await go('tea');
