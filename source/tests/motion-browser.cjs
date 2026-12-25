@@ -23,10 +23,24 @@ const server=http.createServer((req,res)=>{
    // Test with local content and failed external services, without touching public endpoints.
    await page.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
    await page.goto(base);
-   await page.getByRole('heading',{name:'Huayopata',exact:true}).waitFor();
+   await page.getByRole('heading',{name:'Distrito de Huayopata',exact:true}).waitFor();
    const chapters=['abra','coffee','tea','wamanmarka','community'];
    const chapter=id=>page.locator('[data-chapter="'+id+'"]');
-   assert.deepEqual(await page.locator('.film-chapter').evaluateAll(els=>els.map(el=>el.dataset.chapter)),chapters);
+   assert.deepEqual(await page.locator('.film-chapter').evaluateAll(els=>els.map(el=>el.dataset.chapter)),['cover',...chapters]);
+   assert.equal(await page.locator('h1').count(),1);
+   await page.waitForFunction(()=>[...document.querySelectorAll('.film-cover img')].length===2&&[...document.querySelectorAll('.film-cover img')].every(i=>i.complete&&i.naturalWidth>0));
+   assert.equal(await chapter('cover').locator('video').count(),0);
+   assert.ok(await chapter('cover').locator('.hv-cover-shield').evaluate(e=>{const r=e.getBoundingClientRect();return r.width>=70&&r.top>=0&&r.bottom<=innerHeight}));
+   assert.ok(await chapter('cover').locator('.hv-cover-photo').evaluate(e=>{const r=e.getBoundingClientRect();return r.width>200&&r.height>=180&&r.bottom<=innerHeight+2}));
+   assert.equal(await chapter('cover').getByRole('link',{name:'Iniciar recorrido'}).getAttribute('href'),'#abra');
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   await page.evaluate(()=>window.scrollTo({top:innerHeight*.5,behavior:'instant'}));
+   await page.waitForFunction(()=>[...document.querySelectorAll('.film-chapter[data-in-view=true]')].map(e=>e.dataset.chapter).join(',')==='cover,abra');
+   await page.waitForFunction(()=>{const n=parseFloat(getComputedStyle(document.querySelector('[data-chapter="abra"]')).getPropertyValue('--blend-edge'));return n>15&&n<36});
+   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+   await chapter('cover').getByRole('link',{name:'Iniciar recorrido'}).click();
+   await page.waitForFunction(()=>Math.abs(document.querySelector('[data-slot="abra"]').getBoundingClientRect().top)<3);
+   console.log('PASS photographic district cover, historic photo credit, shield, scroll blend and start action '+width);
    assert.equal(await page.locator('.vista-base, .hv-tour, .hv-tour-routes').count(),0);
    await chapter('abra').getByRole('button',{name:'Reintentar video de fondo'}).waitFor({timeout:20000});
    assert.equal(await chapter('abra').locator('.vista-bg').evaluate(e=>getComputedStyle(e).opacity),'1');

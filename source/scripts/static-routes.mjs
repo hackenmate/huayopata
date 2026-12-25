@@ -8,7 +8,7 @@ const pages={
  comunidades:['Gente, sabores y celebraciones','Acércate a productores, cocina local y celebraciones de Huayopata con respeto.']
 };
 for(const [route,[title,description]] of Object.entries(pages)){
- const page=html.replace(/<title>.*?<\/title>/,`<title>${title} | Huayopata Viva</title>`).replace(/<meta name="description" content="[^"]*"\s*\/>/,`<meta name="description" content="${description}"/>`).replace(/<meta property="og:title" content="[^"]*"\s*\/>/,`<meta property="og:title" content="${title} | Huayopata Viva"/>`);
+ const page=html.replace(/<title>.*?<\/title>/,`<title>${title} | Distrito de Huayopata</title>`).replace(/<meta name="description" content="[^"]*"\s*\/>/,`<meta name="description" content="${description}"/>`).replace(/<meta property="og:title" content="[^"]*"\s*\/>/,`<meta property="og:title" content="${title} | Distrito de Huayopata"/>`);
  await mkdir('dist/descubre/'+route,{recursive:true});await writeFile('dist/descubre/'+route+'/index.html',page)
 }
 await writeFile('dist/404.html',html);await writeFile('dist/.nojekyll','');
@@ -17,6 +17,6 @@ const calendar=JSON.parse(await readFile('src/calendar/seed.json','utf8'));
 const escape=value=>value.replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));
 for(const item of [{slug:'',title:'Huayopata celebra · Calendario vivo',summary:'Celebraciones, instituciones educativas y actividades documentadas de Huayopata.'},...calendar.events]){
  const route='dist/calendario/'+(item.slug?item.slug+'/':'');
- const page=html.replace(/<title>.*?<\/title>/,`<title>${escape(item.title)} | Huayopata Viva</title>`).replace(/<meta name="description" content="[^"]*"\s*\/>/,`<meta name="description" content="${escape(item.summary)}"/>`).replace(/<meta property="og:title" content="[^"]*"\s*\/>/,`<meta property="og:title" content="${escape(item.title)} | Huayopata Viva"/>`).replace(/<meta property="og:image" content="[^"]*"\s*\/>/,`<meta property="og:image" content="${calendar.media[0].url}"/>`);
+ const page=html.replace(/<title>.*?<\/title>/,`<title>${escape(item.title)} | Distrito de Huayopata</title>`).replace(/<meta name="description" content="[^"]*"\s*\/>/,`<meta name="description" content="${escape(item.summary)}"/>`).replace(/<meta property="og:title" content="[^"]*"\s*\/>/,`<meta property="og:title" content="${escape(item.title)} | Distrito de Huayopata"/>`).replace(/<meta property="og:image" content="[^"]*"\s*\/>/,`<meta property="og:image" content="${calendar.media[0].url}"/>`);
  await mkdir(route,{recursive:true});await writeFile(route+'index.html',page);
 }

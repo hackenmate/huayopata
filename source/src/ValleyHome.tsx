@@ -9,7 +9,8 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import './valley-home.css';
 gsap.registerPlugin(ScrollTrigger);
 const cards=[
- ['abra','Huayopata','world/huayopata-intro-poster','Huayopata','Entre las cumbres del Abra Málaga y el valle del Lucumayo, descubre la tierra del té, el café y la memoria inca.','','Conoce Huayopata'],
+ ['cover','La Convención · Cusco, Perú','catalog/42','Distrito de Huayopata','Té, café, naturaleza y patrimonio en el valle del Lucumayo.','','Iniciar recorrido'],
+ ['abra','Del Abra Málaga a Huyro','world/huayopata-intro-poster','De los Andes al valle','Desde las cumbres del Abra Málaga hasta las chacras de Huyro, el paisaje cambia con cada descenso.','','Conoce el distrito'],
  ['coffee','Café de La Convención','coffee','Café de origen','En las chacras del valle, cada cosecha comienza con una cereza. Acércate al trabajo de los caficultores de Huayopata.','cafe','De la cereza a la taza'],
  ['tea','Huyro · Tradición productiva','tea','El té de Huyro','Las laderas verdes guardan una tradición que pasa de las manos de los agricultores a la taza: té negro y té verde elaborados en el distrito.','te','Conoce su origen'],
  ['wamanmarka','Valle de Amaybamba','wamanmarka','Wamanmarka','Patios, recintos y andenes conservan la huella inca de Amaybamba, a pocos kilómetros de Huyro.','wamanmarka','Descubre el legado inca'],
@@ -85,6 +86,7 @@ export default function ValleyHome({hash}:{hash:string}){
      scrollTrigger:{trigger:slot,start:'top 52%',end:'top 8%',scrub:true}
     });
    }else{
+    gsap.fromTo(copy.querySelector('.hv-cover-shield'),{opacity:.4,y:compact?8:14},{opacity:1,y:0,duration:.65,ease:'power2.out',clearProps:'opacity,transform'});
     gsap.fromTo(copy.querySelector('.vista-title'),{opacity:.6,y:compact?12:22},{opacity:1,y:0,duration:.85,ease:'power3.out',clearProps:'opacity,transform'});
    }
    const next=slots[i+1];
@@ -100,23 +102,38 @@ export default function ValleyHome({hash}:{hash:string}){
  });
  return <div ref={track} className="film-track" aria-label="Recorrido por Huayopata">
  {cards.map(([id,label,image,title,body,slug,cta],i)=>{
+  const inView=!!(windowed.visible&(1<<i)),warm=!!(windowed.warm&(1<<i));
+  if(id==='cover')return <div key={id} id="inicio" className="film-slot" data-slot={id}>
+    <section className="vista film-chapter film-cover" data-chapter={id} data-in-view={inView} aria-labelledby="chapter-cover">
+     <div className="vista-body hv-cover-copy"><div>
+      <img className="hv-cover-shield" src={sitePath('assets/identity/escudo-huayopata.webp')} alt="Escudo del distrito de Huayopata" width="280" height="280" fetchPriority="high" decoding="async"/>
+      <span className="vista-location"><MapPin size={17} aria-hidden="true"/> {label}</span>
+      <div className="vista-title"><h1 id="chapter-cover"><span>Distrito de</span>{' '}<span>Huayopata</span></h1></div>
+      <p className="hv-cover-lead">{body}</p>
+      <div className="vista-actions"><a href="#abra" onClick={e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const first=document.getElementById("abra");if(first){e.preventDefault();first.scrollIntoView({behavior:preferStill()?"instant":"smooth",block:"start"})}}}>{cta} <ArrowDown size={20} aria-hidden="true"/></a></div>
+      <small className="hv-cover-project">Guía turística independiente</small>
+     </div></div>
+     <figure className="hv-cover-photo">
+      <img src={photo(image)} alt="Vista panorámica de Huyro y su plaza principal entre las laderas de Huayopata" width="1040" height="780" decoding="async" fetchPriority="high"/>
+      <figcaption><strong>Huyro, Huayopata</strong><small>Fotografía de archivo · <a href="https://commons.wikimedia.org/wiki/File:PobladoHuyro.jpg" target="_blank" rel="noreferrer">Munihuayopata, 2015</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></small></figcaption>
+     </figure>
+    </section>
+   </div>;
   const scene=scenes.find(s=>s.id===id);
   const backup=scrollScrubScenes.find(s=>s.id===id);
   const sources=[...(small?[scene?.mobileClip,scene?.clip,backup?.mobileClip,backup?.clip]:[scene?.clip,scene?.mobileClip,backup?.clip,backup?.mobileClip])]
    .filter((url):url is string=>!!url);
   const films=[...new Set(sources)],filmKey=films.join('|'),poster=photo(image);
-  const inView=!!(windowed.visible&(1<<i)),warm=!!(windowed.warm&(1<<i));
-  const Heading=i===0?'h1':'h2';
-  return <div key={id} id={i===0?'inicio':id} className="film-slot" data-slot={id}><section className="vista film-chapter" data-chapter={id} data-in-view={inView} data-paused={paused} aria-labelledby={'chapter-'+id}>
+  return <div key={id} id={id} className="film-slot" data-slot={id}><section className="vista film-chapter" data-chapter={id} data-in-view={inView} data-paused={paused} aria-labelledby={'chapter-'+id}>
    <div data-landscape={id} className="vista-bg lit" style={{backgroundImage:'url('+poster+')'}}/>
    {warm&&<Scenery key={id+filmKey} sources={films} saved={paused} setSaved={setPaused} inView={inView} poster={poster} position={small?scene?.mobileObjectPosition:undefined}/>}
    <div className="vista-body"><div>
-    <span className="vista-location"><MapPin size={18}/> {i===0?'La Convención · Cusco, Perú':label}</span>
-    <div className="vista-title"><Heading id={'chapter-'+id}>{title}</Heading></div>
-    <p className={i===0?'tour-intro':undefined}>{body}</p>
+    <span className="vista-location"><MapPin size={18}/> {label}</span>
+    <div className="vista-title"><h2 id={'chapter-'+id}>{title}</h2></div>
+    <p className={id==='abra'?'tour-intro':undefined}>{body}</p>
     <div className="vista-actions"><a href={slug?sitePath('descubre/'+slug+'/'):'#descubre'}><Compass size={20}/>{cta}</a>{id==='tea'&&<a className="film-text-link" href="#catalogo/produccion">Productos del valle</a>}</div>
    </div></div>
-   {i===0&&<div className="film-scroll-cue" aria-hidden="true"><span>Sigue bajando para recorrer Huayopata</span><ArrowDown size={19}/></div>}
+   {id==='abra'&&<div className="film-scroll-cue" aria-hidden="true"><span>Sigue bajando para recorrer Huayopata</span><ArrowDown size={19}/></div>}
   </section></div>
  })}
  </div>

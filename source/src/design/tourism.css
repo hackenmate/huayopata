@@ -146,3 +146,16 @@ html body .hv-global-nav.hv-tourism-nav .hv-story-menu>summary{width:44px}
  .hv-site .hv-discovery .hv-territory-spread .hv-gallery-feature{min-height:420px}
 }
 @media(max-width:365px){.hv-destination-facts p{grid-template-columns:84px minmax(0,1fr);gap:8px}}
+
+/* Full district name, including on small screens. */
+.hv-tourism-nav .hv-wordmark strong{font-size:clamp(16px,1.45vw,22px)}
+@media(max-width:600px){
+ html body .hv-global-nav.hv-tourism-nav .hv-brand .hv-wordmark{white-space:normal;max-width:160px}
+ .hv-tourism-nav .hv-wordmark strong{font-size:15px;line-height:1.1;letter-spacing:-.025em}
+ .hv-tourism-nav .hv-wordmark small{font-size:9px}
+}
+@media(max-width:365px){
+ html body .hv-global-nav.hv-tourism-nav .hv-brand .hv-wordmark{max-width:115px}
+ .hv-tourism-nav .hv-wordmark strong{font-size:14px}
+ .hv-tourism-nav .hv-wordmark small{font-size:8px}
+}

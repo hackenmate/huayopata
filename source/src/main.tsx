@@ -21,6 +21,6 @@ function Page(){
  if(route.kind==='home')return <Home/>;
  if(route.kind==='topic')return <Topic tema={route.slug}/>;
  if(route.kind==='calendar')return <Calendar slug={route.slug}/>;
- return <main className="hv-story-page hv-story-missing"><h1>Página no encontrada</h1><a href={sitePath('/')}>Volver a Huayopata Viva</a></main>;
+ return <main className="hv-story-page hv-story-missing"><h1>Página no encontrada</h1><a href={sitePath('/')}>Volver al distrito de Huayopata</a></main>;
 }
-createRoot(document.getElementById('root')!).render(<RouteBoundary><Suspense fallback={<main className="hv-route-loading" role="status">Cargando Huayopata Viva…</main>}><Page/></Suspense></RouteBoundary>);
+createRoot(document.getElementById('root')!).render(<RouteBoundary><Suspense fallback={<main className="hv-route-loading" role="status">Cargando el distrito de Huayopata…</main>}><Page/></Suspense></RouteBoundary>);
