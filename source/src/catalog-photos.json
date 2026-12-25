@@ -1,0 +1,212 @@
+{
+  "39": {
+    "place": "Huyro",
+    "alt": "Cosecha de té en el valle de Huyro",
+    "file": "content/tea",
+    "credit": "Archivo de Huayopata Viva",
+    "href": "",
+    "context": "",
+    "cc": false,
+    "originalUrl": ""
+  },
+  "40": {
+    "place": "Huayopata",
+    "alt": "Paisaje de la experiencia de café y cacao de La Chakra de Julia",
+    "file": "catalog/40",
+    "credit": "Kina Chocolates",
+    "href": "https://kinachocolates.com/es/talleres-barcelona/vive-el-cacao-y-el-cafe-desde-su-origen-en-la-chakra-de-julia",
+    "context": "Paisaje de referencia",
+    "cc": false,
+    "originalUrl": "https://udbdsutlabidxohwtwut.supabase.co/storage/v1/object/public/images/kina-assets/migrated-wix/9813717dbfc6e980ced049be.webp"
+  },
+  "41": {
+    "place": "Huayopata",
+    "alt": "Familias productoras con la cosecha de café",
+    "file": "content/coffee",
+    "credit": "Archivo de Huayopata Viva",
+    "href": "",
+    "context": "",
+    "cc": false,
+    "originalUrl": ""
+  },
+  "42": {
+    "place": "Calquiña",
+    "alt": "Huyro, punto de partida hacia Calquiña",
+    "file": "catalog/42",
+    "credit": "Munihuayopata · Wikimedia Commons",
+    "href": "https://commons.wikimedia.org/wiki/File:PobladoHuyro.jpg",
+    "context": "Vista de Huyro",
+    "cc": true,
+    "originalUrl": ""
+  },
+  "43": {
+    "place": "Inkatambo · km 178",
+    "alt": "Camino en el sector de Inkatambo. El alojamiento no aparece en la fotografía.",
+    "file": "catalog/43",
+    "credit": "Inventario MINCETUR · 6911",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=6911",
+    "context": "Entorno de Inkatambo",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=539295"
+  },
+  "44": {
+    "place": "Huyro",
+    "alt": "Sendero entre los árboles en la galería de The Guardian Farm",
+    "file": "catalog/44",
+    "credit": "The Guardian Farm",
+    "href": "https://www.guardianfarm.org/",
+    "context": "",
+    "cc": false,
+    "originalUrl": "https://static.wixstatic.com/media/157efe_ba24ce29d4a24928b241ad138bbf93daf000.jpg"
+  },
+  "45": {
+    "place": "Panticalle",
+    "alt": "Vestimenta tradicional en Panticalle",
+    "file": "catalog/45",
+    "credit": "Munihuayopata · Wikimedia Commons",
+    "href": "https://commons.wikimedia.org/wiki/File:PANTICALLE.jpg",
+    "context": "",
+    "cc": true,
+    "originalUrl": ""
+  },
+  "46": {
+    "place": "Huayopata Rodeo",
+    "alt": "Vista del valle desde el mirador San Luis. No identifica el poblado de Rodeo.",
+    "file": "catalog/46",
+    "credit": "Inventario MINCETUR · 12465",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=12465",
+    "context": "Panorama del distrito",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=502630"
+  },
+  "3700": {
+    "place": "Thastayoc · Abra Málaga",
+    "alt": "Cumbres en el paisaje del área de conservación",
+    "file": "catalog/3700",
+    "credit": "Inventario MINCETUR · 3700",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=3700",
+    "context": "",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=539072"
+  },
+  "6911": {
+    "place": "Inkatambo",
+    "alt": "Construcciones de piedra entre las laderas de Inkatambo",
+    "file": "catalog/6911",
+    "credit": "Inventario MINCETUR · 6911",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=6911",
+    "context": "",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=513003"
+  },
+  "6915": {
+    "place": "Valle de Amaybamba",
+    "alt": "Patios y muros del conjunto de Wamanmarka",
+    "file": "content/wamanmarka",
+    "credit": "Archivo de Huayopata Viva",
+    "href": "",
+    "context": "",
+    "cc": false,
+    "originalUrl": ""
+  },
+  "6916": {
+    "place": "Pasto Grande",
+    "alt": "Recintos circulares de Inca Cárcel entre los árboles",
+    "file": "catalog/6916",
+    "credit": "Inventario MINCETUR · 6916",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=6916",
+    "context": "",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=524226"
+  },
+  "12460": {
+    "place": "Pasto Grande · San Pablo",
+    "alt": "Cascada de Pasto Grande entre la vegetación",
+    "file": "catalog/12460",
+    "credit": "Inventario MINCETUR · 12460",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=12460",
+    "context": "",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=502629"
+  },
+  "12465": {
+    "place": "San Luis · 3 216 m s. n. m.",
+    "alt": "Terraza del mirador San Luis sobre el valle",
+    "file": "catalog/12465",
+    "credit": "Inventario MINCETUR · 12465",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=12465",
+    "context": "",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=502631"
+  },
+  "12942": {
+    "place": "Amaybamba",
+    "alt": "Muros de piedra del recinto de Capillayoq",
+    "file": "catalog/12942",
+    "credit": "Inventario MINCETUR · 12942",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=12942",
+    "context": "",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=543232"
+  },
+  "12953": {
+    "place": "Huamanmarca · junio",
+    "alt": "Representación del Huamanmarca Raymi en el sitio arqueológico",
+    "file": "catalog/12953",
+    "credit": "Inventario MINCETUR · 12953",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=12953",
+    "context": "",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=513024"
+  },
+  "13004": {
+    "place": "Huyro · julio",
+    "alt": "Procesión de la Virgen del Carmen en Huyro",
+    "file": "catalog/13004",
+    "credit": "Inventario MINCETUR · 13004",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=13004",
+    "context": "",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=513007"
+  },
+  "13023": {
+    "place": "San Pablo y Huyro · marzo",
+    "alt": "Danza durante la celebración del Unu Raymi",
+    "file": "catalog/13023",
+    "credit": "Inventario MINCETUR · 13023",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=13023",
+    "context": "",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=549088"
+  },
+  "13024": {
+    "place": "Huyro",
+    "alt": "Participantes de la Expoferia Huayopata",
+    "file": "catalog/13024",
+    "credit": "Inventario MINCETUR · 13024",
+    "href": "https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=13024",
+    "context": "",
+    "cc": false,
+    "originalUrl": "https://consultasenlinea.mincetur.gob.pe/fichaInventario//foto.aspx?cod=549096"
+  },
+  "nevado": {
+    "place": "Puerto Málaga",
+    "alt": "Nevado La Verónica en el archivo municipal",
+    "file": "catalog/nevado",
+    "credit": "Munihuayopata · Wikimedia Commons",
+    "href": "https://commons.wikimedia.org/wiki/File:NEVADO_LA_VERONICA.jpg",
+    "context": "",
+    "cc": true,
+    "originalUrl": ""
+  },
+  "oso": {
+    "place": "Sicre",
+    "alt": "Catarata del Oso en el archivo municipal",
+    "file": "catalog/oso",
+    "credit": "Munihuayopata · Wikimedia Commons",
+    "href": "https://commons.wikimedia.org/wiki/File:CATARAAS_DE_OSO.jpg",
+    "context": "",
+    "cc": true,
+    "originalUrl": ""
+  }
+}

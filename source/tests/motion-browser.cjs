@@ -68,6 +68,25 @@ const server=http.createServer((req,res)=>{
    await page.goto(base+'#catalogo');
    await page.getByRole('heading',{name:'Catálogo del valle'}).waitFor();
    assert.equal(await page.getByText('19 fichas',{exact:true}).count(),1);
+   const photos=new Set();
+   for(let n=0;n<4;n++){
+    await page.waitForFunction(n=>{
+     const cards=[...document.querySelectorAll('.atlas-grid .atlas-item')];
+     return cards.length===(n===3?1:6)&&cards.every(c=>c.querySelector('img')?.naturalWidth>0);
+    },n,{timeout:9000});
+    const urls=await page.locator('.atlas-grid img').evaluateAll(list=>list.map(el=>el.src));
+    urls.forEach(url=>photos.add(url));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    if(n<3)await page.getByRole('button',{name:'Página siguiente'}).click();
+   }
+   assert.equal(photos.size,19);
+   await page.getByRole('button',{name:'Página anterior'}).click();
+   await page.getByRole('searchbox').fill('Calquiña');
+   await page.locator('.atlas-item').click();
+   await page.getByRole('dialog').getByText('Calquiña',{exact:true}).waitFor();
+   assert.ok(await page.locator('dialog figure img').evaluate(img=>img.naturalWidth>0));
+   await page.keyboard.press('Escape');
+   console.log('PASS 19 photo cards, 4 pages, location search and photo details at '+width+'px');
    await page.getByRole('button',{name:'Archivo histórico',exact:true}).click();
    assert.equal(await page.getByText(/28 fichas/).count(),1);
    await page.getByRole('button',{name:'Todo',exact:true}).click();
