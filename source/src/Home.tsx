@@ -36,8 +36,8 @@ useEffect(()=>{const update=()=>setHash(location.hash.slice(1));window.addEventL
 useEffect(()=>{if(panel==='home')return;window.scrollTo({top:0,behavior:'instant'});if(hash==='guia-llegada'||hash==='dudas-visita'){const d=document.getElementById(hash) as HTMLDetailsElement;if(d)d.open=true}if(hash==='archivo')document.getElementById('archivo')?.scrollIntoView({behavior:'instant'})},[hash]);
 useEffect(()=>{if(map&&!hash.startsWith('mapa/ruta/')&&hash!=='servicios-del-valle'&&hash!=='mapa'){const go=()=>{const el=document.getElementById(hash);if(el)el.scrollIntoView();return !!el};if(go())return;const observer=new MutationObserver(()=>{if(go())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});return()=>observer.disconnect()}},[hash]);
 return <main id="contenido-principal" tabIndex={-1} className={'hv-site portal '+panel}>
-<SiteHeader key={panel} view={panel}/>
-{panel==='home'?<ValleyHome hash={hash}/>:<div ref={panelRef} className="valley-panel" key={panel==='plan'?'plan':hash}>
+<SiteHeader key={"header-"+panel} view={panel}/>
+{panel==='home'?<ValleyHome hash={hash}/>:<div ref={panelRef} className="valley-panel" key={panel==='plan'?'view-plan':'view-'+hash}>
 {panel==="discover"&&hash!=="celebra"&&<nav className="valley-sub" aria-label="Explorar el distrito"><a href="#descubre" aria-current={hash!=="naturaleza"?"location":undefined}>Conoce Huayopata</a><a href="#naturaleza" aria-current={hash==="naturaleza"?"location":undefined}>Bosques y cascadas</a></nav>}
 {panel==='discover'&&(hash==='naturaleza'?<><NatureSection/><JourneyInterlude/></>:hash==='celebra'?<UpcomingCalendar/>:<section className="hv-discovery"><LocalGallery/></section>)}
 {panel==='catalog'&&<Suspense fallback={<p>Cargando catálogo…</p>}><Catalog initial={hash.split('/')[1]}/></Suspense>}

@@ -178,6 +178,7 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('heading',{level:1,name:'Bosques, aves y cascadas'}).waitFor();
    await page.goto(base+'#planifica');
    await page.getByRole('heading',{level:1,name:'Planifica tu viaje'}).waitFor();
+   assert.equal(await page.locator('.hv-tourism-nav').count(),1);
    const planNav=page.getByRole('navigation',{name:'Opciones para planificar tu viaje'});
    assert.equal(await planNav.getByRole('link',{name:'Itinerarios'}).getAttribute('aria-current'),'location');
    await page.locator('.trail').getByRole('button',{name:'2 días'}).click();
@@ -192,6 +193,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.evaluate(()=>document.activeElement.id),'contenido-principal');
    await planNav.getByRole('link',{name:'Itinerarios'}).click();
    await page.locator('.trail').waitFor();
+   assert.equal(await page.locator('.hv-tourism-nav').count(),1);
    assert.equal(await page.locator('.trail').getByRole('button',{name:'2 días'}).getAttribute('aria-pressed'),'true');
    console.log('PASS unified trip planning, persisted itinerary selection and practical guide '+width);
    await page.goto(base+'#rutas');
@@ -223,6 +225,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('.valley-sub').count(),0);
    assert.equal(await page.locator('.trip-choices img').count(),0);
    assert.equal(await page.locator('.vd-filter-context').count(),0);
+   assert.equal(await page.locator('.hv-tourism-nav').count(),1);
    assert.equal(await page.locator('.hv-map-access').getAttribute('aria-current'),'location');
    await page.locator('.trip-choices button').first().click();
    await page.getByRole('button',{name:'Mapa libre'}).click();
