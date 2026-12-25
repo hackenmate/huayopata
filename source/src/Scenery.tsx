@@ -1,10 +1,10 @@
 import {useEffect,useRef,useState} from 'react';
 import {gsap,useScopedMotion} from './lib/motion';
 
-type Props={sources:string[];saved:boolean;setSaved:(value:boolean)=>void;poster:string;position?:string};
-/** Only the active film is loaded. Try the alternative encoding on failure,
+type Props={sources:string[];saved:boolean;setSaved:(value:boolean)=>void;poster:string;position?:string;inView?:boolean};
+/** Load the nearby film and play it only while visible. Try the alternative encoding on failure,
  * while keeping the locally bundled photo visible beneath the player. */
-export default function Scenery({sources,saved,setSaved,poster,position}:Props){
+export default function Scenery({sources,saved,setSaved,poster,position,inView=true}:Props){
  const ref=useRef<HTMLVideoElement>(null);
  const press=useRef<{x:number;y:number}|null>(null);
  const [attempt,setAttempt]=useState(0);
@@ -24,7 +24,7 @@ export default function Scenery({sources,saved,setSaved,poster,position}:Props){
    let timeout:ReturnType<typeof setTimeout>|undefined;
    const sync=()=>{
      clearTimeout(timeout);
-     if(saved||document.hidden){v.pause();return}
+     if(saved||!inView||document.hidden){v.pause();return}
      if(!ready)timeout=setTimeout(()=>{if(active)advance()},14000);
      v.muted=true;
      v.play().catch(e=>{
@@ -36,7 +36,7 @@ export default function Scenery({sources,saved,setSaved,poster,position}:Props){
    sync();
    document.addEventListener('visibilitychange',sync);
    return()=>{active=false;clearTimeout(timeout);document.removeEventListener('visibilitychange',sync);v.pause()};
- },[saved,requested,setSaved,url,ready]);
+ },[saved,requested,setSaved,url,ready,inView]);
  return <>
    {url&&requested&&<video key={url} ref={ref} className={'valley-motion'+(ready?' visible':'')} src={url} muted loop playsInline preload={saved?'none':'auto'} poster={poster} style={{objectPosition:position}} aria-hidden="true" tabIndex={-1} disablePictureInPicture onPlaying={()=>setReady(true)} onError={()=>advance()}/>}
    {sources.length>0&&<>

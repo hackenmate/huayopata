@@ -24,41 +24,43 @@ const server=http.createServer((req,res)=>{
    await page.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
    await page.goto(base);
    await page.getByRole('heading',{name:'Huayopata',exact:true}).waitFor();
-   await page.waitForFunction(()=>document.querySelector('.vista h1').style.opacity==='');
-   assert.equal(await page.locator('.vista-bg.lit').count(),1);
-   await page.getByRole('button',{name:'Reintentar video de fondo'}).waitFor({timeout:20000});
-   assert.equal(await page.locator('.vista-bg.lit').evaluate(e=>getComputedStyle(e).opacity),'1');
-   const chapters=['abra','tea','coffee','wamanmarka','community'];
-   assert.equal(await page.locator('.hv-tour, .hv-tour-routes').count(),0);
-   await page.getByRole('button',{name:'Recorrer el valle'}).click();
-   await page.waitForFunction(()=>document.querySelector('.vista-bg.lit')?.getAttribute('data-landscape')==='tea',null,{timeout:5000});
-   for(const i of [2,3,4,3,2,1,0]){
-    await page.evaluate(i=>window.scrollTo({top:innerHeight*i,behavior:'instant'}),i);
-    await page.waitForFunction(id=>document.querySelector('.vista-bg.lit')?.getAttribute('data-landscape')===id,chapters[i],{timeout:5000});
-    assert.equal(await page.locator('.vista-base [aria-current]').count(),1);
-    assert.ok(await page.locator('.vista').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<3));
+   const chapters=['abra','coffee','tea','wamanmarka','community'];
+   const chapter=id=>page.locator('[data-chapter="'+id+'"]');
+   assert.deepEqual(await page.locator('.film-chapter').evaluateAll(els=>els.map(el=>el.dataset.chapter)),chapters);
+   assert.equal(await page.locator('.vista-base, .hv-tour, .hv-tour-routes').count(),0);
+   await chapter('abra').getByRole('button',{name:'Reintentar video de fondo'}).waitFor({timeout:20000});
+   assert.equal(await chapter('abra').locator('.vista-bg').evaluate(e=>getComputedStyle(e).opacity),'1');
+   const scroll=async(id,portion=0)=>page.evaluate(({id,portion})=>{
+    const el=document.querySelector('[data-chapter="'+id+'"]');
+    window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+el.offsetHeight*portion,behavior:'instant'});
+   },{id,portion});
+   // At halfway, the old and new films share the viewport. No pinned scene or thumbnail grid.
+   await scroll('abra',.5);
+   await page.waitForFunction(()=>[...document.querySelectorAll('.film-chapter[data-in-view=true]')].map(e=>e.dataset.chapter).join(',')==='abra,coffee');
+   assert.ok(await chapter('abra').evaluate(e=>{const r=e.getBoundingClientRect();return r.top<0&&r.bottom>100&&r.bottom<innerHeight-100}));
+   assert.ok(await chapter('coffee').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>100&&r.top<innerHeight-100}));
+   assert.equal(await page.locator('.film-chapter[data-in-view=true] .film-surface').count(),2);
+   for(const i of [1,2,3,4,3,2,1,0]){
+    await scroll(chapters[i]);
+    await page.waitForFunction(id=>document.querySelector('[data-chapter="'+id+'"]')?.dataset.inView==='true',chapters[i],{timeout:5000});
+    assert.ok(await chapter(chapters[i]).evaluate(el=>Math.abs(el.getBoundingClientRect().top)<3));
+    assert.ok(await page.locator('.film-surface').count()<=2);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    }
-   console.log('PASS 5 single-stage stories, vertical scroll both directions, no duplicate gallery '+width);
-   const links=page.getByRole('navigation',{name:'Cambiar paisaje'});
-   await links.getByRole('link',{name:'Té de Huyro'}).click();
-   await page.getByRole('heading',{name:'Té de Huyro',exact:true}).waitFor();
-   await page.waitForFunction(()=>document.querySelector('[data-landscape="tea"]').style.opacity==='');
-   assert.equal(await page.locator('[data-landscape="tea"]').evaluate(e=>getComputedStyle(e).opacity),'1');
-   assert.equal(await page.locator('[data-landscape="abra"]').evaluate(e=>getComputedStyle(e).opacity),'0');
-   // Interrupt animations with rapid changes. The final selected scene owns the visible poster.
-   await links.getByRole('link',{name:'Café',exact:true}).click();
-   await links.getByRole('link',{name:'Wamanmarka',exact:true}).click();
-   await links.getByRole('link',{name:'Comunidades',exact:true}).click();
-   await page.getByRole('heading',{name:'Comunidades',exact:true}).waitFor();
-   await page.waitForFunction(()=>document.querySelector('[data-landscape="community"]').style.opacity==='');
-   assert.equal(await page.locator('.vista-bg.lit').getAttribute('data-landscape'),'community');
+   console.log('PASS native scroll, two adjacent films visible, five full-bleed chapters, no thumbnails '+width);
+   await page.goto(base+'#tea');
+   await page.waitForFunction(()=>Math.abs(document.querySelector('[data-chapter="tea"]').getBoundingClientRect().top)<3);
+   assert.equal(await chapter('tea').locator('.film-text-link').getAttribute('href'),'#catalogo/produccion');
+   assert.equal(await chapter('coffee').locator('.vista-actions a').getAttribute('href'),prefix+'descubre/cafe/');
+   await page.evaluate(()=>{location.hash='community'});
+   await page.evaluate(()=>{location.hash='coffee'});
+   await page.waitForFunction(()=>Math.abs(document.querySelector('[data-chapter="coffee"]').getBoundingClientRect().top)<3);
    await page.emulateMedia({reducedMotion:'reduce'});
-   await links.getByRole('link',{name:'Huayopata',exact:true}).click();
-   await page.getByRole('heading',{name:'Huayopata',exact:true}).waitFor();
-   assert.equal(await page.locator('.vista-bg.lit').evaluate(e=>getComputedStyle(e).opacity),'1');
-   assert.equal(await page.locator('.vista h1').evaluate(e=>e.style.opacity),'');
+   await page.goto(base+'#inicio');
+   await page.reload();
+   await page.waitForFunction(()=>document.querySelector('[data-chapter="abra"]')?.dataset.paused==='true');
    assert.equal(await page.locator('.valley-motion').count(),0,'reduced motion must not load a film');
+   assert.equal(await chapter('abra').locator('.vista-body > div').evaluate(e=>e.style.opacity),'');
    await page.goto(base+'#catalogo');
    await page.getByRole('heading',{name:'Catálogo del valle'}).waitFor();
    assert.equal(await page.getByText('19 fichas',{exact:true}).count(),1);
