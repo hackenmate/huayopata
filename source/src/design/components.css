@@ -34,3 +34,44 @@
 video[data-click-video]{cursor:pointer;touch-action:manipulation}
 video[data-click-video]:focus-visible{outline:3px solid #e0ac55;outline-offset:-4px}
 .hv-topic-film>div{pointer-events:none}
+
+/* Shared reading rhythm and clear keyboard navigation. */
+.hv-global-nav .hv-skip-link{position:fixed;top:-100px;left:14px;z-index:120;background:#fffdf5!important;color:#173d31!important;padding:12px 18px;min-height:44px;border-radius:8px;text-shadow:none!important;box-shadow:0 3px 12px #102b2440}
+.hv-global-nav .hv-skip-link:focus-visible{top:12px;outline:3px solid #b47820;outline-offset:3px}
+.hv-global-nav a.hv-map-access[aria-current]{outline:2px solid #e2b85d;outline-offset:3px}
+.portal .valley-sub{padding:6px 5%;gap:24px;border-bottom:1px solid #cdd6c3;background:#f2f1e7}
+.portal .valley-sub a{display:flex;align-items:center;min-height:44px;padding:10px 0;color:#335b49;border-bottom:2px solid transparent}
+.portal .valley-sub a[aria-current]{color:#173d31;border-color:#98702d;font-weight:750}
+.portal .valley-sub a:focus-visible{outline:3px solid #b47820;outline-offset:3px}
+.hv-site .hv-section-head h1,.hv-site .hv-territory-copy h1,.hv-site .hv-nature-heading h1{
+ font:400 clamp(38px,5.1vw,74px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance
+}
+.hv-site .hv-nature-heading{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:end;gap:22px 6vw}
+.hv-site .hv-nature-heading p{grid-column:auto;margin:0;line-height:1.65}
+.hv-site .hv-nature-grid article h2{font:400 30px/1.14 Georgia,serif;letter-spacing:-.025em;margin:20px 0}
+.hv-site .hv-story-index h2,.hv-site .hv-territorial-archive header h2{font:400 clamp(30px,4vw,54px)/1.14 Georgia,serif;letter-spacing:-.032em;margin:0;text-wrap:balance}
+.hv-site .hv-territorial-archive header{display:block;margin-bottom:28px}
+.hv-site .hv-territorial-photos h3{font:400 clamp(24px,2.7vw,34px)/1.1 Georgia,serif;margin:.4rem 0}
+.hv-site .hv-gallery-feature figcaption small a{color:inherit;text-decoration:underline;text-underline-offset:3px;pointer-events:auto;display:inline}
+.hv-site .hv-gallery-feature figcaption small{line-height:1.6}
+.hv-site .hv-planning-unified .hv-planning-topic{flex:1;min-width:0}
+.hv-site .hv-planning-unified .hv-section-head{margin-bottom:25px}
+.hv-site .hv-planning-unified .hv-planning-panel>summary{min-height:76px;padding:18px 12px}
+.hv-site .hv-planning-unified .hv-planning-panel>summary strong{font-size:clamp(23px,2.7vw,34px)}
+.hv-site .hv-planning-unified .hv-help-link{display:inline-flex;align-items:center;min-height:44px;color:#173d31;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.hv-site .hv-planning-unified .hv-faq>p{line-height:1.65;margin:0 0 12px}
+.hv-site .hv-arrival-grid article p{line-height:1.65}
+.hv-story-page .hv-story-next-compact{padding:clamp(36px,5vw,80px) 7vw}
+.hv-story-next-compact h2{font:400 clamp(30px,4vw,50px)/1.15 Georgia,serif;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}
+.hv-story-next-compact nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;border-top:1px solid #b6c2ad}
+.hv-story-next-compact nav a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 0;min-height:60px;border-bottom:1px solid #b6c2ad;color:var(--story-forest);text-decoration:none}
+.hv-story-next-compact nav a strong{font:500 clamp(17px,2.2vw,25px)/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+.hv-story-next-compact nav a:hover{color:#4b7758;text-decoration:underline}
+.hv-story-next-compact nav a:focus-visible{outline:3px solid #b47820;outline-offset:3px}
+#archivo{scroll-margin-top:98px}
+@media(max-width:700px){
+ .hv-site .hv-nature-heading{display:block}.hv-site .hv-nature-heading p{margin-top:16px;font-size:16px}
+ .hv-site .hv-section-head h1,.hv-site .hv-territory-copy h1,.hv-site .hv-nature-heading h1{font-size:clamp(36px,10vw,50px)}
+ .hv-story-next-compact nav{grid-template-columns:1fr}
+ .hv-site .hv-planning-unified .hv-planning-panel>summary{gap:12px;padding:15px 7px}
+}

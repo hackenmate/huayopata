@@ -58,7 +58,7 @@ export function FestivalCover({data}:{data:CalendarData}){
     </div>
    </div>
    <div className="festival-strip" role="group" aria-label="Seleccionar festividad">
-    {items.map(e=><button key={e.slug} aria-label={'Mostrar '+e.title} aria-pressed={active===e} onClick={()=>setSelected(e.slug)}><FestivalPhoto slug={e.slug}/><span>{e.title.replace(' · Fiesta del Agua','').replace(' de Huyro','')}</span></button>)}
+    {items.map(e=><button key={e.slug} aria-label={'Mostrar '+e.title} aria-pressed={active===e} onClick={()=>setSelected(e.slug)}><span>{e.title.replace(' · Fiesta del Agua','').replace(' de Huyro','')}</span></button>)}
    </div>
   </div>}
  </section>

@@ -227,3 +227,27 @@
  .vd .trip-guide small{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.vd .trip-halo{animation:none}.vd .trip-choices button:hover img{transform:none}}
+
+/* Clear directory hierarchy: one heading, compact route shortcuts and one reset. */
+.vd .vd-tool-intro{display:block;padding:18px 0 22px}
+.vd .vd-tool-intro h1{font:400 clamp(38px,4.8vw,64px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:0 0 10px;color:#173d31;text-wrap:balance}
+.vd .vd-tool-intro p{margin:0;line-height:1.6}
+.vd .trip-choices{gap:10px;margin:12px 0 18px}
+.vd .trip-choices button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:12px 15px}
+.vd .trip-choices button span{min-width:0;flex:1;text-align:left;font-size:15px;line-height:1.3}
+.vd .trip-choices button small{display:block;margin-bottom:3px;font-size:12px;letter-spacing:0}
+.vd .trip-choices button>svg{flex-shrink:0}
+.vd .vd-filter-context{justify-content:flex-end;margin:0 0 8px}
+.vd .vd-filter-context button{min-height:44px;padding:8px 6px}
+.vd .vd-map-foot{font-size:13px;line-height:1.6;align-items:center}
+.vd .vd-place-facts small{overflow-wrap:anywhere}
+.vd .vd-result-count{font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ .vd .vd-tool-intro{padding-top:6px}
+ .vd .trip-choices{display:grid;grid-template-columns:1fr;gap:5px;margin:10px 0 16px}
+ .vd .trip-choices button{min-height:52px;padding:8px 12px}
+ .vd .trip-choices button span{display:flex;align-items:center;gap:10px;font-size:14px}
+ .vd .trip-choices button small{margin:0;white-space:nowrap;min-width:42px}
+}
+
+.vd-search input::-webkit-search-cancel-button{-webkit-appearance:none}

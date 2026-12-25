@@ -56,3 +56,14 @@
 .trail-plan img{width:52px}
 }
 @media(prefers-reduced-motion:reduce){.trail-scene>img,.trip-guide>img,.trail-caption{animation:none}.trail-meter i{transition:none}}
+
+.trail .trail-top h1,.trail .trail-plan h2{font:400 clamp(36px,4vw,64px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.trail .trail-plan h2{font-size:clamp(28px,3vw,48px)}
+.trail-count{letter-spacing:0;font-variant-numeric:tabular-nums}
+.trail-plan ol{gap:6px}
+.trail-plan li{padding:6px 8px}
+.trail-step-number{width:36px;height:36px;display:grid;place-items:center;flex-shrink:0;border:1px solid #c4cbb8;color:#456857;border-radius:50%;font:650 14px system-ui;font-variant-numeric:tabular-nums}
+.trail-plan li.chosen .trail-step-number{background:#173d31;color:#fff;border-color:#173d31}
+.trail .trail-plan button{min-height:48px}
+.trail-plan small{font-size:12px;letter-spacing:0;text-transform:none}
+.trail .trail-plan .trail-advice,.trail .trail-bottom{font-size:14px;line-height:1.6}

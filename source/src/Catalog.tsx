@@ -72,21 +72,18 @@ export default function Catalog({initial}:{initial?:string}){
  const detail=imageFor(selected);
  const r=selected,k=r.key,path=paths[k],product=r.group==='produccion',provider=['43','44'].includes(k);
  return <section ref={section} className="atlas">
- <div className="atlas-head"><div><span className="atlas-kicker">Huayopata　/　La Convención</span><h1>Catálogo del valle</h1></div><label><Search size={19}/><input type="search" placeholder="Busca un lugar o producto" aria-label="Buscar en esta sección" value={q} onChange={e=>{search(e.target.value);go(0)}}/></label></div>
+ <div className="atlas-head"><div><span className="atlas-kicker">Huayopata　/　La Convención</span><h1>Catálogo del valle</h1></div><div className="atlas-search"><Search size={19} aria-hidden="true"/><input type="search" name="buscar" autoComplete="off" placeholder="Busca un lugar o producto…" aria-label="Buscar en esta sección" value={q} onChange={e=>{search(e.target.value);go(0)}}/>{q&&<button type="button" className="atlas-clear" aria-label="Limpiar búsqueda" onClick={()=>{search("");go(0)}}><X size={18} aria-hidden="true"/></button>}</div></div>
  <nav aria-label="Categorías del catálogo">{Object.entries(groups).map(([id,name])=><button key={id} aria-pressed={group===id} onClick={()=>switchGroup(id)}>{name}</button>)}</nav>
- <div className="atlas-tools"><span aria-live="polite">{results.length} {results.length===1?'ficha':'fichas'}{group==='archivo'?' · Referencias de 2015–2019 sin acceso confirmado':''}</span><a href="#mapa"><MapPin size={16}/> Mapa y servicios</a></div>
+ <div className="atlas-tools"><span aria-live="polite">{results.length} {results.length===1?'ficha':'fichas'}{group==='archivo'?' · Referencias de 2015–2019 sin acceso confirmado':''}</span></div>
  <div className="atlas-grid" data-archive={group==='archivo'}>{results.slice(page*6,page*6+6).map(x=>{const Icon=icons[x.group]||Leaf;const img=imageFor(x);return <button className={'atlas-item '+x.group} aria-haspopup="dialog" key={x.id} onClick={()=>{pick(x);dialog.current?.showModal();setOpened(true)}}>
- {img?<img src={photoSrc(img.file)} alt="" decoding="async"/>:<Icon size={52} strokeWidth={1}/>}
- {img?.context&&<span className="atlas-context" aria-hidden="true">{img.context}</span>}
- <span className="atlas-arrow" aria-hidden="true"><ArrowUpRight size={21}/></span>
- <small>{x.archive?'Archivo histórico':x.group==='produccion'?'Producción local':groups[x.group]}</small><strong>{x.nombre.split(' (validar')[0]}</strong>{img&&<span className="atlas-place" aria-hidden="true"><MapPin size={14}/>{img.place}</span>}</button>})}</div>
- {!results.length&&<p>Sin coincidencias en esta sección. <button onClick={()=>switchGroup(group)}>Limpiar búsqueda</button></p>}
+ <span className="atlas-card-media">{img?<img src={photoSrc(img.file)} alt="" width="960" height="600" loading="lazy" decoding="async"/>:<Icon size={44} strokeWidth={1.4} aria-hidden="true"/>}{img?.context&&<span className="atlas-context">{img.context}</span>}<span className="atlas-arrow" aria-hidden="true"><ArrowUpRight size={20}/></span></span><span className="atlas-card-copy">{group==='todos'&&<small>{x.group==='produccion'?'Producción local':groups[x.group]}</small>}<strong>{x.nombre.split(' (validar')[0]}</strong>{img&&<span className="atlas-place"><MapPin size={14} aria-hidden="true"/>{img.place}</span>}</span></button>})}</div>
+ {!results.length&&<p>Sin coincidencias en esta sección. <button onClick={()=>switchGroup(group)}>Ver todas las fichas</button></p>}
  {pages>1&&<div className="atlas-pages"><button disabled={!page} aria-label="Página anterior" onClick={()=>turn(page-1)}><ChevronLeft/></button>{page+1} de {pages}<button disabled={page+1>=pages} aria-label="Página siguiente" onClick={()=>turn(page+1)}><ChevronRight/></button></div>}
  <dialog ref={dialog} onClose={()=>{setOpened(false);if(dialog.current)dialog.current.scrollTop=0}} aria-labelledby="atlas-title" onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
  <article><button className="atlas-close" aria-label="Cerrar ficha" onClick={()=>dialog.current?.close()}><X/></button>
- {detail&&<figure><img src={photoSrc(detail.file)} alt={detail.alt}/><figcaption>
+ {detail&&<figure><img src={photoSrc(detail.file)} alt={detail.alt} width="960" height="600"/><figcaption>
  {detail.context&&<span>{detail.alt} · </span>}
- {detail.href?<a href={detail.href} target="_blank" rel="noreferrer">{detail.credit}</a>:detail.credit}
+ {detail.href&&k!=='40'?<a href={detail.href} target="_blank" rel="noreferrer">{detail.credit}</a>:detail.credit}
  {detail.cc&&<> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noreferrer" target="_blank">CC BY-SA 4.0</a> · Adaptación WebP</>}
  </figcaption></figure>}
  <div className="atlas-copy">
@@ -101,6 +98,6 @@ export default function Catalog({initial}:{initial?:string}){
  {path&&path!=='cacao'&&<a href={sitePath((r.group==='eventos'?'calendario/':'descubre/')+path+'/')}>{r.group==='eventos'?'Ver calendario':'Explorar historia'}</a>}
  {provider&&<a href={r.fuente} target="_blank" rel="noreferrer">Consultar al establecimiento</a>}
  {!r.archive&&!provider&&!path&&<a href="#mapa">Servicios del valle</a>}
- {!provider&&<a href={r.fuente} target="_blank" rel="noreferrer">{r.archive?'Ver documento histórico':'Consultar fuente'}</a>}
+ {!provider&&r.fuente!==detail?.href&&<a href={r.fuente} target="_blank" rel="noreferrer">{r.archive?'Ver documento histórico':'Consultar fuente'}</a>}
  </div></div></article></dialog></section>
 }

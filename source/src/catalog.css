@@ -2,10 +2,10 @@
 .atlas{max-width:1500px;padding:clamp(20px,4vh,52px) 5vw 25px;margin:auto;color:#113d32;font:16px system-ui,sans-serif}
 .atlas :is(button,a,input){font:inherit;color:inherit}
 .atlas button{cursor:pointer;background:none;border:0}
-.atlas-head,.atlas nav,.atlas-head label,.atlas-tools,.atlas-pages,.atlas-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.atlas-head,.atlas nav,.atlas-head .atlas-search,.atlas-tools,.atlas-pages,.atlas-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .atlas-head,.atlas-tools{justify-content:space-between}
 .atlas-head h1,.atlas article h2{font:400 clamp(38px,4.3vw,68px)/1.1 Georgia,serif;margin:0;letter-spacing:-.045em}
-.atlas-head label{border:1px solid #b7c6b8;border-radius:40px;background:white;padding:12px 18px;flex-wrap:nowrap}
+.atlas-head .atlas-search{border:1px solid #b7c6b8;border-radius:40px;background:white;padding:12px 18px;flex-wrap:nowrap}
 .atlas-head input{background:transparent;border:0;min-width:0;flex:1}
 .atlas nav{margin:24px 0 18px;gap:8px}
 .atlas nav button,.atlas-pages button,.atlas-links a{padding:10px 16px;border:1px solid #b4c4b6;border-radius:40px;font-weight:600;font-size:15px;text-decoration:none;transition:background .2s}
@@ -15,8 +15,8 @@
 .atlas-tools a,.atlas p button{text-decoration:underline;text-underline-offset:4px;font-weight:650}
 
 .atlas-kicker{display:block;text-transform:uppercase;color:#835023;font:700 11px/1.6 system-ui;letter-spacing:.17em;margin-bottom:8px}
-.atlas-head label{width:min(100%,335px);padding-block:14px}
-.atlas-head label:focus-within{outline:2px solid #28745d}
+.atlas-head .atlas-search{width:min(100%,335px);padding-block:14px}
+.atlas-head .atlas-search:focus-within{outline:2px solid #28745d}
 .atlas-head input:focus-visible{outline:none}
 .atlas nav{padding-block:17px;border-block:1px solid #d8daca;margin:24px 0 14px}
 .atlas nav button{padding:10px 14px;font-size:14px;min-height:42px}
@@ -65,7 +65,43 @@ body:has(.atlas dialog[open]){overflow:hidden}
  .atlas-grid[data-archive=false]:has(:nth-child(6)) .atlas-item:is(:first-child,:last-child) strong{font-size:clamp(34px,3.15vw,54px)}
 }
 @media(min-width:801px){.atlas article:has(figure){display:grid;grid-template-columns:43% 57%;min-height:480px}}
-@media(max-width:960px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-head label{width:100%}}
+@media(max-width:960px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-head .atlas-search{width:100%}}
 @media(max-width:800px){.atlas figure{min-height:clamp(210px,32svh,330px)}.atlas-copy{padding:26px 22px}.atlas article:not(:has(figure)) .atlas-copy{padding-top:56px}.atlas nav{gap:6px;padding-block:12px;margin:16px 0}.atlas nav button{font-size:13px;padding:8px 11px}.atlas-tools{font-size:14px}.atlas{padding-inline:4vw}}
 @media(max-width:590px){.atlas-grid{grid-template-columns:1fr;gap:13px}.atlas .atlas-item{min-height:248px;padding:86px 22px 22px}.atlas-item strong{font-size:30px}.atlas-grid[data-archive=true] .atlas-item strong{font-size:24px}.atlas-kicker{font-size:10px}.atlas-links a{font-size:13px}.atlas-tools a{min-height:40px}}
 @media(prefers-reduced-motion:reduce){.atlas-item img,.atlas-arrow{transition:none!important;transform:none!important}}
+
+/* A consistent photographic catalogue with text on a readable surface. */
+.atlas-head .atlas-search{padding:9px 14px;min-height:49px}
+.atlas-head .atlas-search svg{flex-shrink:0}
+.atlas-head input::-webkit-search-cancel-button{-webkit-appearance:none}
+.atlas .atlas-clear{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;flex-shrink:0}
+.atlas .atlas-clear:hover{background:#e5eddf}
+.atlas nav button{min-height:44px}
+.atlas-tools{min-height:28px;margin:0 0 14px;font-variant-numeric:tabular-nums;color:#466458}
+.atlas-grid,.atlas-grid[data-archive=false]:has(:nth-child(6)){grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.atlas .atlas-item,.atlas-grid[data-archive=true] .atlas-item:not(:has(img)){
+ min-height:0;padding:0;gap:0;justify-content:start;display:flex;flex-direction:column;
+ border:1px solid #d2dac9;border-radius:14px;background:#fffdf5;color:#173d31;
+ box-shadow:0 2px 8px #173d310a
+}
+.atlas .atlas-item:after{display:none}
+.atlas-grid[data-archive=false]:has(:nth-child(6)) .atlas-item:is(:first-child,:last-child){grid-column:auto}
+.atlas-card-media{display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/10;width:100%;background:#e3e9d9;color:#42634b}
+.atlas-card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
+.atlas-card-copy{padding:20px 20px 22px;display:flex;flex-direction:column;gap:7px;width:100%;flex:1}
+.atlas .atlas-item small{font:650 12px/1.45 system-ui;color:#6f4c28;letter-spacing:.035em;text-transform:none}
+.atlas .atlas-item strong,.atlas-grid[data-archive=false]:has(:nth-child(6)) .atlas-item:is(:first-child,:last-child) strong{
+ font:400 clamp(23px,2.1vw,32px)/1.13 Georgia,serif;color:#173d31;letter-spacing:-.026em;text-wrap:pretty;overflow-wrap:anywhere
+}
+.atlas-place{font-size:14px;line-height:1.45;color:#466458;align-items:flex-start}
+.atlas-place svg{flex-shrink:0;margin-top:3px}
+.atlas .atlas-arrow{width:38px;height:38px;background:#fffdf3;color:#183d31;border-color:#fff;box-shadow:0 2px 8px #142f241a}
+.atlas .atlas-item:hover,.atlas .atlas-item:focus-visible{border-color:#8da78b;box-shadow:0 4px 16px #173d3115}
+.atlas .atlas-item:is(:hover,:focus-visible) .atlas-arrow{background:#edce94}
+.atlas-grid[data-archive=true] .atlas-item:not(:has(img)) .atlas-card-media{display:none}
+.atlas-grid[data-archive=true] .atlas-item:not(:has(img)) .atlas-card-copy{padding:22px;min-height:116px}
+.atlas .atlas-copy{min-width:0}
+.atlas figcaption{font-size:13px;overflow-wrap:anywhere}
+.atlas .atlas-links a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:960px){.atlas-grid,.atlas-grid[data-archive=false]:has(:nth-child(6)){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:590px){.atlas-grid,.atlas-grid[data-archive=false]:has(:nth-child(6)){grid-template-columns:1fr;gap:13px}.atlas-card-media{aspect-ratio:16/8.5}.atlas-card-copy{padding:15px 17px 17px}.atlas .atlas-item strong{font-size:25px}.atlas .atlas-place{font-size:13px}}

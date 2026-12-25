@@ -96,8 +96,11 @@ const server=http.createServer((req,res)=>{
    await page.goto(base+'#catalogo');
    await page.getByRole('heading',{name:'Catálogo del valle'}).waitFor();
    assert.equal(await page.getByText('19 fichas',{exact:true}).count(),1);
+   assert.equal(await page.locator('.atlas-tools a').count(),0);
+   assert.ok(await page.locator('.atlas-card-copy').first().evaluate(e=>getComputedStyle(e).color==='rgb(23, 61, 49)'||getComputedStyle(e).color==='rgb(17, 61, 50)'));
    const photos=new Set();
    for(let n=0;n<4;n++){
+    for(const img of await page.locator('.atlas-grid img').all())await img.scrollIntoViewIfNeeded();
     await page.waitForFunction(n=>{
      const cards=[...document.querySelectorAll('.atlas-grid .atlas-item')];
      return cards.length===(n===3?1:6)&&cards.every(c=>c.querySelector('img')?.naturalWidth>0);
@@ -118,6 +121,14 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('button',{name:'Archivo histórico',exact:true}).click();
    assert.equal(await page.getByText(/28 fichas/).count(),1);
    await page.getByRole('button',{name:'Todo',exact:true}).click();
+   await page.getByRole('searchbox').fill('Mirador San Luis');
+   await page.locator('.atlas-item').click();
+   await page.getByRole('dialog').waitFor();
+   const source='https://consultasenlinea.mincetur.gob.pe/fichaInventario/index.aspx?cod_Ficha=12465';
+   assert.equal(await page.getByRole('dialog').locator('a[href="'+source+'"]').count(),1);
+   await page.keyboard.press('Escape');
+   await page.getByRole('button',{name:'Limpiar búsqueda'}).click();
+   assert.equal(await page.getByRole('searchbox').inputValue(),'');
    await page.getByRole('searchbox').fill('cacao');
    await page.getByRole('button',{name:'Producción local Cacao de Huayopata'}).click();
    await page.getByRole('dialog').waitFor();
@@ -133,8 +144,25 @@ const server=http.createServer((req,res)=>{
    await page.keyboard.press('Escape');
    await page.getByRole('dialog').waitFor({state:'hidden'});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   await page.goto(base+'#descubre');
+   await page.getByRole('heading',{level:1,name:'Geografía y patrimonio'}).waitFor();
+   assert.equal(await page.locator('.valley-sub a').count(),2);
+   assert.equal(await page.locator('.hv-gallery-credit').count(),0);
+   assert.equal(await page.locator('.hv-gallery-feature figcaption a').count(),2);
+   await page.goto(base+'#naturaleza');
+   await page.getByRole('heading',{level:1,name:'Bosques, aves y cascadas'}).waitFor();
+   await page.goto(base+'#planifica');
+   await page.getByRole('heading',{level:1,name:'Planifica tu visita'}).waitFor();
+   assert.equal(await page.locator('#guia-llegada').getAttribute('open'),'');
+   await page.locator('#dudas-visita summary').click();
+   await page.getByRole('link',{name:'Contactos de emergencia',exact:true}).waitFor();
+   await page.locator('.hv-skip-link').focus();
+   await page.keyboard.press('Enter');
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'contenido-principal');
+   console.log('PASS concise district navigation, photo attribution, travel guide and keyboard skip link '+width);
    await page.goto(base+'#rutas');
    const trail=page.locator('.trail');
+   assert.equal(await trail.locator('.trail-plan li img').count(),0);
    for(const label of ['2 días','1 día','3 días'])await trail.getByRole('button',{name:label}).click();
    await trail.getByText('Conocerlo sin prisa',{exact:true}).waitFor();
    await trail.getByRole('button',{name:'Reproducir recorrido'}).click();
@@ -154,6 +182,11 @@ const server=http.createServer((req,res)=>{
    await trail.locator('.trail-caption strong').waitFor();
    assert.equal(await trail.locator('.trail-caption strong').innerText(),'Cascada de Pasto Grande');
    await trail.getByRole('link',{name:'Consultar mapa y servicios'}).click();
+   await page.locator('.trip-choices button').first().waitFor();
+   assert.equal(await page.locator('.valley-sub').count(),0);
+   assert.equal(await page.locator('.trip-choices img').count(),0);
+   assert.equal(await page.locator('.vd-filter-context').count(),0);
+   assert.equal(await page.locator('.hv-map-access').getAttribute('aria-current'),'location');
    await page.locator('.trip-choices button').first().click();
    await page.getByRole('button',{name:'Mapa libre'}).click();
    await page.getByLabel('Buscar servicios',{exact:true}).fill('Wamanmarka');
@@ -172,6 +205,8 @@ const server=http.createServer((req,res)=>{
     await page.waitForFunction(s=>{const i=document.querySelector(s);return i&&i.complete&&i.naturalWidth>0},selector);
    };
    assert.equal(await page.locator('.festival-strip button').count(),4);
+   assert.equal(await page.locator('.festival-strip img').count(),0);
+   assert.equal(await page.getByRole('button',{name:'Limpiar filtros'}).count(),0);
    await page.waitForFunction(()=>[...document.querySelectorAll('.festival-intro h1 > span')].every(e=>getComputedStyle(e).opacity==='1'));
    assert.match(await page.locator('.festival-caption').innerText(),/Segundo domingo de junio/);
    await goodPhoto('.festival-scene img');

@@ -19,14 +19,13 @@ export default function RouteExplorer(){
   return()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',pause)};
  },[playing,step,size]);
  return <section className="trail" id="rutas" aria-labelledby="journeys-title">
-  <div className="trail-top"><div><span className="trail-cap">Rutas por Huayopata</span>
-   <h2 id="journeys-title">¿Cuánto tiempo tienes?</h2></div>
+  <div className="trail-top"><div><h1 id="journeys-title">Rutas turísticas</h1></div>
    <div className="trail-tabs" role="group" aria-label="Duración propuesta">{journeys.map((item,i)=><button key={item.name} aria-pressed={route===i} onClick={()=>{select(0);setRoute(i)}}>{i+1} {i?'días':'día'}</button>)}</div>
   </div>
   <div className="trail-grid">
    <div className="trail-scene">
-    <img key={route+'-'+step} src={stagePhoto(stop)} alt={stop.caption}/>
-    <div className="trail-count">0{step+1} / 0{size}</div>
+    <img key={route+'-'+step} src={stagePhoto(stop)} alt={stop.caption} width="1280" height="800"/>
+    <div className="trail-count">Parada {step+1} de {size}</div>
     <button className="trail-play" aria-label={playing?'Pausar recorrido':'Reproducir recorrido'} onClick={()=>{if(!playing&&step===size-1)setStep(0);play(!playing)}}>{playing?<Pause/>:<Play/>}</button>
     <div className="trail-caption" aria-live={playing?'off':'polite'}><span className="trail-cap">Día {stop.day} · {stop.caption}</span>
      <strong>{stop.title}</strong><p>{stop.detail}</p>
@@ -34,11 +33,11 @@ export default function RouteExplorer(){
      <button aria-label="Parada anterior" onClick={()=>select(step-1)}><ChevronLeft/></button>
      <button aria-label="Parada siguiente" onClick={()=>select(step+1)}><ChevronRight/></button></div>
     </div>
-    <div className="trail-meter"><i style={{transform:'scaleX('+((step+1)/size)+')'}}/></div>
+    
    </div>
-   <div className="trail-plan"><span className="trail-cap">{trip.tag}</span><h3>{trip.name}</h3><p>{trip.description}</p>
+   <div className="trail-plan"><h2>{trip.name}</h2><p>{trip.description}</p>
     <ol>{trip.stops.map((s,i)=><li key={s.title} className={i===step?'chosen':''}>
-     <button aria-pressed={i===step} onClick={()=>select(i)}><img src={stagePhoto(s)} alt=""/><span><small>Día {s.day}{s.caption.startsWith('Opción')?' · '+s.caption.split(' · ')[0]:''}</small>{s.title}</span></button>
+     <button aria-pressed={i===step} onClick={()=>select(i)}><span className="trail-step-number" aria-hidden="true">{i+1}</span><span><small>Día {s.day}{s.caption.startsWith('Opción')?' · '+s.caption.split(' · ')[0]:''}</small>{s.title}</span></button>
      {s.story&&<a aria-label={'Explorar historia de '+s.title} href={sitePath('/descubre/'+s.story+'/')}><ArrowUpRight size={19}/></a>}
     </li>)}</ol>
     <p className="trail-advice">{trip.note}</p>
