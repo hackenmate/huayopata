@@ -155,10 +155,13 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('button',{name:'Mes',exact:true}).click();
    await page.getByRole('combobox',{name:'Año',exact:true}).selectOption('2027');
    await page.getByRole('combobox',{name:'Mes',exact:true}).selectOption('5');
-   await page.getByRole('button',{name:/13 de junio, .*Huamanmarca Raymi/}).click();
+   const day13=page.locator('.cal-day').nth(12);
+   assert.match(await day13.getAttribute('aria-label'),/Huamanmarca Raymi/,await page.locator('.cal-month-announcement').innerText());
+   await day13.click();
    const june=page.locator('.cal-cards .cal-card').filter({hasText:'Huamanmarca Raymi'});
    await june.waitFor();
-   assert.match(await june.innerText(),/13 de junio de 2027/);
+   const expectedDate=await page.evaluate(()=>new Date(2027,5,13,12).toLocaleDateString('es-PE',{day:'numeric',month:'long',year:'numeric'}));
+   assert.ok((await june.innerText()).includes(expectedDate));
    assert.match(await june.locator('img').getAttribute('src'),/12953\.webp$/);
    await page.getByRole('button',{name:'Ver todo el mes'}).click();
    await page.getByRole('combobox',{name:'Categoría',exact:true}).selectOption('Cultura');
@@ -177,7 +180,7 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('heading',{level:1,name:'Huamanmarca Raymi'}).waitFor();
    await goodPhoto('.cal-event-hero img');
    await page.getByLabel('Año del programa').selectOption('2027');
-   assert.match(await page.locator('.cal-event-date').innerText(),/13 de junio de 2027/);
+   assert.equal(await page.locator('.cal-event-date').innerText(),expectedDate);
    const download=page.waitForEvent('download');
    await page.getByRole('button',{name:'Guardar fecha de referencia'}).click();
    const file=await download;
