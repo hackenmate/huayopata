@@ -159,3 +159,32 @@ html body .hv-global-nav.hv-tourism-nav .hv-story-menu>summary{width:44px}
  .hv-tourism-nav .hv-wordmark strong{font-size:14px}
  .hv-tourism-nav .hv-wordmark small{font-size:8px}
 }
+
+/* One travel-planning destination. Local navigation switches between the
+   itinerary explorer and practical preparations without a second top-level page. */
+.hv-trip-page{max-width:1600px;margin:0 auto;padding:clamp(24px,3.5vw,52px) 6% 54px;color:#163e31}
+.hv-trip-heading h1{font:400 clamp(42px,5.4vw,78px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:0;text-wrap:balance}
+.hv-trip-heading .tour-section-lead{margin-top:14px}
+.hv-planning-tabs{display:flex;gap:clamp(18px,3vw,36px);margin-top:28px;border-bottom:1px solid #becbb9;align-items:center;flex-wrap:wrap}
+.hv-planning-tabs a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 3px 12px;font:650 15px/1.3 system-ui,sans-serif;color:#456353;text-decoration:none;border-bottom:3px solid transparent;transition:color .18s,border-color .18s}
+.hv-planning-tabs a[aria-current]{border-bottom-color:#a67b2c;color:#163e31}
+.hv-planning-tabs a:hover{color:#8b6020}
+.hv-planning-tabs a:focus-visible{outline:3px solid #b47b28;outline-offset:3px}
+.hv-plan-view[hidden]{display:none!important}
+.hv-site.portal .hv-trip-page .trail{padding:26px 0 0;background:transparent}
+.hv-trip-page .trail .trail-top h2,.hv-preparations-heading h2{font:400 clamp(28px,3.1vw,48px)/1.12 Georgia,serif;letter-spacing:-.035em;color:#163e31;margin:0;text-wrap:balance}
+.hv-trip-page .trail .trail-top .tour-section-lead{font-size:15px;margin:8px 0 0}
+.hv-trip-page .trail .trail-plan h3{font:400 clamp(28px,3vw,48px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.hv-site.portal .hv-trip-page .hv-trip-preparations{padding:28px 0 0!important;background:transparent}
+.hv-preparations-heading{margin-bottom:22px}
+.hv-trip-page .hv-planning-panels{max-width:none;width:100%}
+.hv-trip-page .hv-planning-panel>summary{padding-inline:8px}
+@media(max-width:850px){
+ .hv-trip-page{padding:26px 5% 36px}
+ .hv-trip-heading h1{font-size:clamp(38px,9vw,55px)}
+ .hv-planning-tabs{margin-top:19px;gap:20px}
+ .hv-planning-tabs a{font-size:14px}
+ .hv-site.portal .hv-trip-page .trail{padding-top:22px}
+ .hv-trip-page .trail .trail-top h2,.hv-preparations-heading h2{font-size:32px}
+}
+@media(prefers-reduced-motion:reduce){.hv-planning-tabs a{transition:none}}

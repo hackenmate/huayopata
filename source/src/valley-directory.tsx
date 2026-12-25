@@ -190,7 +190,7 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
   <div className="trip-nav">
    <button aria-label="Parada anterior en el mapa" disabled={!trip.step} onClick={()=>guideTo(trip.route,trip.step-1)}><BackStage/></button>
    <button aria-label="Parada siguiente en el mapa" disabled={trip.step===journeys[trip.route].stops.length-1} onClick={()=>guideTo(trip.route,trip.step+1)}><NextStage/></button>
-   <a href={tripHash('rutas',trip.route,trip.step)}>Ver itinerario</a>
+   <a href={tripHash('planifica',trip.route,trip.step)}>Ver itinerario</a>
    <button onClick={leaveTour}>Mapa libre</button>
   </div>
  </div>}

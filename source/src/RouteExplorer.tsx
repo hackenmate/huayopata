@@ -4,22 +4,24 @@ import {sitePath} from './lib/site';
 import {journeys,readTrip,stagePhoto,tripHash} from './journeys';
 import './journeys.css';
 
-export default function RouteExplorer(){
- const initial=readTrip(location.hash);
+export default function RouteExplorer({active=true,hash=location.hash}:{active?:boolean;hash?:string}){
+ const initial=readTrip(hash);
  const [route,setRoute]=useState(initial?.route??0);
  const [step,setStep]=useState(initial?.step??0);
  const [playing,play]=useState(false);
  const trip=journeys[route],stop=trip.stops[step],size=trip.stops.length;
  function select(i:number){play(false);setStep((i+size)%size)}
+ useEffect(()=>{const next=readTrip(hash);if(next){setRoute(next.route);setStep(next.step);play(false)}},[hash]);
+ useEffect(()=>{if(!active)play(false)},[active]);
  useEffect(()=>{
-  if(!playing)return;
+  if(!playing||!active)return;
   const timer=window.setTimeout(()=>{if(step===size-1)play(false);else setStep(step+1)},7500);
   const pause=()=>{if(document.hidden)play(false)};
   document.addEventListener('visibilitychange',pause);
   return()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',pause)};
- },[playing,step,size]);
- return <section className="trail" id="rutas" aria-labelledby="journeys-title">
-  <div className="trail-top"><div><h1 id="journeys-title">Tu viaje por Huayopata</h1><p className="tour-section-lead">¿Cuántos días tienes? Elige un itinerario y descubre sus paradas antes de salir.</p></div>
+ },[playing,step,size,active]);
+ return <section className="trail" id="itinerarios" aria-labelledby="journeys-title">
+  <div className="trail-top"><div><h2 id="journeys-title">Elige tu itinerario</h2><p className="tour-section-lead">Recorridos de uno, dos o tres días según el tiempo que tengas.</p></div>
    <div className="trail-tabs" role="group" aria-label="Días disponibles">{journeys.map((item,i)=><button key={item.name} aria-pressed={route===i} onClick={()=>{select(0);setRoute(i)}}>{i+1} {i?'días':'día'}</button>)}</div>
   </div>
   <div className="trail-grid">
@@ -35,7 +37,7 @@ export default function RouteExplorer(){
     </div>
     
    </div>
-   <div className="trail-plan"><h2>{trip.name}</h2><p>{trip.description}</p>
+   <div className="trail-plan"><h3>{trip.name}</h3><p>{trip.description}</p>
     <ol>{trip.stops.map((s,i)=><li key={s.title} className={i===step?'chosen':''}>
      <button aria-pressed={i===step} onClick={()=>select(i)}><span className="trail-step-number" aria-hidden="true">{i+1}</span><span><small>Día {s.day}{s.caption.startsWith('Opción')?' · '+s.caption.split(' · ')[0]:''}</small>{s.title}</span></button>
      {s.story&&<a aria-label={'Explorar historia de '+s.title} href={sitePath('/descubre/'+s.story+'/')}><ArrowUpRight size={19}/></a>}

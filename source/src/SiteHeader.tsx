@@ -15,14 +15,14 @@ export default function SiteHeader({section='home',view}:{section?:Section;view?
  },[view]);
  const storySlug=window.location.pathname.split('/descubre/')[1]?.replace(/\/$/,'');
  useEffect(()=>{
-  if(view){setCinematic(view==='home');setActive(({routes:'experiencias',plan:'planifica',discover:'descubre'} as Record<string,string>)[view]||view);return}if(section!=='home')return;
+  if(view){setCinematic(view==='home');setActive(({routes:'planifica',plan:'planifica',discover:'descubre'} as Record<string,string>)[view]||view);return}if(section!=='home')return;
   const update=()=>{
    const nodes=['inicio','descubre','rutas','celebra','planifica'].map(id=>document.getElementById(id)).filter((el):el is HTMLElement=>!!el);
    const reached=nodes.filter(el=>el.getBoundingClientRect().top<=Math.min(window.innerHeight*.3,180));
    const id=reached.at(-1)?.id||'inicio';
    const discovery=document.getElementById('descubre');
    setCinematic(!!discovery&&discovery.getBoundingClientRect().top>90);
-   setActive(id==='rutas'?'experiencias':id==='celebra'?'calendar':id==='planifica'?'planifica':'descubre');
+   setActive(id==='rutas'?'planifica':id==='celebra'?'calendar':id==='planifica'?'planifica':'descubre');
   };
   let frame=0;const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;update()})};
   update();window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
@@ -35,7 +35,7 @@ export default function SiteHeader({section='home',view}:{section?:Section;view?
   return()=>{window.removeEventListener('keydown',close);document.removeEventListener('pointerdown',outside)};
  },[]);
  const anchor=(id:string)=>section==='home'?'#'+id:sitePath('/#'+id);
- const items=[{id:'home',label:'Inicio',href:anchor('inicio')},{id:'descubre',label:'El destino',href:anchor('descubre')},{id:'catalog',label:'Qué ver y hacer',href:anchor('catalogo')},{id:'experiencias',label:'Itinerarios',href:anchor('rutas')},{id:'calendar',label:'Festividades',href:sitePath('/calendario/')},{id:'planifica',label:'Planifica tu viaje',href:anchor('planifica')}];
+ const items=[{id:'home',label:'Inicio',href:anchor('inicio')},{id:'descubre',label:'El destino',href:anchor('descubre')},{id:'catalog',label:'Qué ver y hacer',href:anchor('catalogo')},{id:'calendar',label:'Festividades',href:sitePath('/calendario/')},{id:'planifica',label:'Planifica tu viaje',href:anchor('planifica')}];
  const current=(id:string):'page'|'location'|undefined=>section==='calendar'&&id==='calendar'?'page':section==='stories'&&id==='descubre'?'location':section==='home'&&active===id?'location':undefined;
  const closeMenu=(event:React.MouseEvent<HTMLElement>)=>{if((event.target as HTMLElement).closest('a')){header.current?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(d=>d.open=false)}};
  const storyLinks=()=>stories.map(([slug,label])=><a key={slug} href={sitePath('/descubre/'+slug)} aria-current={section==='stories'&&storySlug===slug?'page':undefined}>{label}</a>);

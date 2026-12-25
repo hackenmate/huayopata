@@ -22,9 +22,9 @@ export const journeys:{name:string;tag:string;description:string;note:string;sto
 ];
 export const stagePhoto=(s:Stage)=>sitePath('assets/'+s.photo+'.webp');
 export function readTrip(hash:string){
- const match=/^#(?:rutas|mapa)\/ruta\/([1-3])\/([1-4])$/.exec(hash);
+ const match=/^#(?:rutas|planifica|mapa)\/ruta\/([1-3])\/([1-4])$/.exec(hash);
  if(!match)return null;
  const route=Number(match[1])-1,step=Number(match[2])-1;
  return journeys[route].stops[step]?{route,step}:null;
 }
-export const tripHash=(panel:'mapa'|'rutas',route:number,step:number)=>'#'+panel+'/ruta/'+(route+1)+'/'+(step+1);
+export const tripHash=(panel:'mapa'|'rutas'|'planifica',route:number,step:number)=>'#'+panel+'/ruta/'+(route+1)+'/'+(step+1);
