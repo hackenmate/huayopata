@@ -105,3 +105,24 @@
  .cal-filters label:last-child{grid-column:1/-1}
  .cal-filter-actions .cal-confirmed-filter{font-size:13px}
 }
+
+/* Compact controls while keeping both calendar modes and all filters. */
+@media(max-width:650px){
+ .cal-site .cal-shell{padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
+ .cal-site .cal-filters select,.cal-site .cal-month-nav select{font-size:16px;min-width:0;max-width:100%;width:100%;min-height:46px}
+ .cal-site .cal-month-nav{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(72px,.66fr) 44px 46px;gap:4px}
+ .cal-site .cal-month-nav label:last-of-type select{width:100%}
+ .cal-site .cal-month-nav button{min-width:44px;min-height:46px;padding:6px;display:grid;place-items:center;font-size:12px}
+ .cal-site .cal-view{display:grid;grid-template-columns:1fr 1.35fr;width:100%}
+ .cal-site .cal-view button{min-height:46px;padding-inline:8px}
+ .cal-site .cal-month-grid,.cal-site .cal-weekdays{grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+ .cal-site .cal-day,.cal-site .cal-day-empty{min-width:0;min-height:52px;height:56px;padding:5px 3px}
+ .cal-site .cal-day-number{font-size:14px}
+ .cal-site .cal-day-dots{left:4px;gap:2px;bottom:9px}
+ .cal-site .cal-agenda-item{min-width:0}
+ .cal-site .cal-agenda-item strong,.cal-site .cal-agenda-item small{overflow-wrap:anywhere}
+ .cal-site .cal-event-heading h1{text-wrap:balance;overflow-wrap:anywhere}
+ .cal-site .cal-event-heading{max-width:calc(100% - 36px)}
+ .cal-site .cal-event-main,.cal-site .cal-event-aside{min-width:0}
+ .cal-site .cal-event-body select{font-size:16px}
+}

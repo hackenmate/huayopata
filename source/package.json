@@ -15,8 +15,9 @@
     "test:smoke": "node tests/phase-one-browser.cjs",
     "audit:security": "npm audit --audit-level=high",
     "test:browser": "npm run test:smoke && node tests/calendar-browser.cjs",
-    "test:motion": "node tests/motion-browser.cjs",
-    "test:videos": "node tests/video-browser.cjs"
+    "test:motion": "node tests/motion-browser.cjs && npm run test:mobile",
+    "test:videos": "node tests/video-browser.cjs",
+    "test:mobile": "node tests/mobile-browser.cjs"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",

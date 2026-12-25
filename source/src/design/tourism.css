@@ -188,3 +188,86 @@ html body .hv-global-nav.hv-tourism-nav .hv-story-menu>summary{width:44px}
  .hv-trip-page .trail .trail-top h2,.hv-preparations-heading h2{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){.hv-planning-tabs a{transition:none}}
+
+/* Mobile navigation: a consistent compact header with a full-width disclosure,
+   independent of the landscape and sized for narrow phones and device notches. */
+.hv-menu-close-icon{display:none}
+.hv-global-menu[open] .hv-menu-open-icon{display:none}
+.hv-global-menu[open] .hv-menu-close-icon{display:block}
+.hv-global-menu>summary svg{flex-shrink:0}
+@media(max-width:1020px){
+ :root{--hv-mobile-header:calc(64px + env(safe-area-inset-top,0px))}
+ html{scroll-padding-top:calc(var(--hv-mobile-header) + 12px)}
+ html body .hv-global-nav.hv-tourism-nav,
+ html body .hv-site.portal.home .hv-global-nav.hv-tourism-nav{
+  gap:8px!important;height:var(--hv-mobile-header)!important;min-height:var(--hv-mobile-header)!important;
+  padding:calc(8px + env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 8px max(10px,env(safe-area-inset-left,0px))!important;
+  justify-content:space-between!important;background:#fffdf4!important;box-shadow:none!important;
+ }
+ html body .hv-global-nav.hv-tourism-nav .hv-brand,
+ html body .hv-site.portal.home .hv-global-nav.hv-tourism-nav .hv-brand{
+  min-width:0;flex:1 1 auto!important;gap:7px!important;margin:0 auto 0 0!important;
+ }
+ html body .hv-global-nav.hv-tourism-nav .hv-brand .hv-wordmark{min-width:0;max-width:none;white-space:normal;line-height:1.15}
+ html body .hv-global-nav.hv-tourism-nav .hv-official-shield{flex:none;width:32px;height:32px}
+ .hv-tourism-nav .hv-wordmark strong{font-size:clamp(14px,3.7vw,18px);line-height:1.14}
+ .hv-tourism-nav .hv-wordmark small{font-size:10px;line-height:1.15}
+ html body .hv-global-nav.hv-tourism-nav .hv-map-access,
+ html body .hv-site.portal.home .hv-global-nav.hv-tourism-nav .hv-map-access{
+  width:auto;min-width:44px;min-height:44px!important;padding:0 10px!important;gap:5px!important;border-radius:9px!important;
+  margin:0!important;flex:none!important;font-size:13px!important;box-shadow:none!important;
+ }
+ html body .hv-global-nav.hv-tourism-nav .hv-global-menu,
+ html body .hv-site.portal.home .hv-global-nav.hv-tourism-nav .hv-global-menu{
+  position:static!important;min-width:44px;flex:none!important;background:none!important;box-shadow:none!important;border-radius:9px!important
+ }
+ html body .hv-global-nav.hv-tourism-nav .hv-global-menu>summary,
+ html body .hv-site.portal.home .hv-global-nav.hv-tourism-nav .hv-global-menu>summary{
+  height:44px;min-width:44px;justify-content:center;gap:6px!important;padding:0 9px!important;
+  border:1px solid #b9c9b9!important;border-radius:9px!important;background:#fffdf4!important;color:#163e31!important;
+  box-shadow:none!important;text-shadow:none!important;font-size:13px!important
+ }
+ html body .hv-global-nav.hv-tourism-nav .hv-global-menu>summary span{font:650 12px/1 system-ui;transform:none!important}
+ html body .hv-global-nav.hv-tourism-nav .hv-global-menu[open]>summary{background:#e7eddf!important}
+ html body .hv-global-nav.hv-tourism-nav .hv-global-menu>nav,
+ html body .hv-site.portal.home .hv-global-nav.hv-tourism-nav .hv-global-menu>nav{
+  position:absolute!important;inset:calc(100% + 6px) max(8px,env(safe-area-inset-right,0px)) auto max(8px,env(safe-area-inset-left,0px))!important;
+  width:auto!important;max-width:420px;margin-left:auto;max-height:calc(100dvh - var(--hv-mobile-header) - 18px - env(safe-area-inset-bottom,0px));
+  padding:8px 12px max(12px,env(safe-area-inset-bottom,0px))!important;gap:0!important;align-items:stretch!important;overscroll-behavior:contain;
+  background:#fffdf4!important;box-shadow:0 16px 40px #163e3133!important;animation:hv-discovery-panel .22s ease-out both
+ }
+ html body .hv-global-nav.hv-tourism-nav .hv-global-menu>nav>a,
+ html body .hv-global-nav.hv-tourism-nav .hv-global-sub a{
+  display:flex!important;align-items:center;justify-content:flex-start;gap:13px;min-height:51px!important;padding:12px!important;
+  border-bottom:0!important;border-radius:8px!important;font:600 15px/1.35 system-ui!important;white-space:normal;text-decoration:none!important
+ }
+ html body .hv-global-nav.hv-tourism-nav .hv-global-menu>nav>a[aria-current]{background:#e4ebdf!important;color:#164632!important;box-shadow:inset 3px 0 #9d752d!important}
+ html body .hv-global-nav.hv-tourism-nav .hv-global-menu>nav>a:hover{background:#f0f2e9!important}
+ .hv-global-menu>nav>a svg{flex:none;color:#456b55}
+ html body .hv-global-nav.hv-tourism-nav .hv-mobile-group{margin:5px 0 0!important;width:100%;border-top:1px solid #d8e0d3;padding-top:6px}
+ html body .hv-global-nav.hv-tourism-nav .hv-mobile-group>summary{min-height:48px;display:flex;justify-content:space-between;padding:8px 12px;font-size:14px}
+ .hv-mobile-group>summary::after{content:'⌄';font-size:18px}
+ .hv-mobile-group[open]>summary::after{transform:rotate(180deg)}
+ .hv-global-menu .hv-global-sub{margin:0;padding:0 0 0 16px;border:0}
+ .hv-global-menu .hv-global-sub a{font-size:14px!important}
+ .hv-site.portal .valley-panel{padding-top:var(--hv-mobile-header)}
+ .hv-story-page,.cal-site{padding-top:var(--hv-mobile-header)!important}
+ .hv-site .valley-sub a{min-height:44px;display:inline-flex;align-items:center}
+}
+@media(max-width:390px){
+ html body .hv-global-nav.hv-tourism-nav .hv-global-menu>summary span{display:none}
+ html body .hv-global-nav.hv-tourism-nav .hv-global-menu>summary,
+ html body .hv-site.portal.home .hv-global-nav.hv-tourism-nav .hv-global-menu>summary{width:44px;padding:0!important}
+}
+@media(max-width:345px){
+ html body .hv-global-nav.hv-tourism-nav .hv-map-access span{display:none}
+ html body .hv-global-nav.hv-tourism-nav .hv-map-access{width:44px;padding:0!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .hv-global-nav.hv-tourism-nav .hv-global-menu>nav{animation:none}
+}
+@media(max-width:1020px){
+ html body .hv-site.portal.home .hv-global-nav.hv-tourism-nav .hv-global-menu{margin:0!important;padding:0!important}
+ html body .hv-global-nav.hv-tourism-nav .hv-map-access:not(:focus-visible){outline:none}
+ html body .hv-global-nav.hv-tourism-nav .hv-map-access[aria-current]{background:#153d31!important;box-shadow:inset 0 -3px #bd984e!important}
+}

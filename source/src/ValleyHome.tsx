@@ -8,6 +8,7 @@ import {gsap,useScopedMotion} from './lib/motion';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import './valley-home.css';
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ignoreMobileResize:true});
 const cards=[
  ['cover','La Convención · Cusco, Perú','catalog/42','Distrito de Huayopata','Té, café, naturaleza y patrimonio en el valle del Lucumayo.','','Iniciar recorrido'],
  ['abra','Del Abra Málaga a Huyro','world/huayopata-intro-poster','De los Andes al valle','Desde las cumbres del Abra Málaga hasta las chacras de Huyro, el paisaje cambia con cada descenso.','','Conoce el distrito'],

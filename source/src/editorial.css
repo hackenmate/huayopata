@@ -59,3 +59,9 @@
 .hv-valley-experiences :is(a,summary):focus-visible{outline:3px solid #98613d;outline-offset:4px}
 .hv-valley-directory-link{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:26px;border-bottom:1px solid #52724d;font-size:13px;font-weight:750}
 @media(max-width:750px){.hv-valley-experience-grid{grid-template-columns:1fr}.hv-valley-experience-grid article{scroll-margin-top:145px}}
+
+@media(max-width:750px){
+ .hv-story-page .hv-story-toc{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:10px 12px;overflow:visible}
+ .hv-story-page .hv-story-toc .hv-return-button{max-width:none;width:100%;min-height:48px;box-shadow:none;font-size:13px}
+ .hv-story-page .hv-story-toc>a:not(.hv-return-button){justify-content:center;text-align:center;white-space:normal;padding:9px 6px;min-height:48px;font-size:13px;line-height:1.35;background:#e9eddf;color:#163e31;border:1px solid #d3dbca;border-radius:8px}
+}

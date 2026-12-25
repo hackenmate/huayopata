@@ -133,9 +133,9 @@ const server=http.createServer((req,res)=>{
    await page.waitForFunction(()=>document.querySelector('dialog[open] figure img')?.naturalWidth>0,null,{timeout:9000});
    await page.keyboard.press('Escape');
    console.log('PASS 19 photo cards, 4 pages, location search and photo details at '+width+'px');
-   await page.getByRole('button',{name:'Archivo histórico',exact:true}).click();
+   if(width<=650)await page.getByRole('combobox',{name:'Categoría del catálogo'}).selectOption('archivo');else await page.getByRole('button',{name:'Archivo histórico',exact:true}).click();
    assert.equal(await page.getByText(/28 fichas/).count(),1);
-   await page.getByRole('button',{name:'Todo',exact:true}).click();
+   if(width<=650)await page.getByRole('combobox',{name:'Categoría del catálogo'}).selectOption('todos');else await page.getByRole('button',{name:'Todo',exact:true}).click();
    await page.getByRole('searchbox').fill('Mirador San Luis');
    await page.locator('.atlas-item').click();
    await page.getByRole('dialog').waitFor();
@@ -152,7 +152,7 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('dialog').waitFor({state:'hidden'});
    await page.emulateMedia({reducedMotion:'no-preference'});
    await page.getByRole('searchbox').fill('');
-   await page.getByRole('button',{name:'Naturaleza',exact:true}).click();
+   if(width<=650)await page.getByRole('combobox',{name:'Categoría del catálogo'}).selectOption('naturaleza');else await page.getByRole('button',{name:'Naturaleza',exact:true}).click();
    await page.waitForFunction(()=>[...document.querySelectorAll('.atlas-item')].every(e=>e.style.opacity===''));
    await page.locator('.atlas-item').first().click();
    await page.getByRole('dialog').waitFor();
@@ -221,6 +221,7 @@ const server=http.createServer((req,res)=>{
    await trail.locator('.trail-caption strong').waitFor();
    assert.equal(await trail.locator('.trail-caption strong').innerText(),'Cascada de Pasto Grande');
    await trail.getByRole('link',{name:'Consultar mapa y servicios'}).click();
+   if(width<=760)await page.locator('.vd-trip-picker>summary').click();
    await page.locator('.trip-choices button').first().waitFor();
    assert.equal(await page.locator('.valley-sub').count(),0);
    assert.equal(await page.locator('.trip-choices img').count(),0);
