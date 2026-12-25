@@ -19,8 +19,8 @@ export default function RouteExplorer(){
   return()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',pause)};
  },[playing,step,size]);
  return <section className="trail" id="rutas" aria-labelledby="journeys-title">
-  <div className="trail-top"><div><h1 id="journeys-title">Rutas turísticas</h1></div>
-   <div className="trail-tabs" role="group" aria-label="Duración propuesta">{journeys.map((item,i)=><button key={item.name} aria-pressed={route===i} onClick={()=>{select(0);setRoute(i)}}>{i+1} {i?'días':'día'}</button>)}</div>
+  <div className="trail-top"><div><h1 id="journeys-title">Tu viaje por Huayopata</h1><p className="tour-section-lead">¿Cuántos días tienes? Elige un itinerario y descubre sus paradas antes de salir.</p></div>
+   <div className="trail-tabs" role="group" aria-label="Días disponibles">{journeys.map((item,i)=><button key={item.name} aria-pressed={route===i} onClick={()=>{select(0);setRoute(i)}}>{i+1} {i?'días':'día'}</button>)}</div>
   </div>
   <div className="trail-grid">
    <div className="trail-scene">

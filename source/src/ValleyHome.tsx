@@ -9,11 +9,11 @@ import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import './valley-home.css';
 gsap.registerPlugin(ScrollTrigger);
 const cards=[
- ['abra','Huayopata','world/huayopata-intro-poster','Huayopata','De la niebla del Abra Málaga a los campos de té de Huyro.','abra-malaga','Explorar Abra Málaga'],
- ['coffee','Café','coffee','Café del valle','Del fruto maduro al grano seco, descubre cómo las familias del valle trabajan el café.','cafe','Conocer el café'],
- ['tea','Té de Huyro','tea','Té de Huyro','De las hojas recién cosechadas a una taza de té verde o negro. Conoce el trabajo de los productores de Huyro.','te','Descubrir el té'],
- ['wamanmarka','Wamanmarka','wamanmarka','Wamanmarka','Conoce el pasado inca del valle de Amaybamba a través de sus patios y recintos de piedra. La visita requiere permiso previo.','wamanmarka','Explorar el sitio'],
- ['community','Comunidades','valley','Comunidades','Conoce Huyro, sus celebraciones y las experiencias de ciclismo y observación de aves en el distrito.','comunidades','Conocer las comunidades']
+ ['abra','Huayopata','world/huayopata-intro-poster','Huayopata','Entre las cumbres del Abra Málaga y el valle del Lucumayo, descubre la tierra del té, el café y la memoria inca.','','Conoce Huayopata'],
+ ['coffee','Café de La Convención','coffee','Café de origen','En las chacras del valle, cada cosecha comienza con una cereza. Acércate al trabajo de los caficultores de Huayopata.','cafe','De la cereza a la taza'],
+ ['tea','Huyro · Tradición productiva','tea','El té de Huyro','Las laderas verdes guardan una tradición que pasa de las manos de los agricultores a la taza: té negro y té verde elaborados en el distrito.','te','Conoce su origen'],
+ ['wamanmarka','Valle de Amaybamba','wamanmarka','Wamanmarka','Patios, recintos y andenes conservan la huella inca de Amaybamba, a pocos kilómetros de Huyro.','wamanmarka','Descubre el legado inca'],
+ ['community','Pueblos y tradiciones','valley','Un valle que celebra','Del Unu Raymi en Pasto Grande al encuentro de productores en Huyro, la vida del distrito se comparte en sus fiestas, mercados y comunidades.','comunidades','Conoce sus tradiciones']
 ];
 const photo=(name:string)=>sitePath('assets/'+(name.includes('/')?'':'content/')+name+'.webp');
 const preferStill=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator as Navigator & {connection?:{saveData:boolean}}).connection?.saveData===true;
@@ -99,7 +99,7 @@ export default function ValleyHome({hash}:{hash:string}){
   });
  });
  return <div ref={track} className="film-track" aria-label="Recorrido por Huayopata">
- {cards.map(([id,,image,title,body,slug,cta],i)=>{
+ {cards.map(([id,label,image,title,body,slug,cta],i)=>{
   const scene=scenes.find(s=>s.id===id);
   const backup=scrollScrubScenes.find(s=>s.id===id);
   const sources=[...(small?[scene?.mobileClip,scene?.clip,backup?.mobileClip,backup?.clip]:[scene?.clip,scene?.mobileClip,backup?.clip,backup?.mobileClip])]
@@ -111,12 +111,12 @@ export default function ValleyHome({hash}:{hash:string}){
    <div data-landscape={id} className="vista-bg lit" style={{backgroundImage:'url('+poster+')'}}/>
    {warm&&<Scenery key={id+filmKey} sources={films} saved={paused} setSaved={setPaused} inView={inView} poster={poster} position={small?scene?.mobileObjectPosition:undefined}/>}
    <div className="vista-body"><div>
-    {i===0&&<span className="vista-location"><MapPin size={18}/> La Convención · Cusco, Perú</span>}
+    <span className="vista-location"><MapPin size={18}/> {i===0?'La Convención · Cusco, Perú':label}</span>
     <div className="vista-title"><Heading id={'chapter-'+id}>{title}</Heading></div>
     <p className={i===0?'tour-intro':undefined}>{body}</p>
-    <div className="vista-actions"><a href={sitePath('descubre/'+slug+'/')}><Compass size={20}/>{cta}</a>{id==='tea'&&<a className="film-text-link" href="#catalogo/produccion">Té, café y cacao</a>}</div>
+    <div className="vista-actions"><a href={slug?sitePath('descubre/'+slug+'/'):'#descubre'}><Compass size={20}/>{cta}</a>{id==='tea'&&<a className="film-text-link" href="#catalogo/produccion">Productos del valle</a>}</div>
    </div></div>
-   {i===0&&<div className="film-scroll-cue" aria-hidden="true"><span>Desliza para descubrir el valle</span><ArrowDown size={19}/></div>}
+   {i===0&&<div className="film-scroll-cue" aria-hidden="true"><span>Sigue bajando para recorrer Huayopata</span><ArrowDown size={19}/></div>}
   </section></div>
  })}
  </div>

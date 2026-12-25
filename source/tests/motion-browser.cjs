@@ -94,7 +94,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await chapter('abra').locator('.vista-body > div').evaluate(e=>e.style.opacity),'');
    assert.equal(await chapter('coffee').evaluate(e=>getComputedStyle(e).maskImage),'none');
    await page.goto(base+'#catalogo');
-   await page.getByRole('heading',{name:'Catálogo del valle'}).waitFor();
+   await page.getByRole('heading',{name:'Qué ver y hacer'}).waitFor();
    assert.equal(await page.getByText('19 fichas',{exact:true}).count(),1);
    assert.equal(await page.locator('.atlas-tools a').count(),0);
    assert.ok(await page.locator('.atlas-card-copy').first().evaluate(e=>getComputedStyle(e).color==='rgb(23, 61, 49)'||getComputedStyle(e).color==='rgb(17, 61, 50)'));
@@ -145,8 +145,17 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('dialog').waitFor({state:'hidden'});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    await page.goto(base+'#descubre');
-   await page.getByRole('heading',{level:1,name:'Geografía y patrimonio'}).waitFor();
+   await page.getByRole('heading',{level:1,name:'De las cumbres al valle del Lucumayo'}).waitFor();
    assert.equal(await page.locator('.valley-sub a').count(),2);
+   assert.equal(await page.locator('.hv-destination-stories .hv-story-card').count(),5);
+   assert.equal(await page.locator('.hv-destination-facts a').count(),3);
+   const nav=page.locator('.hv-tourism-nav');
+   if(width<=1020)await nav.locator('.hv-global-menu>summary').click();
+   const menu=width<=1020?nav.locator('.hv-global-menu>nav'):nav.locator('.hv-global-links');
+   for(const name of ['El destino','Qué ver y hacer','Itinerarios','Festividades','Planifica tu viaje'])assert.ok(await menu.getByRole('link',{name,exact:true}).isVisible());
+   assert.equal(await menu.getByRole('link',{name:'El destino',exact:true}).getAttribute('aria-current'),'location');
+   if(width<=1020)await page.keyboard.press('Escape');
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    assert.equal(await page.locator('.hv-gallery-credit').count(),0);
    assert.equal(await page.locator('.hv-gallery-feature figcaption a').count(),2);
    await page.goto(base+'#naturaleza');
@@ -164,7 +173,7 @@ const server=http.createServer((req,res)=>{
    const trail=page.locator('.trail');
    assert.equal(await trail.locator('.trail-plan li img').count(),0);
    for(const label of ['2 días','1 día','3 días'])await trail.getByRole('button',{name:label}).click();
-   await trail.getByText('Conocerlo sin prisa',{exact:true}).waitFor();
+   await trail.getByText('Bosques, pueblos y patrimonio',{exact:true}).waitFor();
    await trail.getByRole('button',{name:'Reproducir recorrido'}).click();
    await trail.getByRole('button',{name:'Pausar recorrido'}).click();
    await trail.getByRole('button',{name:'Parada siguiente'}).click();

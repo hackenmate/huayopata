@@ -43,10 +43,10 @@ export function FestivalCover({data}:{data:CalendarData}){
  },{scope});
  return <section ref={scope} className="festival-cover" aria-label="Festividades destacadas">
   <div className="festival-intro">
-   <p className="cal-eyebrow">Calendario turístico · Cusco</p>
+   <p className="cal-eyebrow">Tradiciones de La Convención</p>
    <h1><span>Huayopata</span><span><em>celebra</em></span></h1>
-   <p>De las danzas por el agua a las procesiones de Huyro, descubre las tradiciones del valle.</p>
-   <a className="cal-button cal-button-light" href="#calendar-content">Explorar el calendario <ArrowRight size={18}/></a>
+   <p>Del culto al agua en Pasto Grande a las danzas de Huamanmarca y las procesiones de Huyro: descubre cuándo y cómo se celebran las tradiciones del distrito.</p>
+   <a className="cal-button cal-button-light" href="#calendar-content">Ver fechas y celebraciones <ArrowRight size={18}/></a>
   </div>
   {active&&<div className="festival-gallery">
    <div className="festival-scene" key={active.slug}>
