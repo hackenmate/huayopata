@@ -80,7 +80,7 @@ export default function ValleyHome({hash}:{hash:string}){
  <div className="vista-actions">{idx===0&&hash!=='abra'?<button type="button" className="tour-start" onClick={()=>{
   const start=document.getElementById('recorrido');
   start?.focus({preventScroll:true});
-  start?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  if(start)window.scrollTo({top:start.getBoundingClientRect().top+window.scrollY-80,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  }}>Recorrer el valle <ArrowDown size={18}/></button>:<a href={sitePath('descubre/'+slug+'/')}><Compass size={20}/>{cta}</a>}
  </div>
  </div></div>

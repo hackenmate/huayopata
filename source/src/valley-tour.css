@@ -27,7 +27,7 @@
 .hv-tour-end a{border:0}
 .hv-tour-end a:hover{text-decoration:underline}
 @media(max-width:800px){
- .hv-tour{display:block;scroll-margin-top:74px}
+ .hv-tour{display:block;scroll-margin-top:0}
  .hv-tour-photo{display:none}
  .hv-tour article{min-height:0;padding:40px 6vw 28px}
  .hv-tour article>img{display:block;object-fit:cover;width:100%;height:clamp(250px,48svh,500px);margin-bottom:28px}
