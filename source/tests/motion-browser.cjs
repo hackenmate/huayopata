@@ -31,36 +31,68 @@ const server=http.createServer((req,res)=>{
    await chapter('abra').getByRole('button',{name:'Reintentar video de fondo'}).waitFor({timeout:20000});
    assert.equal(await chapter('abra').locator('.vista-bg').evaluate(e=>getComputedStyle(e).opacity),'1');
    const scroll=async(id,portion=0)=>page.evaluate(({id,portion})=>{
-    const el=document.querySelector('[data-chapter="'+id+'"]');
-    window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+el.offsetHeight*portion,behavior:'instant'});
+    const el=document.querySelector('[data-slot="'+id+'"]');
+    window.scrollTo({top:window.scrollY+el.getBoundingClientRect().top+el.querySelector('.film-chapter').offsetHeight*portion,behavior:'instant'});
    },{id,portion});
-   // At halfway, the old and new films share the viewport. No pinned scene or thumbnail grid.
+   assert.equal(await chapter('abra').evaluate(e=>getComputedStyle(e,'::before').content),'none');
+   assert.match(await chapter('abra').locator('.vista-bg').evaluate(e=>getComputedStyle(e).filter),/brightness\(1\.12\)/);
+   // At halfway the outgoing picture still fills the screen and the incoming
+   // picture rises over it, with an actual feathered alpha blend at their edge.
    await scroll('abra',.5);
    await page.waitForFunction(()=>[...document.querySelectorAll('.film-chapter[data-in-view=true]')].map(e=>e.dataset.chapter).join(',')==='abra,coffee');
-   assert.ok(await chapter('abra').evaluate(e=>{const r=e.getBoundingClientRect();return r.top<0&&r.bottom>100&&r.bottom<innerHeight-100}));
+   assert.ok(await chapter('abra').evaluate(e=>{const r=e.getBoundingClientRect();return Math.abs(r.top)<3&&r.bottom>=innerHeight-3}));
    assert.ok(await chapter('coffee').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>100&&r.top<innerHeight-100}));
    assert.equal(await page.locator('.film-chapter[data-in-view=true] .film-surface').count(),2);
+   await page.waitForFunction(()=>{const n=parseFloat(getComputedStyle(document.querySelector('[data-chapter="coffee"]')).getPropertyValue('--blend-edge'));return n>15&&n<36});
+   assert.notEqual(await chapter('coffee').evaluate(e=>getComputedStyle(e).maskImage),'none');
+   // Verify the composited output in Chromium, using two temporary solid-color
+   // posters to sample a real mixture of the scenes (not a dark band).
+   const palette=await page.addStyleTag({content:`
+    .film-chapter .vista-body,.film-scroll-cue,.film-credit{visibility:hidden!important}
+    .film-chapter .vista-bg{filter:none!important}
+    [data-chapter="abra"] .vista-bg{background:#e66446!important}
+    [data-chapter="coffee"] .vista-bg{background:#4682e6!important}
+   `});
+   const sample=await chapter('coffee').evaluate(e=>{
+    const r=e.getBoundingClientRect(),edge=parseFloat(getComputedStyle(e).getPropertyValue('--blend-edge'))*r.height/100;
+    return {x:Math.round(innerWidth*.82),ys:[Math.round(r.top-30),Math.round(r.top+edge*.55),Math.round(r.top+edge+30)]};
+   });
+   const screenshot=(await page.screenshot({scale:'css'})).toString('base64');
+   const pixels=await page.evaluate(async({base64,x,ys})=>{
+    const bytes=Uint8Array.from(atob(base64),s=>s.charCodeAt(0));
+    const bitmap=await createImageBitmap(new Blob([bytes],{type:'image/png'}));
+    const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;
+    const ctx=canvas.getContext('2d');ctx.drawImage(bitmap,0,0);bitmap.close();
+    return ys.map(y=>Array.from(ctx.getImageData(x,y,1,1).data).slice(0,3));
+   },{base64:screenshot,...sample});
+   await palette.evaluate(e=>e.remove());
+   const perto=(a,b)=>a.every((v,i)=>Math.abs(v-b[i])<8);
+   assert.ok(perto(pixels[0],[230,100,70]),'outgoing color '+JSON.stringify(pixels));
+   assert.ok(perto(pixels[2],[70,130,230]),'incoming color '+JSON.stringify(pixels));
+   assert.ok(pixels[1][0]>85&&pixels[1][0]<215&&pixels[1][2]>85&&pixels[1][2]<215,'visible crossfade '+JSON.stringify(pixels));
+   console.log('PASS edge blends actual pixels with no dark seam at '+width+'px '+JSON.stringify(pixels));
    for(const i of [1,2,3,4,3,2,1,0]){
     await scroll(chapters[i]);
     await page.waitForFunction(id=>document.querySelector('[data-chapter="'+id+'"]')?.dataset.inView==='true',chapters[i],{timeout:5000});
-    assert.ok(await chapter(chapters[i]).evaluate(el=>Math.abs(el.getBoundingClientRect().top)<3));
+    assert.ok(await page.locator('[data-slot="'+chapters[i]+'"]').evaluate(el=>Math.abs(el.getBoundingClientRect().top)<3));
     assert.ok(await page.locator('.film-surface').count()<=2);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    }
-   console.log('PASS native scroll, two adjacent films visible, five full-bleed chapters, no thumbnails '+width);
+   console.log('PASS scroll-linked feathered films, five full-bleed chapters, no thumbnails '+width);
    await page.goto(base+'#tea');
-   await page.waitForFunction(()=>Math.abs(document.querySelector('[data-chapter="tea"]').getBoundingClientRect().top)<3);
+   await page.waitForFunction(()=>Math.abs(document.querySelector('[data-slot="tea"]').getBoundingClientRect().top)<3);
    assert.equal(await chapter('tea').locator('.film-text-link').getAttribute('href'),'#catalogo/produccion');
    assert.equal(await chapter('coffee').locator('.vista-actions a').getAttribute('href'),prefix+'descubre/cafe/');
    await page.evaluate(()=>{location.hash='community'});
    await page.evaluate(()=>{location.hash='coffee'});
-   await page.waitForFunction(()=>Math.abs(document.querySelector('[data-chapter="coffee"]').getBoundingClientRect().top)<3);
+   await page.waitForFunction(()=>Math.abs(document.querySelector('[data-slot="coffee"]').getBoundingClientRect().top)<3);
    await page.emulateMedia({reducedMotion:'reduce'});
    await page.goto(base+'#inicio');
    await page.reload();
    await page.waitForFunction(()=>document.querySelector('[data-chapter="abra"]')?.dataset.paused==='true');
    assert.equal(await page.locator('.valley-motion').count(),0,'reduced motion must not load a film');
    assert.equal(await chapter('abra').locator('.vista-body > div').evaluate(e=>e.style.opacity),'');
+   assert.equal(await chapter('coffee').evaluate(e=>getComputedStyle(e).maskImage),'none');
    await page.goto(base+'#catalogo');
    await page.getByRole('heading',{name:'Catálogo del valle'}).waitFor();
    assert.equal(await page.getByText('19 fichas',{exact:true}).count(),1);

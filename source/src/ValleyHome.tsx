@@ -29,7 +29,7 @@ export default function ValleyHome({hash}:{hash:string}){
  useLayoutEffect(()=>{
   const rail=track.current;
   if(!rail)return;
-  const chapters=Array.from(rail.querySelectorAll<HTMLElement>('.film-chapter'));
+  const slots=Array.from(rail.querySelectorAll<HTMLElement>('.film-slot'));
   let frame=0,lastY=window.scrollY,direction=1;
   const sync=()=>{
    frame=0;
@@ -37,8 +37,9 @@ export default function ValleyHome({hash}:{hash:string}){
    if(y!==lastY)direction=y>lastY?1:-1;
    lastY=y;
    const height=window.innerHeight,lead=Math.min(350,Math.max(150,height*.38));
-   const rects=chapters.map(chapter=>chapter.getBoundingClientRect());
-   const visible=rects.flatMap((r,i)=>r.bottom>1&&r.top<height-1?[i]:[]);
+   const rects=slots.map(slot=>slot.getBoundingClientRect());
+   // A pinned outgoing film remains visible until the incoming slot reaches the top.
+   const visible=rects.flatMap((r,i)=>r.top<height-1&&(rects[i+1]?.top??r.bottom)>1?[i]:[]);
    let warm=visible.reduce((mask,i)=>mask|(1<<i),0);
    if(visible.length===1){
     const i=visible[0]+direction,r=rects[i];
@@ -48,7 +49,7 @@ export default function ValleyHome({hash}:{hash:string}){
    setWindowed(old=>old.visible===mask&&old.warm===warm?old:{visible:mask,warm});
   };
   const schedule=()=>{if(!frame)frame=requestAnimationFrame(sync)};
-  if(chapters[fromHash])window.scrollTo({top:chapters[fromHash].getBoundingClientRect().top+window.scrollY,behavior:'instant'});
+  if(slots[fromHash])window.scrollTo({top:slots[fromHash].getBoundingClientRect().top+window.scrollY,behavior:'instant'});
   lastY=window.scrollY;
   sync();
   window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});
@@ -65,14 +66,35 @@ export default function ValleyHome({hash}:{hash:string}){
   mq.addEventListener('change',update);return()=>mq.removeEventListener('change',update);
  },[]);
  useScopedMotion(track,[],(root,compact)=>{
-  const chapters=root.querySelectorAll<HTMLElement>('.film-chapter');
-  chapters.forEach((chapter,i)=>{
-   const copy=chapter.querySelector('.vista-body > div');
-   if(!copy)return;
-   if(i===0){
-    gsap.fromTo(copy,{opacity:.6,y:compact?12:22},{opacity:1,y:0,duration:.85,ease:'power3.out',clearProps:'opacity,transform'});
+  const slots=Array.from(root.querySelectorAll<HTMLElement>('.film-slot'));
+  slots.forEach((slot,i)=>{
+   const chapter=slot.querySelector<HTMLElement>('.film-chapter');
+   const copy=slot.querySelector<HTMLElement>('.vista-body > div');
+   const copyOuter=slot.querySelector<HTMLElement>('.vista-body');
+   if(!chapter||!copy||!copyOuter)return;
+   if(i>0){
+    // Feather the leading edge over the preceding full-bleed film. The mask
+    // shrinks continuously as this slot travels from the bottom to the top.
+    gsap.fromTo(chapter,{'--blend-edge':'52%'},{
+     '--blend-edge':'0%',ease:'none',
+     scrollTrigger:{trigger:slot,start:'top bottom',end:'top top',scrub:true}
+    });
+    // The title enters separately so lettering from the two scenes never overlaps.
+    gsap.fromTo(copy,{opacity:0,y:compact?18:34},{
+     opacity:1,y:0,ease:'none',
+     scrollTrigger:{trigger:slot,start:'top 52%',end:'top 8%',scrub:true}
+    });
    }else{
-    gsap.fromTo(copy,{opacity:.68,y:compact?20:45},{opacity:1,y:0,ease:'none',scrollTrigger:{trigger:chapter,start:'top bottom',end:'top 28%',scrub:.28}});
+    gsap.fromTo(copy.querySelector('.vista-title'),{opacity:.6,y:compact?12:22},{opacity:1,y:0,duration:.85,ease:'power3.out',clearProps:'opacity,transform'});
+   }
+   const next=slots[i+1];
+   if(next){
+    // The outgoing copy clears early, leaving the moving films to lead the transition.
+    gsap.fromTo(copyOuter,{opacity:1,y:0},{opacity:0,y:compact?-12:-24,ease:'none',immediateRender:false,
+     scrollTrigger:{trigger:next,start:'top 78%',end:'top 54%',scrub:true}
+    });
+    const cue=slot.querySelector('.film-scroll-cue');
+    if(cue)gsap.to(cue,{opacity:0,ease:'none',scrollTrigger:{trigger:next,start:'top bottom',end:'top 82%',scrub:true}});
    }
   });
  });
@@ -85,7 +107,7 @@ export default function ValleyHome({hash}:{hash:string}){
   const films=[...new Set(sources)],filmKey=films.join('|'),poster=photo(image);
   const inView=!!(windowed.visible&(1<<i)),warm=!!(windowed.warm&(1<<i));
   const Heading=i===0?'h1':'h2';
-  return <section key={id} id={i===0?'inicio':id} className="vista film-chapter" data-chapter={id} data-in-view={inView} data-paused={paused} aria-labelledby={'chapter-'+id}>
+  return <div key={id} id={i===0?'inicio':id} className="film-slot" data-slot={id}><section className="vista film-chapter" data-chapter={id} data-in-view={inView} data-paused={paused} aria-labelledby={'chapter-'+id}>
    <div data-landscape={id} className="vista-bg lit" style={{backgroundImage:'url('+poster+')'}}/>
    {warm&&<Scenery key={id+filmKey} sources={films} saved={paused} setSaved={setPaused} inView={inView} poster={poster} position={small?scene?.mobileObjectPosition:undefined}/>}
    <div className="vista-body"><div>
@@ -95,7 +117,7 @@ export default function ValleyHome({hash}:{hash:string}){
     <div className="vista-actions"><a href={sitePath('descubre/'+slug+'/')}><Compass size={20}/>{cta}</a>{id==='tea'&&<a className="film-text-link" href="#catalogo/produccion">Té, café y cacao</a>}</div>
    </div></div>
    {i===0&&<div className="film-scroll-cue" aria-hidden="true"><span>Desliza para descubrir el valle</span><ArrowDown size={19}/></div>}
-  </section>
+  </section></div>
  })}
  </div>
 }

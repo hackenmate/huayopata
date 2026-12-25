@@ -25,7 +25,7 @@ const stories=[['abra','Huayopata'],['coffee','Café'],['tea','Té de Huyro'],['
   await page.locator('.film-chapter').first().waitFor();
   assert.equal(await page.locator('.vista-base').count(),0);
   const go=async(id,portion=0)=>{
-   await page.evaluate(({id,portion})=>{const e=document.querySelector('[data-chapter="'+id+'"]');window.scrollTo({top:scrollY+e.getBoundingClientRect().top+e.offsetHeight*portion,behavior:'instant'})},{id,portion});
+   await page.evaluate(({id,portion})=>{const e=document.querySelector('[data-slot="'+id+'"]');window.scrollTo({top:scrollY+e.getBoundingClientRect().top+e.querySelector('.film-chapter').offsetHeight*portion,behavior:'instant'})},{id,portion});
    await page.waitForFunction(id=>document.querySelector('[data-chapter="'+id+'"]')?.dataset.inView==='true',id,{timeout:5000});
   };
   const playing=async id=>page.waitForFunction(id=>{const v=document.querySelector('[data-chapter="'+id+'"] .valley-motion');return v?.classList.contains('visible')&&v.videoWidth>0&&v.currentTime>.18&&!v.paused},id,{timeout:30000});
@@ -46,6 +46,8 @@ const stories=[['abra','Huayopata'],['coffee','Café'],['tea','Té de Huyro'],['
    await playing('abra');
    await playing('coffee');
    assert.equal(await page.locator('.film-chapter[data-in-view=true] .valley-motion.visible').count(),2);
+   assert.match(await chapter('coffee').locator('video').evaluate(e=>getComputedStyle(e).filter),/brightness\(1\.12\)/);
+   await page.waitForFunction(()=>{const n=parseFloat(getComputedStyle(document.querySelector('[data-chapter="coffee"]')).getPropertyValue('--blend-edge'));return n>15&&n<36});
    console.log('PASS both adjacent films playing during the scroll at '+width+'px');
    await go('tea');
    await playing('tea');
