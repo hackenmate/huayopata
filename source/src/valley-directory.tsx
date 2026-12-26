@@ -20,6 +20,16 @@ const cats=[
 {id:"servicios",name:"A mano en el camino",short:"Servicios",line:"Lo que necesitas para seguir disfrutando.",icon:Navigation,img:"https://rhghpitzpdstrraxuogz.supabase.co/storage/v1/object/public/huayopata-media/assets/world/huayopata-intro-poster.jpg"}
 ];
 const norm=(s:string)=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const aliases:Record<string,string>={
+ hotel:'alojamiento',hoteles:'alojamiento',hospedaje:'alojamiento',hospedajes:'alojamiento',hostal:'alojamiento',alojamientos:'alojamiento',dormir:'alojamiento',alojarse:'alojamiento',
+ comer:'restaurante',comida:'restaurante',restaurantes:'restaurante',almorzar:'restaurante',
+ grifo:'combustible',gasolina:'combustible',gasolinera:'combustible',catarata:'cascada',cataratas:'cascada',cascadas:'cascada',
+ huayro:'huyro',huiro:'huyro',huamanmarca:'wamanmarka',wamanmarca:'wamanmarka',huamanmarka:'wamanmarka',fincas:'finca',atractivos:'atractivo',cafes:'cafe',policia:'pnp',posta:'salud'
+};
+function terms(value:string){
+ const words=norm(value).split(/[^a-z0-9]+/).filter(w=>w&&!/^(en|de|del|al|la|las|el|los|un|una|para|donde|por|cerca|y|a|quiero|buscar)$/.test(w));
+ return words.filter(w=>w!=='huayopata'||words.length===1).map(w=>aliases[w]??w);
+}
 const searchLink=(p:ServicePlace)=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.name+" "+p.area+" Huayopata Cusco Perú");
 const routeLink=(p:ServicePlace)=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(p.lat!=null?p.lat+","+p.lng:p.name+" "+p.area+" Huayopata Cusco Perú");
 function placeIcon(p:Pick<ServicePlace,"category"|"kind">){
@@ -77,7 +87,20 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
   const files:Record<string,string>={'attraction-pasto-grande':'12460','attraction-12465':'12465','attraction-12942':'12942','attraction-6916':'6916','attraction-6911':'6911','attraction-abra-malaga':'3700'};
   return files[p.id]?{...p,image:sitePath('assets/catalog/'+files[p.id]+'.webp')}:p;
  }),...servicePlaces],[servicePlaces]);
- const visible=useMemo(()=>places.filter(p=>(!topicContext||(p.category==="sabores"&&new RegExp("\\b"+topicContext+"\\b").test(norm(p.name+" "+p.kind+" "+p.description))))&&(category==="todos"||(category==="atractivos"&&["naturaleza","patrimonio"].includes(p.category))||p.category===category)&&(!savedOnly||saved.includes(p.id))&&norm(p.name+" "+p.area+" "+p.kind+" "+p.description+" "+(p.phone||"")).includes(norm(query.trim()))),[category,query,savedOnly,saved,places,topicContext]);
+ const visible=useMemo(()=>{
+  const words=terms(query);
+  const results=places.filter(p=>(!topicContext||(p.category==="sabores"&&new RegExp("\\b"+topicContext+"\\b").test(norm(p.name+" "+p.kind+" "+p.description))))&&(category==="todos"||(category==="atractivos"&&["naturaleza","patrimonio"].includes(p.category))||p.category===category)&&(!savedOnly||saved.includes(p.id)));
+  if(!words.length||words.join(" ")==="huayopata")return results;
+  return results.map(p=>{
+   const name=terms(p.name),area=terms(p.area);
+   const keys=terms([p.kind,p.category,p.topic, cats.find(c=>c.id===p.category)?.short,p.phone,p.phone?.replace(/\D/g,''),p.description,
+    p.category==='dormir'?'alojamiento dormir':'',p.category==='comer'?'restaurante':'',
+    p.category==='naturaleza'||p.category==='patrimonio'?'atractivo':''].join(' '));
+   const score=words.map(w=>name.includes(w)?12:name.some(n=>n.startsWith(w))?8:area.includes(w)?6:
+    keys.includes(w)?4:w==="te"?0:[...keys,...area].some(k=>k.startsWith(w))?2:0);
+   return {p,rank:score.every(Boolean)?score.reduce<number>((a,b)=>a+b,0):0};
+  }).filter(x=>x.rank).sort((a,b)=>b.rank-a.rank).map(x=>x.p);
+ },[category,query,savedOnly,saved,places,topicContext]);
  const mapped=useMemo(()=>visible.filter(p=>p.lat!=null&&p.lng!=null),[visible]);
  const current=selected&&visible.some(p=>p.id===selected.id)?selected:null;
  useEffect(()=>{try{const s=JSON.parse(localStorage.getItem("hv-saved-services")||"[]");if(Array.isArray(s))setSaved(s.filter((id:unknown)=>typeof id==="string"&&places.some(p=>p.id===id)))}catch{}setReady(true)},[]);
@@ -188,7 +211,7 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
   {!trip&&!topicContext&&<details ref={routePicker} className="vd-trip-picker" open={!matchMedia("(max-width:760px)").matches}><summary>Recorrer una ruta en el mapa <span aria-hidden="true">⌄</span></summary><div className="trip-choices" role="group" aria-label="Recorrer una ruta en el mapa">{journeys.map((j,i)=>
  <button key={j.name} onClick={()=>guideTo(i,0)}><span><small>{i+1} {i?'días':'día'}</small>{j.name}</span><NextStage size={18}/></button>)}</div></details>}</div>{topicContext&&<div className="vd-topic-context" role="status"><div><strong>{topicContext==="te"?"Lugares relacionados con el té":topicContext==="cacao"?"Lugares relacionados con el cacao":"Lugares relacionados con el café"}</strong><p>Referencias del directorio. Consulta atención y coordina antes de ir.</p><a href={sitePath(topicContext==="cacao"?"/#catalogo/produccion":"/descubre/"+topicContext+"/#visita")}>← Volver</a></div><button onClick={()=>showAll()}>Ver todos los lugares</button></div>}
 
- <div className="vd-controls vd-controls-simplified" id="resultados-servicios"><div className="vd-search"><Search size={20} aria-hidden="true"/><input aria-label="Buscar servicios" type="search" name="buscar-servicios" autoComplete="off" placeholder="Buscar lugar o zona…" value={query} onChange={e=>{leaveTour();setQuery(e.target.value);setMobileView("lugares");setSelected(null)}}/>{query&&<button aria-label="Limpiar búsqueda" onClick={()=>setQuery("")}><X size={17}/></button>}</div><button className="vd-saved" aria-pressed={savedOnly} onClick={()=>showSaved(!savedOnly)}><Heart size={18}/> <span>Guardados</span><b>{saved.length}</b></button></div>
+ <div className="vd-controls vd-controls-simplified" id="resultados-servicios"><div className="vd-search"><label htmlFor="vd-query" style={{cursor:'text',display:'grid',placeItems:'center',minHeight:44}}><Search size={20} aria-hidden="true"/></label><input id="vd-query" aria-label="Buscar servicios" type="search" enterKeyHint="search" onKeyDown={e=>{if(e.key==='Enter'){e.currentTarget.blur();document.querySelector<HTMLElement>('.vd-results')?.scrollIntoView({block:'center'})}}} name="buscar-servicios"  autoComplete="off" placeholder="Ej. hotel en Huyro…" value={query} onChange={e=>{showAll(true);setQuery(e.target.value)}}/>{query&&<button aria-label="Limpiar búsqueda" onClick={()=>setQuery("")}><X size={17}/></button>}</div><button className="vd-saved" aria-pressed={savedOnly} onClick={()=>showSaved(!savedOnly)}><Heart size={18}/> <span>Guardados</span><b>{saved.length}</b></button></div>
  <div className="vd-filter-row"><details className="vd-filter-panel"><summary><SlidersHorizontal size={17}/> Filtrar <span>{category==="todos"?"Todos":category==="atractivos"?"Atractivos":cats.find(c=>c.id===category)?.short||"Todos"}</span></summary><div className="vd-filters" aria-label="Filtrar servicios">{[{id:"todos",short:"Todos"},{id:"atractivos",short:"Atractivos"},...cats].map(c=><button key={c.id} aria-pressed={category===c.id} onClick={e=>{leaveTour();clearTopic();setCategory(c.id);setMobileView("lugares");setSelected(null);e.currentTarget.closest("details")!.open=false}}>{c.short}<span>{c.id==="todos"?places.length:c.id==="atractivos"?attractions.length:places.filter(p=>p.category===c.id).length}</span></button>)}</div></details>{saved.length>0&&<button className={"vd-download-link"+(mobileView==="guardados"?" is-saved-view":"")} onClick={download}><Download size={16}/> Descargar guardados</button>}</div>
  {(category!=="todos"||topicContext||savedOnly)&&<div className="vd-filter-context"><button onClick={()=>showAll()}>Restablecer filtros</button></div>}
  <div className="vd-mobile-tabs" role="group" aria-label="Vista del directorio"><button aria-pressed={mobileView==="mapa"} onClick={()=>setMobileView("mapa")}><MapPin size={16} aria-hidden="true"/>Mapa</button><button aria-pressed={mobileView==="lugares"} onClick={()=>{leaveTour();setMobileView("lugares");setSavedOnly(false)}}><Search size={16} aria-hidden="true"/>Lugares</button><button aria-pressed={mobileView==="guardados"} onClick={()=>showSaved(true)}><Heart size={16} aria-hidden="true"/>Guardados ({saved.length})</button></div>

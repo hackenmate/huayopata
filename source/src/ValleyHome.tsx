@@ -1,5 +1,5 @@
 import {useState,useRef,useEffect,useLayoutEffect} from 'react';
-import {MapPin,Compass,ArrowDown} from 'lucide-react';
+import {ArrowRight,ArrowDown} from 'lucide-react';
 import {sitePath} from './lib/site';
 import {useContent} from './lib/content';
 import Scenery from './Scenery';
@@ -11,11 +11,11 @@ import './valley-home.css';
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ignoreMobileResize:true});
 const cards=[
- ['abra','Del Abra Málaga a Huyro','world/huayopata-intro-poster','De los Andes al valle','Desde las cumbres del Abra Málaga hasta las chacras de Huyro, el paisaje cambia con cada descenso.','','Conoce el distrito'],
- ['coffee','Café de La Convención','coffee','Café de origen','En las chacras del valle, cada cosecha comienza con una cereza. Acércate al trabajo de los caficultores de Huayopata.','cafe','De la cereza a la taza'],
- ['tea','Huyro · Tradición productiva','tea','El té de Huyro','Las laderas verdes guardan una tradición que pasa de las manos de los agricultores a la taza: té negro y té verde elaborados en el distrito.','te','Conoce su origen'],
- ['wamanmarka','Valle de Amaybamba','wamanmarka','Wamanmarka','Patios, recintos y andenes conservan la huella inca de Amaybamba, a pocos kilómetros de Huyro.','wamanmarka','Descubre el legado inca'],
- ['community','Pueblos y tradiciones','valley','Un valle que celebra','Del Unu Raymi en Pasto Grande al encuentro de productores en Huyro, la vida del distrito se comparte en sus fiestas, mercados y comunidades.','comunidades','Conoce sus tradiciones']
+ ['abra','Huayopata · Cusco','world/huayopata-intro-poster','De los Andes al valle','Del bosque de neblina del Abra Málaga a los campos de té de Huyro.','','Explorar Huayopata'],
+ ['coffee','Valle del Lucumayo','coffee','Café de origen','Sigue el camino del café desde la cosecha de las cerezas hasta el secado del grano.','cafe','Ver cómo se cultiva'],
+ ['tea','Huayopata · La Convención','tea','El té de Huyro','En Huyro, la misma hoja da origen al té verde y al té negro.','te','Descubrir el proceso'],
+ ['wamanmarka','Valle de Amaybamba','wamanmarka','Wamanmarka','Un patio, un ushnu y recintos de piedra cuentan la historia inca del valle.','wamanmarka','Conocer el sitio'],
+ ['community','Pasto Grande · Huyro','valley','Un valle que celebra','En Pasto Grande, el Unu Raymi reúne a las comunidades en torno al agua.','comunidades','Explorar las tradiciones']
 ];
 const photo=(name:string)=>sitePath('assets/'+(name.includes('/')?'':'content/')+name+'.webp');
 const preferStill=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator as Navigator & {connection?:{saveData:boolean}}).connection?.saveData===true;
@@ -25,7 +25,7 @@ export default function ValleyHome({hash}:{hash:string}){
  const fromHash=Math.max(0,cards.findIndex(item=>item[0]===hash));
  const [windowed,setWindowed]=useState(()=>({visible:1<<fromHash,warm:1<<fromHash}));
  const [paused,setPaused]=useState(preferStill);
- const [small,setSmall]=useState(()=>matchMedia('(max-width:750px)').matches);
+ const [small,setSmall]=useState(()=>matchMedia('(max-width:1020px) and (orientation:portrait)').matches);
  // Native document scroll. Load the entering film in advance, and keep both
  // adjacent films running if both are visible. Distant scenes keep their posters.
  useLayoutEffect(()=>{
@@ -81,7 +81,7 @@ export default function ValleyHome({hash}:{hash:string}){
   return()=>{header?.removeEventListener('focusin',reveal);reveal();observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)};
  },[hash,fromHash]);
  useEffect(()=>{
-  const mq=matchMedia('(max-width:750px)');
+  const mq=matchMedia('(max-width:1020px) and (orientation:portrait)');
   const update=()=>setSmall(mq.matches);
   mq.addEventListener('change',update);return()=>mq.removeEventListener('change',update);
  },[]);
@@ -128,17 +128,18 @@ export default function ValleyHome({hash}:{hash:string}){
   const backup=scrollScrubScenes.find(s=>s.id===id);
   const sources=[...(small?[scene?.mobileClip,scene?.clip,backup?.mobileClip,backup?.clip]:[scene?.clip,scene?.mobileClip,backup?.clip,backup?.mobileClip])]
    .filter((url):url is string=>!!url);
-  const films=[...new Set(sources)],filmKey=films.join('|'),poster=photo(image);
+  const films=[...new Set(sources)],filmKey=films.join('|'),poster=small&&id==='abra'?sitePath('assets/world/huayopata-intro-mobile-poster.webp'):photo(image);
+  const framing=small?(scene?.mobileObjectPosition??backup?.mobileObjectPosition??'50% 50%'):'50% 50%';
   return <div key={id} id={id} className="film-slot" data-slot={id}><section className="vista film-chapter" data-chapter={id} data-in-view={inView} data-paused={paused} aria-labelledby={'chapter-'+id}>
-   <div data-landscape={id} className="vista-bg lit" style={{backgroundImage:'url('+poster+')'}}/>
-   {warm&&<Scenery key={id+filmKey} sources={films} saved={paused} setSaved={setPaused} inView={inView} poster={poster} position={small?scene?.mobileObjectPosition:undefined}/>}
+   <div data-landscape={id} className="vista-bg lit" style={{backgroundImage:'url('+poster+')',backgroundPosition:framing}}/>
+   {warm&&<Scenery key={id+filmKey} sources={films} saved={paused} setSaved={setPaused} inView={inView} poster={poster} position={framing}/>}
    <div className="vista-body"><div>
-    <span className="vista-location"><MapPin size={18}/> {label}</span>
+    <span className="vista-location">{label}</span>
     <div className="vista-title">{id==='abra'?<h1 id="chapter-abra">{title}</h1>:<h2 id={'chapter-'+id}>{title}</h2>}</div>
-    <p className={id==='abra'?'tour-intro':undefined}>{body}</p>
-    <div className="vista-actions"><a href={slug?sitePath('descubre/'+slug+'/'):'#descubre'}><Compass size={20}/>{cta}</a>{id==='tea'&&<a className="film-text-link" href="#catalogo/produccion">Productos del valle</a>}</div>
+    <p>{body}</p>
+    <div className="vista-actions"><a href={slug?sitePath('descubre/'+slug+'/'):'#descubre'}>{cta}<ArrowRight size={17} aria-hidden="true"/></a></div>
    </div></div>
-   {id==='abra'&&<div className="film-scroll-cue" aria-hidden="true"><span>Sigue bajando para recorrer Huayopata</span><ArrowDown size={19}/></div>}
+   {id==='abra'&&<div className="film-scroll-cue" aria-hidden="true"><span>Sigue explorando</span><ArrowDown size={19}/></div>}
   </section></div>
  })}
  </div><IntroShieldCurtain/></>

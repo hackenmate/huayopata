@@ -38,7 +38,7 @@ useEffect(()=>{if(map&&!hash.startsWith('mapa/ruta/')&&hash!=='servicios-del-val
 return <main id="contenido-principal" tabIndex={-1} className={'hv-site portal '+panel}>
 <SiteHeader key={"header-"+panel} view={panel}/>
 {panel==='home'?<ValleyHome hash={hash}/>:<div ref={panelRef} className="valley-panel" key={panel==='plan'?'view-plan':'view-'+hash}>
-{panel==="discover"&&hash!=="celebra"&&<nav className="valley-sub" aria-label="Explorar el distrito"><a href="#descubre" aria-current={hash!=="naturaleza"?"location":undefined}>Conoce Huayopata</a><a href="#naturaleza" aria-current={hash==="naturaleza"?"location":undefined}>Bosques y cascadas</a></nav>}
+{panel==="discover"&&hash!=="celebra"&&<nav className="valley-sub" aria-label="Explorar el distrito"><a href="#abra">← Volver al video</a>{hash==='naturaleza'?<a href="#descubre">El distrito</a>:<a href="#naturaleza">Bosques y cascadas →</a>}</nav>}
 {panel==='discover'&&(hash==='naturaleza'?<><NatureSection/><JourneyInterlude/></>:hash==='celebra'?<UpcomingCalendar/>:<section className="hv-discovery"><LocalGallery/></section>)}
 {panel==='catalog'&&<Suspense fallback={<p>Cargando catálogo…</p>}><Catalog initial={hash.split('/')[1]}/></Suspense>}
 {map&&<ModuleBoundary><Suspense fallback={<p>Preparando el mapa…</p>}><ValleyDirectory active/></Suspense></ModuleBoundary>}

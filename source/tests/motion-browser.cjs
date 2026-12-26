@@ -103,7 +103,7 @@ const server=http.createServer((req,res)=>{
    await page.goto(base+'#tea');
    assert.equal(await page.locator('.hv-shield-intro').count(),0);
    await page.waitForFunction(()=>Math.abs(document.querySelector('[data-slot="tea"]').getBoundingClientRect().top)<3);
-   assert.equal(await chapter('tea').locator('.film-text-link').getAttribute('href'),'#catalogo/produccion');
+   assert.equal(await chapter('tea').locator('.vista-actions a').count(),1);
    assert.equal(await chapter('coffee').locator('.vista-actions a').getAttribute('href'),prefix+'descubre/cafe/');
    await page.evaluate(()=>{location.hash='community'});
    await page.evaluate(()=>{location.hash='coffee'});
@@ -239,6 +239,10 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('.hv-map-access').getAttribute('aria-current'),'location');
    await page.locator('.trip-choices button').first().click();
    await page.getByRole('button',{name:'Mapa libre'}).click();
+   for(const [q,label] of [['hotel en Huyro','Huyro'],['banco nacional','Banco Nacional'],['salud huyro','Centro de Salud'],['huamanmarca','Wamanmarka'],['Pasto Grande cascada','Pasto Grande']]){
+    await page.getByLabel('Buscar servicios',{exact:true}).fill(q);
+    await page.locator('.vd-select').filter({hasText:label}).first().waitFor({timeout:4000});
+   }
    await page.getByLabel('Buscar servicios',{exact:true}).fill('Wamanmarka');
    await page.locator('.vd-heart').first().click();
    await page.locator(width===390?'.vd-mobile-tabs button:last-child':'.vd-saved').click();
