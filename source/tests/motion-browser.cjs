@@ -23,24 +23,26 @@ const server=http.createServer((req,res)=>{
    // Test with local content and failed external services, without touching public endpoints.
    await page.route('**/*',route=>route.request().url().startsWith(base)?route.continue():route.abort());
    await page.goto(base);
-   await page.getByRole('heading',{name:'Distrito de Huayopata',exact:true}).waitFor();
    const chapters=['abra','coffee','tea','wamanmarka','community'];
    const chapter=id=>page.locator('[data-chapter="'+id+'"]');
-   assert.deepEqual(await page.locator('.film-chapter').evaluateAll(els=>els.map(el=>el.dataset.chapter)),['cover',...chapters]);
+   const intro=page.locator('.hv-shield-intro');
+   await intro.waitFor();
+   assert.equal((await intro.innerText()).trim(),'Distrito de Huayopata');
+   await page.waitForFunction(()=>document.querySelector('.hv-intro-mark')?.naturalWidth>0);
+   const mark=await intro.locator('img').boundingBox();
+   assert.ok(mark.width>=140&&mark.height>=140&&mark.x>=0&&mark.y>=0&&mark.x+mark.width<=width&&mark.y+mark.height<=900);
+   assert.deepEqual(await page.locator('.film-chapter').evaluateAll(els=>els.map(el=>el.dataset.chapter)),chapters);
    assert.equal(await page.locator('h1').count(),1);
-   await page.waitForFunction(()=>[...document.querySelectorAll('.film-cover img')].length===2&&[...document.querySelectorAll('.film-cover img')].every(i=>i.complete&&i.naturalWidth>0));
-   assert.equal(await chapter('cover').locator('video').count(),0);
-   assert.ok(await chapter('cover').locator('.hv-cover-shield').evaluate(e=>{const r=e.getBoundingClientRect();return r.width>=70&&r.top>=0&&r.bottom<=innerHeight}));
-   assert.ok(await chapter('cover').locator('.hv-cover-photo').evaluate(e=>{const r=e.getBoundingClientRect();return r.width>200&&r.height>=180&&r.bottom<=innerHeight+2}));
-   assert.equal(await chapter('cover').getByRole('link',{name:'Iniciar recorrido'}).getAttribute('href'),'#abra');
+   await page.getByRole('heading',{name:'De los Andes al valle',level:1}).waitFor();
+   assert.equal(await page.locator('.film-cover').count(),0);
+   assert.equal(await chapter('abra').evaluate(e=>e.getBoundingClientRect().top),0);
+   // The opening fades on top of the actual film instead of adding scroll height.
+   await page.waitForFunction(()=>{const e=document.querySelector('.hv-shield-intro');if(!e)return false;const n=Number(getComputedStyle(e).opacity);return n>.1&&n<.9});
+   await intro.waitFor({state:'detached'});
+   assert.equal(await page.evaluate(()=>scrollY),0);
+   assert.equal(await chapter('abra').evaluate(e=>e.dataset.inView),'true');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-   await page.evaluate(()=>window.scrollTo({top:innerHeight*.5,behavior:'instant'}));
-   await page.waitForFunction(()=>[...document.querySelectorAll('.film-chapter[data-in-view=true]')].map(e=>e.dataset.chapter).join(',')==='cover,abra');
-   await page.waitForFunction(()=>{const n=parseFloat(getComputedStyle(document.querySelector('[data-chapter="abra"]')).getPropertyValue('--blend-edge'));return n>15&&n<36});
-   await page.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
-   await chapter('cover').getByRole('link',{name:'Iniciar recorrido'}).click();
-   await page.waitForFunction(()=>Math.abs(document.querySelector('[data-slot="abra"]').getBoundingClientRect().top)<3);
-   console.log('PASS photographic district cover, historic photo credit, shield, scroll blend and start action '+width);
+   console.log('PASS complete crest, sole district title, automatic dissolve onto first film '+width);
    assert.equal(await page.locator('.vista-base, .hv-tour, .hv-tour-routes').count(),0);
    await chapter('abra').getByRole('button',{name:'Reintentar video de fondo'}).waitFor({timeout:20000});
    assert.equal(await chapter('abra').locator('.vista-bg').evaluate(e=>getComputedStyle(e).opacity),'1');
@@ -94,6 +96,7 @@ const server=http.createServer((req,res)=>{
    }
    console.log('PASS scroll-linked feathered films, five full-bleed chapters, no thumbnails '+width);
    await page.goto(base+'#tea');
+   assert.equal(await page.locator('.hv-shield-intro').count(),0);
    await page.waitForFunction(()=>Math.abs(document.querySelector('[data-slot="tea"]').getBoundingClientRect().top)<3);
    assert.equal(await chapter('tea').locator('.film-text-link').getAttribute('href'),'#catalogo/produccion');
    assert.equal(await chapter('coffee').locator('.vista-actions a').getAttribute('href'),prefix+'descubre/cafe/');
@@ -104,6 +107,7 @@ const server=http.createServer((req,res)=>{
    await page.goto(base+'#inicio');
    await page.reload();
    await page.waitForFunction(()=>document.querySelector('[data-chapter="abra"]')?.dataset.paused==='true');
+   assert.equal(await page.locator('.hv-shield-intro').count(),0);
    assert.equal(await page.locator('.valley-motion').count(),0,'reduced motion must not load a film');
    assert.equal(await chapter('abra').locator('.vista-body > div').evaluate(e=>e.style.opacity),'');
    assert.equal(await chapter('coffee').evaluate(e=>getComputedStyle(e).maskImage),'none');
