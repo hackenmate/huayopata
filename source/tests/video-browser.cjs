@@ -23,6 +23,8 @@ const stories=[['abra','Huayopata'],['coffee','Café'],['tea','Té de Huyro'],['
   await page.goto(base);
   const chapter=id=>page.locator('[data-chapter="'+id+'"]');
   await page.locator('.film-chapter').first().waitFor();
+  // The short title curtain intentionally consumes taps until it dissolves.
+  await page.locator('.hv-shield-intro').waitFor({state:'detached',timeout:6000});
   assert.equal(await page.locator('.vista-base').count(),0);
   const go=async(id,portion=0)=>{
    await page.evaluate(({id,portion})=>{const e=document.querySelector('[data-slot="'+id+'"]');window.scrollTo({top:scrollY+e.getBoundingClientRect().top+e.querySelector('.film-chapter').offsetHeight*portion,behavior:'instant'})},{id,portion});
