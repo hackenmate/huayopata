@@ -37,7 +37,7 @@ export default function SiteHeader({section='home',view}:{section?:Section;view?
   return()=>{window.removeEventListener('keydown',close);document.removeEventListener('pointerdown',outside);window.removeEventListener('hashchange',reset);desktop.removeEventListener('change',resize)};
  },[]);
  const anchor=(id:string)=>section==='home'?'#'+id:sitePath('/#'+id);
- const items=[{id:'home',label:'Inicio',href:anchor('inicio'),icon:House},{id:'descubre',label:'El destino',href:anchor('descubre'),icon:Compass},{id:'catalog',label:'Qué ver y hacer',href:anchor('catalogo'),icon:Mountain},{id:'calendar',label:'Festividades',href:sitePath('/calendario/'),icon:CalendarDays},{id:'planifica',label:'Planifica tu viaje',href:anchor('planifica'),icon:Map}];
+ const items=[{id:'home',label:'Inicio',href:anchor('inicio'),icon:House},{id:'descubre',label:'El destino',href:anchor('descubre'),icon:Compass},{id:'catalog',label:'Qué ver y hacer',href:anchor('catalogo'),icon:Mountain},{id:'calendar',label:'Festividades',href:sitePath('/calendario/'),icon:CalendarDays},{id:'planifica',label:'Guía de viaje',href:anchor('planifica'),icon:Map}];
  const current=(id:string):'page'|'location'|undefined=>section==='calendar'&&id==='calendar'?'page':section==='stories'&&id==='descubre'?'location':section==='home'&&active===id?'location':undefined;
  const closeMenu=(event:React.MouseEvent<HTMLElement>)=>{if((event.target as HTMLElement).closest('a')){header.current?.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(d=>d.open=false)}};
  const storyLinks=()=>stories.map(([slug,label])=><a key={slug} href={sitePath('/descubre/'+slug)} aria-current={section==='stories'&&storySlug===slug?'page':undefined}>{label}</a>);

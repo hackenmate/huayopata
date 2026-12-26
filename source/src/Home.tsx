@@ -19,7 +19,7 @@ const [hash,setHash]=useState(()=>location.hash.slice(1));
 const map=hash.startsWith('mapa/ruta/')||['mapa','servicios-del-valle','mapa-servicios','quedate','emergencias','directorio-del-valle'].includes(hash);
 const plan=hash.split('/')[0]==='planifica'||hash.startsWith('rutas/ruta/')||['guia-llegada','dudas-visita','rutas','experiencias','itinerarios'].includes(hash);
 const preparations=['planifica/preparativos','guia-llegada','dudas-visita'].includes(hash);
-const panel=hash.split('/')[0]==='catalogo'?'catalog':map?'map':plan?'plan':(['descubre','galeria','naturaleza','celebra','archivo'].includes(hash)?'discover':'home');
+const panel=hash.split('/')[0]==='catalogo'?'catalog':map?'map':plan?'plan':(['descubre','historias','galeria','naturaleza','celebra','archivo'].includes(hash)?'discover':'home');
 const panelRef=useRef<HTMLDivElement>(null);
 useScopedMotion(panelRef,[hash],(root,compact)=>{
  // Keep the map's containing block stable so Leaflet and anchored links
@@ -37,16 +37,16 @@ useScopedMotion(panelRef,[hash],(root,compact)=>{
 useEditorialReveal(hash);
 useEffect(()=>{const names={home:"Distrito de Huayopata | Guía turística",discover:hash==="naturaleza"?"Naturaleza":"El destino",catalog:"Qué ver y hacer",map:"Mapa y servicios",plan:"Planifica tu viaje"};document.title=panel==="home"?names.home:names[panel]+" | Distrito de Huayopata"},[panel,hash]);
 useEffect(()=>{const update=()=>setHash(location.hash.slice(1));window.addEventListener('hashchange',update);return()=>window.removeEventListener('hashchange',update)},[]);
-useEffect(()=>{if(panel==='home')return;window.scrollTo({top:0,behavior:'instant'});if(hash==='guia-llegada'||hash==='dudas-visita'){const d=document.getElementById(hash) as HTMLDetailsElement;if(d)d.open=true}if(hash==='archivo')document.getElementById('archivo')?.scrollIntoView({behavior:'instant'})},[hash]);
+useEffect(()=>{if(panel==='home')return;if(hash==='historias'){document.getElementById('historias')?.scrollIntoView();return}window.scrollTo({top:0,behavior:'instant'});if(hash==='guia-llegada'||hash==='dudas-visita'){const d=document.getElementById(hash) as HTMLDetailsElement;if(d)d.open=true}if(hash==='archivo')document.getElementById('archivo')?.scrollIntoView({behavior:'instant'})},[hash]);
 useEffect(()=>{if(map&&!hash.startsWith('mapa/ruta/')&&hash!=='servicios-del-valle'&&hash!=='mapa'){const go=()=>{const el=document.getElementById(hash);if(el)el.scrollIntoView();return !!el};if(go())return;const observer=new MutationObserver(()=>{if(go())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true});return()=>observer.disconnect()}},[hash]);
 return <main id="contenido-principal" tabIndex={-1} className={'hv-site portal '+panel}>
 <SiteHeader key={"header-"+panel} view={panel}/>
 {panel==='home'?<ValleyHome hash={hash}/>:<div ref={panelRef} className="valley-panel" key={panel==='plan'?'view-plan':'view-'+hash}>
-{panel==="discover"&&hash!=="celebra"&&<nav className="valley-sub" aria-label="Explorar el distrito"><a href="#abra">← Volver al video</a>{hash==='naturaleza'?<a href="#descubre">El distrito</a>:<a href="#naturaleza">Bosques y cascadas →</a>}</nav>}
+{panel==="discover"&&hash!=="celebra"&&<nav className="valley-sub" aria-label="Explorar el distrito"><a href="#abra">← Volver al video</a>{hash==='naturaleza'?<a href="#descubre">El distrito</a>:<a href="#naturaleza">Naturaleza →</a>}</nav>}
 {panel==='discover'&&(hash==='naturaleza'?<><NatureSection/><JourneyInterlude/></>:hash==='celebra'?<UpcomingCalendar/>:<section className="hv-discovery"><LocalGallery/></section>)}
 {panel==='catalog'&&<Suspense fallback={<p>Cargando catálogo…</p>}><Catalog initial={hash.split('/')[1]}/></Suspense>}
 {map&&<ModuleBoundary><Suspense fallback={<p>Preparando el mapa…</p>}><ValleyDirectory active/></Suspense></ModuleBoundary>}
-{panel==='plan'&&<><div className="hv-trip-page" id="planifica" aria-labelledby="guide-title"><div className="hv-trip-heading"><span className="route-label">Rutas por el Lucumayo</span><h1 id="guide-title">Planifica tu viaje</h1><p className="tour-section-lead">Elige cuánto tiempo tienes para recorrer el valle.</p></div>
+{panel==='plan'&&<><div className="hv-trip-page" id="planifica" aria-labelledby="guide-title"><div className="hv-trip-heading"><span className="route-label">{preparations?"Información para visitantes":"Rutas por el Lucumayo"}</span><h1 id="guide-title">Planifica tu viaje</h1></div>
 <nav className="hv-planning-tabs" aria-label="Opciones para planificar tu viaje"><a href="#planifica" aria-current={!preparations?'location':undefined}>Itinerarios</a><a href="#planifica/preparativos" aria-current={preparations?'location':undefined}>Antes de viajar</a></nav>
 <div className="hv-plan-view" hidden={preparations}><RouteExplorer active={!preparations} hash={'#'+hash}/></div>
 <div className="hv-plan-view" hidden={!preparations}><section className="hv-guide hv-arrival hv-planning-unified hv-trip-preparations" id="preparativos" aria-labelledby="preparations-title"><div className="hv-preparations-heading"><h2 id="preparations-title">Información práctica</h2><p className="tour-section-lead">Consulta el acceso, coordina tus visitas y lleva a mano los contactos que puedas necesitar.</p></div><div className="hv-planning-panels">

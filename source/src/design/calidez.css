@@ -1,0 +1,66 @@
+/* Huayopata Viva · paleta del valle. Cargar después de guia.css. */
+#root{
+ --papel:#f7f1e5;--porcelana:#fffaf0;--bosque:#203e30;--pino:#18362b;
+ --miel:#f6ca7d;--cobre:#894626;--borde:#dfd3bf;
+ --elevacion:0 2px 4px #3b2b1407,0 10px 24px -13px #44290e3b;
+ --valle-ink:var(--bosque);--valle-honey:var(--miel);--valle-paper:var(--porcelana);--valle-rule:#c3853a
+}
+#root :is(.hv-site.portal,.vd,.hv-story-page,.cal-site,.hv-discovery,.valley-sub,.hv-trip-page,.atlas,.hv-local-gallery){background-color:var(--papel)!important;color:var(--bosque)}
+#root .hv-tourism-nav{background:var(--porcelana)!important;border-bottom:1px solid #68471924;box-shadow:0 2px 10px #29170008}
+#root :is(.route-label,.atlas-kicker,.hv-territory-copy>span:first-child){color:var(--cobre)}
+#root :is(.hv-map-access,.hv-local-gallery a.hv-destination-cta,.trail-tabs [aria-selected=true]){background:var(--bosque)!important;color:var(--porcelana)!important}
+#root :is(.festival-cover,.hv-nature){background-color:var(--pino)!important;color:var(--porcelana)}
+#root :is(.atlas-item,.trail-scene,.hv-gallery-feature,.hv-story-card){box-shadow:var(--elevacion)}
+#root .atlas-item{border-color:var(--borde);background-color:var(--porcelana)}
+#root :is(.atlas-search,.vd-search,.vd .vd-search){background:var(--porcelana);border-color:#bfb29d}
+#root .film-chapter .vista-actions a{background:var(--miel)!important;color:#132f24!important;box-shadow:none}
+#root .film-track .film-slot .film-chapter .vista-body:before{
+ background:linear-gradient(0deg,#0e1b13ed,transparent 29%),radial-gradient(ellipse 67% 56% at 15% 66%,#101c16dc 0%,#101a15a6 37%,transparent 85%)!important
+}
+#root .film-track .film-chapter .film-credit{font:500 11px/1.35 system-ui;color:#fff;background:#12221cd9;border-radius:4px;padding:3px 7px;text-shadow:none}
+#root .film-chapter .vista-title :is(h1,h2){text-shadow:0 2px 10px #100e092e!important}
+#root .film-chapter .vista-body p{color:#fff}
+#root .hv-story-page .hv-story-hero:before{background:linear-gradient(90deg,#102119f0,#102119bc 45%,transparent 92%)}
+#root .hv-story-page .hv-story-hero{color:var(--porcelana)}
+@media(max-width:760px){
+ #root .film-track .film-slot .film-chapter .vista-body:before{background:linear-gradient(0deg,#0f1b14f7 0%,#111d16c9 22%,#111d16b8 39%,transparent 62%)!important}
+ #root .hv-story-page .hv-story-hero:before{background:linear-gradient(0deg,#0f2119f2 0%,#102117cf 33%,#102117ae 48%,transparent 78%)}
+ #root .stops a{font-size:clamp(11px,3.25vw,14px)}
+}
+@media(hover:hover){
+ #root .film-chapter .vista-actions a:hover{background:#ffdfa1!important}
+ #root .atlas-item:hover{box-shadow:0 9px 22px -9px #43271143}
+}
+#root #historias{scroll-margin-top:105px}
+#root .hv-story-next-compact nav{grid-template-columns:1fr}
+#root :is(.hv-story-intro,.hv-story-visit,.hv-story-next,.cal-shell,.hv-trip-preparations,.hv-community-editorial,.hv-guide.hv-arrival,.hv-story-toc){
+ background-color:var(--papel);color:var(--bosque)
+}
+#root :is(.hv-story-next nav a,.hv-story-visit a,.atlas .atlas-location){color:var(--bosque)}
+#root :is(.hv-planning-panel,.cal-info-card,.cal-agenda-item,.cal-toolbar,.vd .hv-valley-selector,.atlas dialog,.atlas .atlas-copy,.trail-plan,.hv-process-panel){
+ background-color:var(--porcelana);color:var(--bosque);border-color:var(--borde)
+}
+#root :is(.hv-planning-panel[open],.cal-info-card,.atlas dialog,.hv-process-panel,.hv-story-toc details[open]>div,.hv-global-menu[open]>nav,.hv-story-menu[open]>nav){box-shadow:var(--elevacion)}
+#root .atlas dialog::backdrop,#root .hv-gallery-lightbox::backdrop{background:rgba(11,28,20,.72)}
+#root :is(.hv-story-footer,.hv-footer,.cal-footer){background:var(--pino);color:var(--porcelana)}
+#root :is(.hv-story-footer,.hv-footer,.cal-footer) :is(a,p,small,span,strong){color:var(--porcelana)}
+#root :is(.hv-story-footer,.hv-footer,.cal-footer) a:hover{color:var(--miel)}
+#root .trail-tabs button[aria-pressed=true],#root .hv-map-access[aria-current]{background:var(--bosque);color:var(--porcelana)}
+#root .hv-story-visit h2{margin-top:0}
+#root .hv-destination-cta{max-width:100%;white-space:normal;line-height:1.25}
+@media(max-width:600px){#root .hv-destination-cta{font-size:14px;padding:12px 16px}}
+#root .hv-story-page .hv-process-explorer.is-coffee{color:var(--porcelana)}
+#root .is-coffee .hv-editorial-heading>div>span{color:var(--miel)}
+#root .is-coffee .hv-process-panel{color:#422e25}
+#root .hv-story-next-compact h2{margin-bottom:12px}
+#root .hv-story-next-compact nav a{background:transparent}
+#root .hv-trip-heading{padding-bottom:0}
+#root .hv-trip-heading h1{margin-bottom:0}
+#root .nature-references{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;margin-top:20px;border-top:1px solid #ffffff40;padding-top:14px;font-size:14px}
+#root .nature-references a{display:inline-flex;align-items:center;min-height:44px;color:var(--miel);text-underline-offset:4px}
+@media(max-width:650px){#root .nature-references span{flex-basis:100%}}
+@media(max-width:760px){
+ #root .hv-story-card .hv-topic-label{padding-right:24px;overflow-wrap:anywhere}
+ #root .hv-story-card .hv-topic-label strong{white-space:normal}
+ #root .hv-story-card>svg{width:16px;height:16px}
+}

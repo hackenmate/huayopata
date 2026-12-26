@@ -21,7 +21,7 @@ export default function RouteExplorer({active=true,hash=location.hash}:{active?:
   return()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',pause)};
  },[playing,step,size,active]);
  return <section className="trail" id="itinerarios" aria-labelledby="journeys-title">
-  <div className="trail-top"><div><h2 id="journeys-title">Elige tu itinerario</h2><p className="tour-section-lead">Recorridos de uno, dos o tres días según el tiempo que tengas.</p></div>
+  <div className="trail-top"><div><h2 id="journeys-title">Elige tu itinerario</h2><p className="tour-section-lead">Selecciona la duración para ver las paradas de cada día.</p></div>
    <div className="trail-tabs" role="group" aria-label="Días disponibles">{journeys.map((item,i)=><button key={item.name} aria-pressed={route===i} onClick={()=>{select(0);setRoute(i)}}>{i+1} {i?'días':'día'}</button>)}</div>
   </div>
   <div className="trail-grid">
@@ -43,7 +43,7 @@ export default function RouteExplorer({active=true,hash=location.hash}:{active?:
      {s.story&&<a aria-label={'Explorar historia de '+s.title} href={sitePath('/descubre/'+s.story+'/')}><ArrowUpRight size={19}/></a>}
     </li>)}</ol>
     <p className="trail-advice">{trip.note}</p>
-    <a href="#mapa" className="trail-more">Consultar mapa y servicios ↗</a>
+
    </div>
   </div>
   <p className="trail-bottom">Itinerarios orientativos. Confirma traslados, accesos y disponibilidad antes de viajar. Los puntos del mapa no indican un trayecto GPS.</p>

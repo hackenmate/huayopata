@@ -173,10 +173,12 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('.valley-sub a').count(),2);
    assert.equal(await page.locator('.hv-destination-stories .hv-story-card').count(),5);
    assert.equal(await page.locator('.hv-destination-facts a').count(),3);
+   assert.equal(await page.locator('.hv-local-gallery a[href*=planifica]').count(),0);
+   assert.equal(await page.locator('.hv-destination-cta').getAttribute('href'),'#historias');
    const nav=page.locator('.hv-tourism-nav');
    if(width<=1020)await nav.locator('.hv-global-menu>summary').click();
    const menu=width<=1020?nav.locator('.hv-global-menu>nav'):nav.locator('.hv-global-links');
-   for(const name of ['El destino','Qué ver y hacer','Festividades','Planifica tu viaje'])assert.ok(await menu.getByRole('link',{name,exact:true}).isVisible());
+   for(const name of ['El destino','Qué ver y hacer','Festividades','Guía de viaje'])assert.ok(await menu.getByRole('link',{name,exact:true}).isVisible());
    assert.equal(await menu.getByRole('link',{name:'El destino',exact:true}).getAttribute('aria-current'),'location');
    assert.equal(await menu.getByRole('link',{name:'Itinerarios',exact:true}).count(),0);
    if(width<=1020)await page.keyboard.press('Escape');
@@ -229,7 +231,8 @@ const server=http.createServer((req,res)=>{
    await page.getByRole('heading',{level:1,name:'Planifica tu viaje'}).waitFor();
    await trail.locator('.trail-caption strong').waitFor();
    assert.equal(await trail.locator('.trail-caption strong').innerText(),'Cascada de Pasto Grande');
-   await trail.getByRole('link',{name:'Consultar mapa y servicios'}).click();
+   assert.equal(await trail.locator('.trail-more').count(),0);
+   await page.locator('.hv-map-access').click();
    if(width<=760)await page.locator('.vd-trip-picker>summary').click();
    await page.locator('.trip-choices button').first().waitFor();
    assert.equal(await page.locator('.valley-sub').count(),0);

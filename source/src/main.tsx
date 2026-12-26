@@ -8,6 +8,7 @@ import './design/legacy';
 import './design/components.css';
 import './design/tourism.css';
 import './design/guia.css';
+import './design/calidez.css';
 const Home=lazy(()=>import('./Home'));
 const Topic=lazy(()=>import('./Topic'));
 const Calendar=lazy(()=>import('./calendar/Calendar'));

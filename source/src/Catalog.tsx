@@ -102,7 +102,7 @@ export default function Catalog({initial}:{initial?:string}){
  {!r.archive&&k==='40'&&<a href={photos['40'].href} target="_blank" rel="noreferrer">Conocer La Chakra de Julia</a>}
  {path&&path!=='cacao'&&<a href={sitePath((r.group==='eventos'?'calendario/':'descubre/')+path+'/')}>{r.group==='eventos'?'Ver fechas de la celebración':r.group==='produccion'?'Conocer el producto':'Conocer el lugar'}</a>}
  {provider&&<a href={r.fuente} target="_blank" rel="noreferrer">Consultar al establecimiento</a>}
- {!r.archive&&!provider&&!path&&<a href="#mapa">Abrir mapa y servicios</a>}
+
  {!provider&&r.fuente!==detail?.href&&<a href={r.fuente} target="_blank" rel="noreferrer">{r.archive?'Ver documento histórico':'Consultar fuente'}</a>}
  </div></div></article></dialog></section>
 }
