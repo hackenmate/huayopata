@@ -38,7 +38,7 @@ const blankTile=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0l
    assert.ok(mark.x>=0&&mark.y>=0&&mark.x+mark.width<=width+1&&mark.y+mark.height<=height+1,'crest clipped '+width);
    await intro.tap();
    await intro.waitFor({state:'detached'});
-   await page.getByRole('heading',{name:'De los Andes al valle',level:1}).waitFor();
+   await page.getByRole('heading',{name:'Huayopata',exact:true,level:1}).waitFor();
    await noOverflow(page,'first film '+width);
    assert.equal(await page.locator('.film-chapter').count(),5);
    assert.ok(await page.evaluate(()=>{

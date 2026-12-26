@@ -7,6 +7,7 @@ import './design/tokens.css';
 import './design/legacy';
 import './design/components.css';
 import './design/tourism.css';
+import './design/guia.css';
 const Home=lazy(()=>import('./Home'));
 const Topic=lazy(()=>import('./Topic'));
 const Calendar=lazy(()=>import('./calendar/Calendar'));

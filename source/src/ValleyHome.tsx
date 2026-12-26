@@ -1,5 +1,5 @@
 import {useState,useRef,useEffect,useLayoutEffect} from 'react';
-import {ArrowRight,ArrowDown} from 'lucide-react';
+import {ArrowRight} from 'lucide-react';
 import {sitePath} from './lib/site';
 import {useContent} from './lib/content';
 import Scenery from './Scenery';
@@ -8,10 +8,11 @@ import {scrollScrubScenes} from './scroll-scrub-scenes';
 import {gsap,useScopedMotion} from './lib/motion';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import './valley-home.css';
+import './recorrido.css';
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ignoreMobileResize:true});
 const cards=[
- ['abra','Huayopata · Cusco','world/huayopata-intro-poster','De los Andes al valle','Del bosque de neblina del Abra Málaga a los campos de té de Huyro.','','Explorar Huayopata'],
+ ['abra','La Convención  ·  Cusco  ·  Perú','world/huayopata-intro-poster','Huayopata','Del Abra Málaga a los campos de té de Huyro, sigue el curso del río Lucumayo.','','Explorar el distrito'],
  ['coffee','Valle del Lucumayo','coffee','Café de origen','Sigue el camino del café desde la cosecha de las cerezas hasta el secado del grano.','cafe','Ver cómo se cultiva'],
  ['tea','Huayopata · La Convención','tea','El té de Huyro','En Huyro, la misma hoja da origen al té verde y al té negro.','te','Descubrir el proceso'],
  ['wamanmarka','Valle de Amaybamba','wamanmarka','Wamanmarka','Un patio, un ushnu y recintos de piedra cuentan la historia inca del valle.','wamanmarka','Conocer el sitio'],
@@ -97,6 +98,7 @@ export default function ValleyHome({hash}:{hash:string}){
    const copy=slot.querySelector<HTMLElement>('.vista-body > div');
    const copyOuter=slot.querySelector<HTMLElement>('.vista-body');
    if(!chapter||!copy||!copyOuter)return;
+   if(i===0)gsap.timeline({defaults:{duration:.68,ease:'power2.out'}}).from(copy.children,{y:16,opacity:0,stagger:.085,delay:.35});
    if(i>0){
     // Feather the leading edge over the preceding full-bleed film. The mask
     // shrinks continuously as this slot travels from the bottom to the top.
@@ -139,7 +141,7 @@ export default function ValleyHome({hash}:{hash:string}){
     <p>{body}</p>
     <div className="vista-actions"><a href={slug?sitePath('descubre/'+slug+'/'):'#descubre'}>{cta}<ArrowRight size={17} aria-hidden="true"/></a></div>
    </div></div>
-   {id==='abra'&&<div className="film-scroll-cue" aria-hidden="true"><span>Sigue explorando</span><ArrowDown size={19}/></div>}
+   <nav className="stops" aria-label="Capítulos del recorrido">{cards.map(([key],j)=><a key={key} href={'#'+key} aria-current={i===j?'step':undefined} onClick={e=>{e.preventDefault();const target=document.getElementById(key);if(target)window.scrollTo({top:window.scrollY+target.getBoundingClientRect().top,behavior:preferStill()?'instant':'smooth'})}}><b>0{j+1}</b> {['El valle','Café','Té','Wamanmarka','Fiestas'][j]}</a>)}</nav>
   </section></div>
  })}
  </div><IntroShieldCurtain/></>

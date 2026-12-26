@@ -1,0 +1,49 @@
+/* Guía del Lucumayo. Mantener el lienzo del mapa libre de transformaciones. */
+#root{--valle-ink:#103e32;--valle-honey:#ffe2a5;--valle-paper:#faf8ee;--valle-rule:#bd9349}
+#root :is(.atlas-head,.hv-trip-heading,.valley-map-head,.hv-territory-copy,.hv-nature-heading,.hv-story-hero) h1,
+#root :is(.festival-intro h1,.cal-section-heading h2,.hv-editorial-heading h2,.trail-top h2,.hv-story-index h2,.cal-event-heading h1){
+ font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.046em;line-height:1.04;text-wrap:balance
+}
+#root :is(.atlas-head,.hv-trip-heading,.valley-map-head) h1{font-size:clamp(2.25rem,4.5vw,4.8rem);margin:9px 0 12px;color:var(--valle-ink)}
+#root :is(.route-label,.atlas-kicker,.hv-territory-copy>span:first-child,.cal-eyebrow,.hv-story-hero>div>span:first-child){
+ display:flex;align-items:center;gap:12px;text-transform:uppercase;font:700 10px/1.5 system-ui;letter-spacing:.17em
+}
+#root :is(.route-label,.atlas-kicker,.hv-territory-copy>span:first-child,.cal-eyebrow,.hv-story-hero>div>span:first-child):before{content:'';height:2px;width:32px;background:var(--valle-rule)}
+#root :is(.hv-story-hero,.festival-intro) :is(.cal-eyebrow,div>span:first-child):before{background:var(--valle-honey)}
+#root :is(.atlas-head,.hv-trip-heading,.valley-map-head,.hv-story-hero,.festival-intro,.hv-territory-copy,.hv-nature-heading) p{max-width:55ch;line-height:1.55;text-wrap:pretty}
+#root :is(.hv-story-hero>div>a,.festival-intro .cal-button,.hv-destination-cta){background:var(--valle-honey);color:#14392e;border:0;border-radius:40px;min-height:46px;padding-inline:23px;box-shadow:none}
+#root :is(.hv-story-hero>div>a,.festival-intro .cal-button,.hv-destination-cta):hover{background:#ffce76}
+#root .festival-intro em{color:var(--valle-honey)}
+#root :is(.atlas-item,.trail-scene,.hv-gallery-feature,.festival-scene,.hv-story-card,.hv-topic-film video){border-radius:12px;box-shadow:none;overflow:hidden}
+#root .atlas-item{background:var(--valle-paper);border:1px solid #19372a24}
+#root .atlas-card-copy{padding:18px}
+#root .atlas-card-copy strong{line-height:1.14;text-wrap:balance}
+#root .hv-nature-grid article h2{line-height:1.13;text-wrap:balance}
+#root .hv-nature-grid article svg{color:var(--valle-honey)}
+#root .hv-trip-heading{padding-bottom:12px}
+#root .hv-planning-tabs a[aria-current]{border-bottom:3px solid var(--valle-rule)}
+#root .vd .vd-search{background:white;border:1px solid #244e3c55;border-radius:12px}
+#root :is(.vd-search,.atlas-search):focus-within{outline:2px solid var(--valle-ink);outline-offset:2px}
+#root .hv-topic-film video{object-fit:contain;background:#0b261f}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #root :is(.atlas-item,.hv-story-card) img{transition:transform .55s cubic-bezier(.2,.65,.3,1)}
+ #root :is(.atlas-item,.hv-story-card):hover img{transform:scale(1.045)}
+}
+@media(max-width:700px){
+ #root :is(.atlas-head,.hv-trip-heading,.valley-map-head) h1{font-size:clamp(30px,9vw,44px)}
+ #root :is(.atlas-head,.hv-trip-heading,.valley-map-head,.festival-intro) p{font-size:15px;line-height:1.45}
+ #root .hv-nature-grid{display:grid;grid-template-columns:1fr}
+ #root .hv-nature-grid article{position:relative;padding:22px 0 22px 46px;border:0;border-top:1px solid #fff4}
+ #root .hv-nature-grid article>svg{position:absolute;left:0;top:22px;width:28px}
+ #root .hv-nature-grid article h2{margin:8px 0;font-size:26px;text-wrap:pretty}
+ #root .hv-nature-grid article p{font-size:15px}
+ #root .hv-story-hero h1{font-size:clamp(34px,9.8vw,54px);overflow-wrap:anywhere}
+ #root .hv-story-hero>div{padding-bottom:12px}
+ #root .atlas-card-copy{padding:14px}
+ #root :is(.atlas-search,.vd-search) input{font-size:16px}
+ #root .hv-territory-spread{gap:22px}
+ #root .valley-map-head{padding-block:18px}
+ #root .hv-trip-heading,.portal .atlas-head{padding-top:8px}
+}
+#root .festival-intro a.cal-button,#root .hv-local-gallery a.hv-destination-cta{color:#13392e!important;text-shadow:none!important}
+#root .hv-local-gallery a.hv-destination-cta{background:#154e3d!important;color:#fffdf4!important}

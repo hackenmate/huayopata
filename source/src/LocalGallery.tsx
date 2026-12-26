@@ -3,7 +3,7 @@ import {ArrowUpRight,ArrowRight,Camera} from 'lucide-react';
 import {sitePath} from './lib/site';
 import DistrictContext from './DistrictContext';
 import TerritorialArchive from './TerritorialArchive';
-const photo='https://rhghpitzpdstrraxuogz.supabase.co/storage/v1/object/public/huayopata-media/assets/calendar/wamanmarka.webp';
+const photo=sitePath('assets/chapters/wamanmarka.webp');
 const stories=[
  {slug:'abra-malaga',label:'Bosques de Abra Málaga',note:'Queuñas, aves y paisajes de altura.',image:'catalog/3700',credit:'Inventario MINCETUR'},
  {slug:'cafe',label:'Café de origen',note:'La cosecha y el oficio de los caficultores.',image:'content/coffee',credit:'Archivo Huayopata Viva'},

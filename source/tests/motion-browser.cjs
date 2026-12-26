@@ -33,7 +33,7 @@ const server=http.createServer((req,res)=>{
    assert.ok(mark.width>=140&&mark.height>=140&&mark.x>=0&&mark.y>=0&&mark.x+mark.width<=width&&mark.y+mark.height<=900);
    assert.deepEqual(await page.locator('.film-chapter').evaluateAll(els=>els.map(el=>el.dataset.chapter)),chapters);
    assert.equal(await page.locator('h1').count(),1);
-   await page.getByRole('heading',{name:'De los Andes al valle',level:1}).waitFor();
+   await page.getByRole('heading',{name:'Huayopata',exact:true,level:1}).waitFor();
    assert.equal(await page.locator('.film-cover').count(),0);
    assert.equal(await chapter('abra').evaluate(e=>e.getBoundingClientRect().top),await page.locator("header.hv-tourism-nav").evaluate(e=>e.getBoundingClientRect().bottom));
    // The opening fades on top of the actual film instead of adding scroll height.

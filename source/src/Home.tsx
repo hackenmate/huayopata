@@ -24,7 +24,11 @@ const panelRef=useRef<HTMLDivElement>(null);
 useScopedMotion(panelRef,[hash],(root,compact)=>{
  // Keep the map's containing block stable so Leaflet and anchored links
  // do not inherit a temporary transform.
- if(panel==='catalog'||panel==='plan')return;
+ if(panel==='catalog'||panel==='plan'){
+  const head=root.querySelector('.atlas-head, .hv-trip-heading');
+  if(head) gsap.timeline().from(head.children,{y:compact?6:12,opacity:.4,duration:.38,stagger:.07,ease:'power2.out',clearProps:'transform,opacity'});
+  return;
+ }
  if(map)gsap.fromTo(root,{opacity:.68},{opacity:1,duration:.24,ease:'power2.out',clearProps:'opacity'});
  else gsap.fromTo(root,{opacity:.58,y:compact?5:10},{
   opacity:1,y:0,duration:.32,ease:'power2.out',clearProps:'opacity,transform'
@@ -42,7 +46,7 @@ return <main id="contenido-principal" tabIndex={-1} className={'hv-site portal '
 {panel==='discover'&&(hash==='naturaleza'?<><NatureSection/><JourneyInterlude/></>:hash==='celebra'?<UpcomingCalendar/>:<section className="hv-discovery"><LocalGallery/></section>)}
 {panel==='catalog'&&<Suspense fallback={<p>Cargando catálogo…</p>}><Catalog initial={hash.split('/')[1]}/></Suspense>}
 {map&&<ModuleBoundary><Suspense fallback={<p>Preparando el mapa…</p>}><ValleyDirectory active/></Suspense></ModuleBoundary>}
-{panel==='plan'&&<><div className="hv-trip-page" id="planifica" aria-labelledby="guide-title"><div className="hv-trip-heading"><h1 id="guide-title">Planifica tu viaje</h1><p className="tour-section-lead">Organiza tus días en Huayopata, conoce las paradas y prepara tu llegada al valle.</p></div>
+{panel==='plan'&&<><div className="hv-trip-page" id="planifica" aria-labelledby="guide-title"><div className="hv-trip-heading"><span className="route-label">Rutas por el Lucumayo</span><h1 id="guide-title">Planifica tu viaje</h1><p className="tour-section-lead">Elige cuánto tiempo tienes para recorrer el valle.</p></div>
 <nav className="hv-planning-tabs" aria-label="Opciones para planificar tu viaje"><a href="#planifica" aria-current={!preparations?'location':undefined}>Itinerarios</a><a href="#planifica/preparativos" aria-current={preparations?'location':undefined}>Antes de viajar</a></nav>
 <div className="hv-plan-view" hidden={preparations}><RouteExplorer active={!preparations} hash={'#'+hash}/></div>
 <div className="hv-plan-view" hidden={!preparations}><section className="hv-guide hv-arrival hv-planning-unified hv-trip-preparations" id="preparativos" aria-labelledby="preparations-title"><div className="hv-preparations-heading"><h2 id="preparations-title">Información práctica</h2><p className="tour-section-lead">Consulta el acceso, coordina tus visitas y lleva a mano los contactos que puedas necesitar.</p></div><div className="hv-planning-panels">
