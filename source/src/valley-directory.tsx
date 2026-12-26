@@ -10,7 +10,18 @@ import "./valley-directory.css";
 import {journeys,readTrip,stagePhoto,tripHash} from './journeys';
 import {ChevronLeft as BackStage,ChevronRight as NextStage} from 'lucide-react';
 import {attractions} from "./attractions";
+// Reference geometry, UBIGEO 080903. GeoJSON uses longitude first, Leaflet latitude first.
+// https://github.com/juaneladio/peru-geojson/blob/master/peru_distrital_simple.geojson
+const districtRing:[number,number][]=[[-13.117152, -72.305557], [-13.142385, -72.303468], [-13.172701, -72.400615], [-13.099726, -72.490285], [-13.082346, -72.542056], [-13.106737, -72.600722], [-13.085231, -72.619303], [-13.004493, -72.625839], [-12.947888, -72.589249], [-12.931648, -72.558627], [-12.945213, -72.473704], [-12.97623, -72.447486], [-13.011787, -72.37284], [-13.103539, -72.329314], [-13.117152, -72.305557]];
+const corridor=[
+ {name:'Amaybamba',lat:-13.00316,lng:-72.51603,area:'Valle de Amaybamba',description:'Desde Cusco, es la primera de las tres zonas del recorrido. En el valle se encuentra Wamanmarka.',source:'https://mapcarta.com/es/N415166333'},
+ {name:'Huyro',lat:-13.00697,lng:-72.55418,area:'Capital distrital',description:'Centro del recorrido y capital de Huayopata. Aquí se encuentran la plaza, el mercado y la municipalidad.',source:'https://mapcarta.com/es/20223400'},
+ {name:'Huayopata',lat:-13.004081,lng:-72.593637,area:'Sector bajo del valle',description:'Centro poblado situado después de Huyro en dirección a Quillabamba. Comparte su nombre con el distrito.',source:'https://www.deperu.com/centros-poblados/huayopata-45189'},
+ {name:'Chuyamayo',lat:-13.004547,lng:-72.598613,area:'Hacia Quillabamba',description:'Caserío de referencia a la salida del recorrido. El punto identifica el poblado, no el límite administrativo ni la ubicación del monumento al oso de anteojos.',source:'https://www.deperu.com/centros-poblados/chuyamayo-45182'}
+];
+const settlements:ServicePlace[]=corridor.map((p,i)=>({...p,id:'pueblo-'+i,category:'poblados',kind:i===3?'Caserío':'Centro poblado',sourceLabel:i<2?'Mapcarta':'DePerú',note:'Referencia del poblado. Confirma el acceso a cada lugar.'}));
 const cats=[
+{id:"poblados",name:"Centros poblados",short:"Poblados",line:"Referencias del valle",icon:MapPin,img:""},
 {id:"naturaleza",name:"Naturaleza",short:"Naturaleza",line:"Bosques, agua y paisajes.",icon:Sprout,img:""},
 {id:"patrimonio",name:"Patrimonio",short:"Patrimonio",line:"Memoria de piedra.",icon:Landmark,img:""},
 {id:"emergencias",name:"Servicios de emergencia",short:"Emergencias",line:"Contactos de ayuda y atención local.",icon:ShieldCheck,img:""},
@@ -76,6 +87,7 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
  const stage=trip?journeys[trip.route].stops[trip.step]:null;
  const [topicContext,setTopicContext]=useState(()=>{if(trip)return null;const value=new URLSearchParams(window.location.search).get("tema");return value==="te"||value==="cafe"||value==="cacao"?value:null});
  const [mobileView,setMobileView]=useState<"mapa"|"lugares"|"guardados">(topicContext?"lugares":"mapa"),[category,setCategory]=useState(topicContext?"sabores":"todos"),[query,setQuery]=useState(""),[savedOnly,setSavedOnly]=useState(false),[saved,setSaved]=useState<string[]>([]),[ready,setReady]=useState(false),[selected,setSelected]=useState<ServicePlace|null>(null),[notice,setNotice]=useState(""),[expanded,setExpanded]=useState(false);
+ const [zone,setZone]=useState('valle');
  const [moveMap,setMoveMap]=useState(false);
  const [mapReady,setMapReady]=useState(false),[tilesReady,setTilesReady]=useState(false),[mapError,setMapError]=useState(""),[loadMap,setLoadMap]=useState(false),[mapAttempt,setMapAttempt]=useState(0),[fit,setFit]=useState(0);
  const mount=useRef<HTMLDivElement>(null),map=useRef<LeafletMap|null>(null),layer=useRef<MarkerClusterGroup|null>(null),markers=useRef<Record<string,Marker>>({}),lib=useRef<typeof import("leaflet")|null>(null);
@@ -86,11 +98,12 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
  const places=useMemo(()=>[...attractions.map(p=>{
   const files:Record<string,string>={'attraction-pasto-grande':'12460','attraction-12465':'12465','attraction-12942':'12942','attraction-6916':'6916','attraction-6911':'6911','attraction-abra-malaga':'3700'};
   return files[p.id]?{...p,image:sitePath('assets/catalog/'+files[p.id]+'.webp')}:p;
- }),...servicePlaces],[servicePlaces]);
+ }),...settlements,...servicePlaces],[servicePlaces]);
  const visible=useMemo(()=>{
   const words=terms(query);
   const results=places.filter(p=>(!topicContext||(p.category==="sabores"&&new RegExp("\\b"+topicContext+"\\b").test(norm(p.name+" "+p.kind+" "+p.description))))&&(category==="todos"||(category==="atractivos"&&["naturaleza","patrimonio"].includes(p.category))||p.category===category)&&(!savedOnly||saved.includes(p.id)));
-  if(!words.length||words.join(" ")==="huayopata")return results;
+  if(!words.length)return results;
+  if(words.join(' ')==='huayopata')return results.filter(p=>p.name==='Huayopata'||p.name.includes('Huayopata'));
   return results.map(p=>{
    const name=terms(p.name),area=terms(p.area);
    const keys=terms([p.kind,p.category,p.topic, cats.find(c=>c.id===p.category)?.short,p.phone,p.phone?.replace(/\D/g,''),p.description,
@@ -120,6 +133,7 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
  tiles.on("load",()=>{if(!cancelled){window.clearTimeout(tileTimeout);setTilesReady(true);if(!tileFailed)setMapError("")}});
  tiles.on("tileerror",()=>{tileFailed=true;if(!cancelled)setMapError("Algunas partes del mapa no cargaron. Puedes reintentar o consultar las fichas y direcciones.")});
  tiles.addTo(m);
+ L.polygon(districtRing,{className:'hv-boundary',interactive:false,color:'#155d4b',weight:2,dashArray:'7 5',fillOpacity:.065}).addTo(m);
  tileTimeout=window.setTimeout(()=>{if(!cancelled)setMapError("El mapa está tardando demasiado. Reintenta la carga; las fichas siguen disponibles.")},12000);
  observer=new ResizeObserver(()=>m.invalidateSize());observer.observe(mount.current);
  requestAnimationFrame(()=>{if(!cancelled){m.invalidateSize();setMapReady(true)}});
@@ -153,6 +167,33 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
   }
   return()=>{cancelled=true};
  },[current,mapReady,mapped,mobileView]);
+ const overview=!trip&&!query.trim()&&!topicContext&&!savedOnly&&category==='todos'&&!current;
+ useEffect(()=>{
+  const m=map.current,L=lib.current;
+  if(!mapReady||!m||!L||!overview||zone==='servicios')return;
+  const group=L.layerGroup().addTo(m);
+  const focus=corridor.find(p=>p.name===zone);
+  const district=zone==='distrito';
+  const toggleClusters=()=>m.getContainer().classList.toggle('hv-overview',!focus&&m.getZoom()<=13);
+  m.on('zoomend',toggleClusters);
+  toggleClusters();
+  const draw=()=>{
+   m.invalidateSize({pan:false});
+   if(district)m.fitBounds(districtRing,{padding:[18,18],animate:false});
+   else if(focus)m.setView([focus.lat,focus.lng],15,{animate:false});
+   else m.fitBounds(corridor.map(p=>[p.lat,p.lng] as [number,number]),{padding:[58,40],maxZoom:14,animate:false});
+  };
+  const frame=requestAnimationFrame(draw);
+  corridor.forEach((p,i)=>{
+   if(i===3&&!focus)return;
+   const color=['#855123','#155641','#364e86','#514637'][i];
+   const pin=L.marker([p.lat,p.lng],{title:p.name,alt:p.name,zIndexOffset:1200,
+    icon:L.divIcon({className:district?'hv-town-pin hv-town-small':'hv-town-pin',iconSize:[30,30],iconAnchor:[15,15],html:'<span style="background:'+color+'">'+(i===3?'↗':i+1)+'</span>'})}).addTo(group);
+   pin.on('click',()=>setZone(p.name));
+   if(!district&&(!focus||p.name===focus.name))pin.bindTooltip(p.name,{permanent:true,direction:i===1?'bottom':'top',offset:[0,i===1?17:-17],className:'hv-town-name'});
+  });
+  return()=>{cancelAnimationFrame(frame);m.off('zoomend',toggleClusters);m.getContainer().classList.remove('hv-overview');group.remove()};
+ },[zone,overview,mapReady,expanded,mobileView,fit]);
  // Animate to a documented point only. Unlocated stops keep the district overview.
  useEffect(()=>{
   const m=map.current,L=lib.current;
@@ -203,7 +244,7 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
  function download(){const list=places.filter(p=>saved.includes(p.id));const t=["MIS LUGARES · HUAYOPATA VIVA","Confirma atención y acceso antes de visitar.",...list.map(p=>p.name+"\n"+p.area+"\n"+routeLink(p)+"\n"+(p.phone||"")+"\n"+p.source)].join("\n\n");const url=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="Mis-lugares-Huayopata.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice("Tus lugares están descargados. Los mapas necesitan conexión.")}
  function locate(){leaveTour();if(!navigator.geolocation){setNotice("Tu navegador no ofrece ubicación.");return}setNotice("Buscando tu ubicación…");navigator.geolocation.getCurrentPosition(pos=>{const L=lib.current,m=map.current;if(!L||!m)return;L.circleMarker([pos.coords.latitude,pos.coords.longitude],{radius:8}).addTo(m).bindPopup("Tu ubicación aproximada").openPopup();m.setView([pos.coords.latitude,pos.coords.longitude],14,{animate:false});setNotice("Ubicación mostrada. No se guarda en este sitio.")},()=>setNotice("No se pudo obtener tu ubicación. Puedes explorar el mapa manualmente."),{timeout:10000,maximumAge:60000})}
  return <section className="vd" id="quedate" aria-labelledby="stay-title">
- <span className="vd-page-anchor" id="mapa" aria-hidden="true"/><div className="vd-tool-intro valley-map-head"><div><h1 id="stay-title">Mapa y servicios</h1><p>Encuentra atractivos, dónde comer y alojarte, y servicios del distrito. Guarda tus lugares favoritos.</p></div></div>
+ <span className="vd-page-anchor" id="mapa" aria-hidden="true"/><div className="vd-tool-intro valley-map-head"><div><h1 id="stay-title">Mapa y servicios</h1><p>Por la carretera de Cusco a Quillabamba, el recorrido pasa por Amaybamba, Huyro —capital del distrito— y el poblado de Huayopata. Chuyamayo queda hacia la salida.</p></div></div>
  <div className="vd-directory" id="directorio-del-valle">
 
  <div className="vd-map-entry"><span id="mapa-servicios" className="vd-anchor" aria-hidden="true"/>
@@ -227,7 +268,11 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
   </div>
  </div>}
  <div className={"vd-map-layout vd-mobile-"+mobileView+(expanded?" vd-expanded":"")}><div className="vd-results"><div className="vd-result-count" aria-live="polite"><SlidersHorizontal size={15}/>{visible.length} fichas · {mapped.length} puntos en el mapa</div><div className="vd-list">{visible.map(p=><article key={p.id} className={"vd-result"+(current?.id===p.id?" is-selected":"")}><button className="vd-select" onClick={e=>selectPlace(p,e.currentTarget)} aria-pressed={current?.id===p.id}><span className={"vd-list-icon vd-color-"+p.category}><Icon place={p}/></span><span><small>{p.kind} · {p.area}</small><strong>{p.name}</strong><span className="vd-location-label">{p.contactOnly?"Atención telefónica · "+(p.phoneDisplay||p.phone):p.lat!=null?<>Punto {String(mapped.findIndex(item=>item.id===p.id)+1).padStart(2,"0")} · Ubicado en el mapa</>:"Ubicación exacta por confirmar"}</span></span></button><button className="vd-heart" aria-label={(saved.includes(p.id)?"Quitar guardado: ":"Guardar: ")+p.name} aria-pressed={saved.includes(p.id)} onClick={()=>toggle(p)}><Heart size={19} fill={saved.includes(p.id)?"currentColor":"none"}/></button></article>)}{!visible.length&&<div className="vd-empty">{savedOnly&&!saved.length?<Heart aria-hidden="true"/>:<Search aria-hidden="true"/>}<h3>{savedOnly&&!saved.length?"Tu viaje empieza con un lugar":"No encontramos esa parada"}</h3><p>{savedOnly&&!saved.length?"Toca el corazón de una ficha para guardarla aquí y consultarla después.":savedOnly?"Ningún guardado coincide con esta búsqueda. Prueba otro nombre.":"No hay coincidencias en esta selección. Revisa los filtros o prueba otro nombre."}</p>{query.trim()&&(category!=="todos"||topicContext||savedOnly)&&<button onClick={()=>showAll(true)}>Buscar «{query.trim()}» en todo el directorio</button>}<button onClick={()=>showAll()}>{savedOnly&&!saved.length?"Descubrir lugares":"Mostrar todos los lugares"}</button></div>}</div></div>
- <div className="vd-map-side"><div className="vd-map-tools"><span><MapPin size={15}/> Huayopata · Perú</span><div><button disabled={!mapReady} onClick={()=>{leaveTour();setFit(x=>x+1)}}>Ver puntos</button><button disabled={!mapReady} onClick={locate} aria-label="Mostrar mi ubicación"><LocateFixed size={18}/></button><button className="vd-touch-move" disabled={!mapReady} aria-pressed={moveMap} onClick={()=>setMoveMap(v=>!v)}>{moveMap?"Soltar mapa":"Mover mapa"}</button><button onClick={()=>setExpanded(!expanded)} aria-pressed={expanded}>{expanded?"Reducir":"Ampliar"}</button></div></div><div className={"vd-map"+(moveMap?" vd-map-moving":"")} ref={mount} aria-label="Mapa interactivo de servicios de Huayopata"/>{(!mapReady||!tilesReady)&&!mapError&&<div className="vd-map-loading" role="status">Preparando el mapa del valle…</div>}{mapError&&<div className="vd-map-recovery" role="status"><p>{mapError}</p><button onClick={()=>{setMapError("");setMapAttempt(v=>v+1)}}>Reintentar mapa ↻</button></div>}
+ <div className="vd-map-side">{overview&&<div className="hv-valley-selector"><select aria-label="Vista del distrito" value={zone} onChange={e=>{setZone(e.target.value);if(e.target.value==='servicios')setFit(x=>x+1)}}>
+ <option value="valle">Cusco → Quillabamba</option><option value="distrito">Distrito completo</option>
+ {corridor.map((p,i)=><option key={p.name} value={p.name}>{i===3?'Salida':i+1} · {p.name}{i===1?' (capital)':''}</option>)}<option value="servicios">Todos los puntos</option></select>
+ <div aria-live="polite">{corridor.find(p=>p.name===zone)?.description||<span>1 Amaybamba · 2 Huyro · 3 Huayopata</span>}</div>
+ <small>Contorno distrital aproximado · <a href="https://github.com/juaneladio/peru-geojson" target="_blank" rel="noreferrer">Cartografía</a></small></div>}<div className="vd-map-tools"><span><MapPin size={15}/> Huayopata · Perú</span><div><button disabled={!mapReady} onClick={()=>{leaveTour();setZone("servicios");setFit(x=>x+1)}}>Ver puntos</button><button disabled={!mapReady} onClick={locate} aria-label="Mostrar mi ubicación"><LocateFixed size={18}/></button><button className="vd-touch-move" disabled={!mapReady} aria-pressed={moveMap} onClick={()=>setMoveMap(v=>!v)}>{moveMap?"Soltar mapa":"Mover mapa"}</button><button onClick={()=>setExpanded(!expanded)} aria-pressed={expanded}>{expanded?"Reducir":"Ampliar"}</button></div></div><div className={"vd-map"+(moveMap?" vd-map-moving":"")} ref={mount} aria-label="Mapa interactivo de servicios de Huayopata"/>{(!mapReady||!tilesReady)&&!mapError&&<div className="vd-map-loading" role="status">Preparando el mapa del valle…</div>}{mapError&&<div className="vd-map-recovery" role="status"><p>{mapError}</p><button onClick={()=>{setMapError("");setMapAttempt(v=>v+1)}}>Reintentar mapa ↻</button></div>}
  <div ref={detailRef} className="vd-detail" tabIndex={-1} aria-label={current?"Ficha de "+current.name:"Detalle del lugar"} aria-live="polite">{current?<><div className="vd-detail-head"><span className={"vd-list-icon vd-color-"+current.category}><Icon place={current}/></span><div><small>{current.kind}</small><h3>{current.name}</h3></div><button aria-label="Cerrar ficha" onClick={()=>{setSelected(null);selectionTrigger.current?.focus({preventScroll:window.innerWidth>760})}}><X size={18}/></button></div>{current.image&&<img className="vd-detail-photo" src={current.image} alt={"Imagen del capítulo "+current.name} loading="lazy"/>}<p>{current.description}</p>{current.topic&&<a className="vd-topic-link" href={sitePath("/descubre/"+current.topic)}>Explorar esta historia <ArrowUpRight size={17}/></a>}<div className="vd-place-facts"><div><span>UBICACIÓN</span><strong>{current.area}</strong><small>{current.lat!=null?`${current.lat.toFixed(5)}, ${current.lng?.toFixed(5)}`:current.contactOnly?"Contacto telefónico; sin marcador en el mapa":"Punto exacto por confirmar. Consulta con el establecimiento."}</small></div><div><span>{current.category==="emergencias"?"AL PEDIR AYUDA":"ANTES DE VISITAR"}</span><strong>{visitTip(current)}</strong><small>{current.category==="emergencias"?"Sigue las indicaciones del operador.":"Horario y disponibilidad no confirmados."}</small></div></div><div className="vd-detail-actions">{current.lat!=null&&mobileView!=="mapa"&&<button className="vd-show-on-map" onClick={()=>{setMobileView("mapa");requestAnimationFrame(()=>mount.current?.scrollIntoView({block:"start",behavior:"instant"}))}}><MapPin size={16} aria-hidden="true"/> Ver en el mapa</button>}{!current.contactOnly&&<a className="vd-primary" href={current.lat!=null?routeLink(current):searchLink(current)} target="_blank" rel="noreferrer"><Navigation size={16}/>{current.lat!=null?"Cómo llegar":"Buscar ubicación"}</a>}{current.phone&&<a href={"tel:"+current.phone}><Phone size={16}/> Llamar {current.phoneDisplay||current.phone}</a>}{current.whatsapp&&<a href={current.whatsapp} target="_blank" rel="noreferrer">WhatsApp ↗</a>}<button aria-pressed={saved.includes(current.id)} onClick={()=>toggle(current)}><Heart size={16}/>{saved.includes(current.id)?"Guardado":"Guardar"}</button></div><div className="vd-source"><span>Fuente: </span><a href={current.source} target="_blank" rel="noreferrer">{current.sourceLabel} <ExternalLink size={12}/></a><span> · {current.note}</span>{current.coordinateSource&&<a href={current.coordinateSource} target="_blank" rel="noreferrer"> Referencia cartográfica ↗</a>}{current.phoneSource&&<a href={current.phoneSource} target="_blank" rel="noreferrer"> Fuente del teléfono ↗</a>}</div></>:<div className="vd-map-invite"><MapPin/><div><h3>Selecciona un lugar</h3><p>Consulta cómo llegar y sus contactos disponibles.</p></div></div>}</div></div></div>
  {contentStatus==="backup"&&<p role="status" className="vd-notice">Mostrando la copia guardada de los servicios; no se pudo consultar la base de datos.</p>}<div className="vd-map-foot"><p>Selección de referencias públicas, con mayor cobertura en Huyro y el corredor de Amaybamba. No es un censo completo ni indica disponibilidad en tiempo real. Confirma atención antes de ir.</p><a href={sitePath("/servicios-huayopata.json")} download>Datos y fuentes ↓</a><a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noreferrer">Corregir un punto ↗</a></div><p className="vd-notice" role="status">{notice}</p>
  </div>

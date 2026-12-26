@@ -306,3 +306,15 @@
  .vd .vd-shortcuts .vd-map-access p{display:none}
  .vd .vd-mobile-lugares .vd-map-side:has(.vd-detail-head),.vd .vd-mobile-guardados .vd-map-side:has(.vd-detail-head){order:-1;border-top:0;border-bottom:1px solid #d6d8c8}
 }
+
+.hv-valley-selector{background:#fffdf4;padding:12px 16px;color:#204839;font:500 14px/1.4 system-ui;display:grid;gap:6px}
+.hv-valley-selector select{width:100%;min-width:0;min-height:44px;color:#173d31;background:#f2f5ed;border:1px solid #b7cbbf;border-radius:8px;font:650 15px system-ui;padding:6px 9px}
+.hv-valley-selector small{font-size:12px;color:#466052}
+.hv-valley-selector small a{color:inherit;text-decoration:underline}
+.hv-town-pin span{display:grid;place-items:center;width:30px;height:30px;border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #182f2844;color:white;font:700 15px system-ui}
+.vd .hv-town-name{font:700 12px system-ui;color:#173d31;border:none;background:#fffdf7;box-shadow:0 1px 5px #112b2540}
+@media(max-width:760px){.vd-mobile-lugares .hv-valley-selector,.vd-mobile-guardados .hv-valley-selector{display:none}}
+
+.vd .hv-overview :is(.vd-cluster,.vd-pin-wrap){display:none!important}
+.hv-town-small span{transform:scale(.72)}
+.vd-map-side:has(.hv-valley-selector) :is(.vd-map-recovery,.vd-map-loading){top:210px}
