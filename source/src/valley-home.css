@@ -321,3 +321,17 @@
  .film-track .film-chapter{top:0;height:auto;min-height:calc(var(--film-height) - var(--film-nav))}
  .film-track .film-slot ~ .film-slot{padding-top:0}
 }
+
+/* The bar and frame move together. Slot heights stay fixed for ScrollTrigger. */
+html body .portal.home header.hv-tourism-nav{
+ transition:transform .32s cubic-bezier(.22,.7,.24,1)!important
+}
+html body .portal.home header.hv-tourism-nav[data-retracted]{transform:translateY(-100%)!important}
+.film-track[data-expanded]{--film-nav:0px!important}
+@media(prefers-reduced-motion:no-preference){
+ .film-track .film-slot{transition:padding-top .32s cubic-bezier(.22,.7,.24,1)}
+ .film-track .film-chapter{transition:top .32s cubic-bezier(.22,.7,.24,1),height .32s cubic-bezier(.22,.7,.24,1)}
+}
+@media(prefers-reduced-motion:reduce){
+ html body .portal.home header.hv-tourism-nav{transition:none!important}
+}

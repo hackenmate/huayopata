@@ -33,14 +33,32 @@ export default function ValleyHome({hash}:{hash:string}){
   if(!rail)return;
   const slots=Array.from(rail.querySelectorAll<HTMLElement>('.film-slot'));
   const header=document.querySelector<HTMLElement>('header.hv-tourism-nav');
-  const measure=()=>rail.style.setProperty('--film-nav',(header?.getBoundingClientRect().bottom??0)+'px');
+  const measure=()=>rail.style.setProperty('--film-nav',(header?.getBoundingClientRect().height??0)+'px');
   measure();
   const observer=new ResizeObserver(measure);
   if(header)observer.observe(header);
   let frame=0,lastY=window.scrollY,direction=1;
+  let pivot=lastY;
+  const reveal=()=>{
+   header?.removeAttribute('data-retracted');
+   rail.removeAttribute('data-expanded');
+   pivot=Math.max(0,window.scrollY);
+  };
+  header?.addEventListener('focusin',reveal);
   const sync=()=>{
    frame=0;
-   const y=window.scrollY;
+   const y=Math.max(0,Math.min(window.scrollY,document.documentElement.scrollHeight-innerHeight));
+   if(y<8||header?.querySelector('details[open],:focus-visible'))reveal();
+   else if(y>lastY){
+    if(direction<0)pivot=lastY;
+    if(y-pivot>=16){
+     header?.setAttribute('data-retracted','');
+     rail.setAttribute('data-expanded','');
+    }
+   }else if(y<lastY){
+    if(direction>0)pivot=lastY;
+    if(pivot-y>=6)reveal();
+   }
    if(y!==lastY)direction=y>lastY?1:-1;
    lastY=y;
    const height=window.innerHeight,lead=Math.min(350,Math.max(150,height*.38));
@@ -60,7 +78,7 @@ export default function ValleyHome({hash}:{hash:string}){
   lastY=window.scrollY;
   sync();
   window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});
-  return()=>{observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)};
+  return()=>{header?.removeEventListener('focusin',reveal);reveal();observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)};
  },[hash,fromHash]);
  useEffect(()=>{
   const mq=matchMedia('(max-width:750px)');

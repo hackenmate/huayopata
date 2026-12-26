@@ -55,6 +55,11 @@ const server=http.createServer((req,res)=>{
    // At halfway the outgoing picture still fills the screen and the incoming
    // picture rises over it, with an actual feathered alpha blend at their edge.
    await scroll('abra',.5);
+   await page.waitForFunction(()=>document.querySelector('header.hv-tourism-nav').getBoundingClientRect().bottom<1 && document.querySelector('.film-chapter').getBoundingClientRect().top<1);
+   await page.evaluate(()=>window.scrollBy({top:-28,behavior:'instant'}));
+   await page.waitForFunction(()=>document.querySelector('header.hv-tourism-nav').getBoundingClientRect().top===0 && document.querySelector('.film-chapter').getBoundingClientRect().top>=63);
+   await scroll('abra',.5);
+   await page.waitForFunction(()=>document.querySelector('header.hv-tourism-nav').getBoundingClientRect().bottom<1);
    await page.waitForFunction(()=>[...document.querySelectorAll('.film-chapter[data-in-view=true]')].map(e=>e.dataset.chapter).join(',')==='abra,coffee');
    assert.ok(await chapter('abra').evaluate(e=>{const r=e.getBoundingClientRect();return Math.abs(r.top-document.querySelector("header.hv-tourism-nav").getBoundingClientRect().bottom)<3&&r.bottom>=innerHeight-3}));
    assert.ok(await chapter('coffee').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>100&&r.top<innerHeight-100}));
