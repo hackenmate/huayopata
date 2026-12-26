@@ -32,6 +32,11 @@ export default function ValleyHome({hash}:{hash:string}){
   const rail=track.current;
   if(!rail)return;
   const slots=Array.from(rail.querySelectorAll<HTMLElement>('.film-slot'));
+  const header=document.querySelector<HTMLElement>('header.hv-tourism-nav');
+  const measure=()=>rail.style.setProperty('--film-nav',(header?.getBoundingClientRect().bottom??0)+'px');
+  measure();
+  const observer=new ResizeObserver(measure);
+  if(header)observer.observe(header);
   let frame=0,lastY=window.scrollY,direction=1;
   const sync=()=>{
    frame=0;
@@ -55,7 +60,7 @@ export default function ValleyHome({hash}:{hash:string}){
   lastY=window.scrollY;
   sync();
   window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule,{passive:true});
-  return()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)};
+  return()=>{observer.disconnect();cancelAnimationFrame(frame);window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule)};
  },[hash,fromHash]);
  useEffect(()=>{
   const mq=matchMedia('(max-width:750px)');

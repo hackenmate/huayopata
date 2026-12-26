@@ -35,7 +35,7 @@ const server=http.createServer((req,res)=>{
    assert.equal(await page.locator('h1').count(),1);
    await page.getByRole('heading',{name:'De los Andes al valle',level:1}).waitFor();
    assert.equal(await page.locator('.film-cover').count(),0);
-   assert.equal(await chapter('abra').evaluate(e=>e.getBoundingClientRect().top),0);
+   assert.equal(await chapter('abra').evaluate(e=>e.getBoundingClientRect().top),await page.locator("header.hv-tourism-nav").evaluate(e=>e.getBoundingClientRect().bottom));
    // The opening fades on top of the actual film instead of adding scroll height.
    await page.waitForFunction(()=>{const e=document.querySelector('.hv-shield-intro');if(!e)return false;const n=Number(getComputedStyle(e).opacity);return n>.1&&n<.9});
    await intro.waitFor({state:'detached'});
@@ -56,7 +56,7 @@ const server=http.createServer((req,res)=>{
    // picture rises over it, with an actual feathered alpha blend at their edge.
    await scroll('abra',.5);
    await page.waitForFunction(()=>[...document.querySelectorAll('.film-chapter[data-in-view=true]')].map(e=>e.dataset.chapter).join(',')==='abra,coffee');
-   assert.ok(await chapter('abra').evaluate(e=>{const r=e.getBoundingClientRect();return Math.abs(r.top)<3&&r.bottom>=innerHeight-3}));
+   assert.ok(await chapter('abra').evaluate(e=>{const r=e.getBoundingClientRect();return Math.abs(r.top-document.querySelector("header.hv-tourism-nav").getBoundingClientRect().bottom)<3&&r.bottom>=innerHeight-3}));
    assert.ok(await chapter('coffee').evaluate(e=>{const r=e.getBoundingClientRect();return r.top>100&&r.top<innerHeight-100}));
    assert.equal(await page.locator('.film-chapter[data-in-view=true] .film-surface').count(),2);
    await page.waitForFunction(()=>{const n=parseFloat(getComputedStyle(document.querySelector('[data-chapter="coffee"]')).getPropertyValue('--blend-edge'));return n>15&&n<36});

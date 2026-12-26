@@ -41,6 +41,11 @@ const blankTile=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0l
    await page.getByRole('heading',{name:'De los Andes al valle',level:1}).waitFor();
    await noOverflow(page,'first film '+width);
    assert.equal(await page.locator('.film-chapter').count(),5);
+   assert.ok(await page.evaluate(()=>{
+    const bar=document.querySelector('header.hv-tourism-nav').getBoundingClientRect();
+    const scene=document.querySelector('.film-chapter .vista-bg').getBoundingClientRect();
+    return Math.abs(scene.top-bar.bottom)<1 && Math.abs(scene.bottom-innerHeight)<2;
+   }),'landscape must fit below toolbar '+width);
    const menu=page.locator('.hv-global-menu');
    await menu.locator(':scope>summary').tap();
    await menu.getByRole('navigation',{name:'Navegación móvil'}).waitFor();

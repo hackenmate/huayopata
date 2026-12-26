@@ -305,3 +305,19 @@
  .hv-shield-intro .hv-intro-title{font-size:clamp(28px,6.6vh,42px)}
 }
 @media(prefers-reduced-motion:reduce){.hv-shield-intro{display:none!important}}
+
+/* Keep scroll anchors at zero while framing each scene below the actual toolbar. */
+.film-track{--film-nav:var(--hv-mobile-header,72px)}
+.film-track .film-slot{box-sizing:border-box;padding-top:var(--film-nav)}
+.film-track .film-chapter{
+ top:var(--film-nav);height:calc(var(--film-height) - var(--film-nav));
+ min-height:0;padding-block:clamp(34px,7vh,84px) clamp(54px,8vh,96px)
+}
+.film-track .film-chapter .film-credit{top:12px}
+@media(max-height:520px){
+ .film-track .film-chapter{padding-block:22px 36px}
+}
+@media(prefers-reduced-motion:reduce),(max-height:520px){
+ .film-track .film-chapter{top:0;height:auto;min-height:calc(var(--film-height) - var(--film-nav))}
+ .film-track .film-slot ~ .film-slot{padding-top:0}
+}
