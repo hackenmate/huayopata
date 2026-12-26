@@ -1,27 +1,44 @@
-#root .film-track .film-slot .film-chapter .vista-body:before{content:""!important;position:absolute;inset:auto -10vw calc(-.19 * var(--film-height)) -10vw;height:var(--film-height);z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(3,25,20,.89),transparent 39%),linear-gradient(45deg,rgba(4,30,22,.75),transparent 64%)!important}
-#root .film-chapter .vista-body{position:absolute!important;left:6%;bottom:19%;width:88%;z-index:3}
-#root .film-chapter .vista-body *{text-shadow:none!important}
-#root .film-chapter .vista-location{display:flex;align-items:center;gap:15px;letter-spacing:.21em;font:600 11px Arial;color:white}
-#root .vista-location:before{content:"";width:42px;height:2px;background:#f5cd7f}
-#root .film-chapter .vista-title :is(h1,h2){font:400 clamp(58px,9.3vw,155px)/1.06 Georgia,serif!important;letter-spacing:-.06em!important;max-width:none;margin:10px 0 14px}
-#root .film-chapter .vista-title h2{font-size:clamp(48px,7vw,110px)!important}
-#root .film-chapter .vista-body p{font:400 19px/1.46 Arial;max-width:430px;margin:0 0 22px}
-#root .film-chapter .vista-actions a{background:#ffe2a5!important;color:#0d3329!important;border:0!important;padding:0 24px;gap:24px}
-#root .stops{display:flex;position:absolute;inset:auto 6% 4%;gap:12px;z-index:4;pointer-events:auto}
-#root .stops a{flex:1;border-top:2px solid #ffffff65;color:white;text-decoration:none;font:500 15px/3 Arial}
-#root .stops a:is([aria-current],:hover,:focus-visible){border-color:#ffda91;color:#ffda91}
-.stops b{font:12px monospace;margin-right:10px}
-@media(max-width:760px){
-#root .film-chapter .vista-body{bottom:16%}
-#root .film-chapter .vista-title :is(h1,h2){font-size:15.8vw!important}
-#root .film-chapter[data-chapter=wamanmarka] .vista-title h2{font-size:13vw!important}
-#root .film-chapter .vista-body p{font-size:16px;max-width:325px}
-#root .film-chapter .vista-location{font-size:9px;letter-spacing:.14em}
-#root .stops{gap:6px;bottom:2.5%}
-#root .stops a{font-size:clamp(10px,3vw,14px);flex:auto;line-height:44px;text-align:center}
-.stops b{display:none}
-}
-@media(max-height:550px){#root .film-chapter .vista-body p,#root .film-chapter .vista-location{display:none}#root .film-chapter .vista-title :is(h1,h2){font-size:10vh!important}#root .film-chapter .vista-body{bottom:22%}}
+/* El pie de cada escena ocupa su propio espacio. La película queda libre. */
 #root .film-track .film-slot{scroll-margin-top:0!important}
-@media(max-width:760px){#root .film-track .film-slot .film-chapter .vista-body:before{bottom:calc(-.16 * var(--film-height))}}
-#root .film-surface{touch-action:manipulation}
+#root .film-chapter{--pie:176px;--gutter:5vw}
+#root .film-chapter :is(.valley-motion,.film-surface){height:calc(100% - var(--pie));bottom:auto;touch-action:manipulation}
+#root .film-chapter .vista-body{
+ position:absolute;inset:auto 0 0;width:100%;max-width:none;height:var(--pie);
+ display:grid;grid-template-rows:1fr 49px;z-index:3;background:var(--porcelana);color:var(--bosque);
+ padding:0 var(--gutter);pointer-events:auto;text-align:left
+}
+#root .film-chapter .vista-body *{text-shadow:none!important;box-shadow:none}
+#root .film-chapter .vista-body>div{display:grid;align-content:center;align-items:center;grid-template-columns:auto 1fr auto;column-gap:4vw;row-gap:3px;max-width:none;width:100%}
+#root .film-chapter .vista-location{display:flex;gap:10px;align-items:center;grid-column:1;grid-row:1;color:var(--cobre);font:650 10px/1.3 system-ui;letter-spacing:.14em;text-transform:uppercase;margin:0}
+#root .vista-location:before{content:"";width:26px;height:2px;background:#c3853a}
+#root .film-chapter .vista-title{padding:0;grid-row:2;grid-column:1;margin:0}
+#root .film-chapter .vista-title :is(h1,h2){font:400 clamp(35px,4.2vw,75px)/1.07 Georgia,serif!important;letter-spacing:-.055em!important;color:var(--bosque);-webkit-text-stroke:0;margin:0;max-width:none}
+#root .film-chapter .vista-body p{font:400 clamp(15px,1.2vw,19px)/1.43 system-ui;color:#32493f;max-width:45ch;grid-column:2;grid-row:1/3;margin:0}
+#root .film-chapter .vista-actions{grid-column:3;grid-row:1/3;margin:0;padding:0}
+#root .film-chapter .vista-actions a{background:var(--miel)!important;color:#132f24!important;min-height:44px;border:0;padding:0 18px;gap:12px;white-space:nowrap}
+#root .stops{display:flex;align-items:stretch;justify-content:space-between;border-top:1px solid var(--borde);gap:10px}
+#root .stops a{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;color:#465b50;font:500 14px/1 system-ui;text-decoration:none;border-top:3px solid transparent;margin-top:-1px}
+#root .stops a:is([aria-current],:hover,:focus-visible){border-color:#ab6f28;color:#713711;font-weight:700}
+.stops b{font:12px monospace}
+@media(max-width:900px){
+ #root .film-chapter{--pie:218px}
+ #root .film-chapter .vista-body>div{grid-template-columns:1fr;gap:5px}
+ #root .film-chapter .vista-body>div>*{grid-column:1;grid-row:auto}
+ #root .film-chapter .vista-title :is(h1,h2){font-size:clamp(31px,9.3vw,42px)!important}
+ #root .film-chapter .vista-body p{font-size:14px;line-height:1.35;max-width:none;grid-column:1;grid-row:auto}
+ #root .film-chapter .vista-actions{grid-column:1;grid-row:auto}
+ #root .film-chapter .vista-actions a{padding:0!important;background:none!important;font:700 14px/1.1 system-ui;justify-content:flex-start;min-height:44px;height:44px;color:var(--cobre)!important}
+ #root .film-chapter .vista-location{font-size:9px}
+ #root .stops{gap:4px}
+ #root .stops a{font-size:clamp(11px,3.25vw,14px);flex:1 0 auto}
+ #root .stops b{display:none}
+}
+@media(max-height:620px){
+ #root .film-chapter{--pie:146px}
+ #root .film-chapter .vista-body p,#root .film-chapter .vista-location{display:none}
+ #root .film-chapter .vista-title :is(h1,h2){font-size:30px!important}
+}
+@media(max-height:520px) and (min-width:550px){
+ #root .film-chapter{--pie:106px}
+ #root .film-chapter .vista-body>div{display:flex;justify-content:space-between}
+}

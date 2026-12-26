@@ -45,7 +45,7 @@ export function FestivalCover({data}:{data:CalendarData}){
   <div className="festival-intro">
    <p className="cal-eyebrow">Tradiciones de La Convención</p>
    <h1><span>Huayopata</span><span><em>celebra</em></span></h1>
-   <p>Del culto al agua en Pasto Grande a las danzas de Huamanmarca y las procesiones de Huyro: descubre cuándo y cómo se celebran las tradiciones del distrito.</p>
+   <p>Consulta las fechas antes de viajar. Algunas fiestas cambian de día cada año.</p>
    <a className="cal-button cal-button-light" href="#calendar-content">Ver fechas y celebraciones <ArrowRight size={18}/></a>
   </div>
   {active&&<div className="festival-gallery">

@@ -275,7 +275,6 @@ html body .hv-global-nav.hv-tourism-nav .hv-story-menu>summary{width:44px}
 /* A single, consistent reading area across the five films. */
 .portal.home .film-track .film-chapter{padding-inline:clamp(22px,6vw,108px);justify-content:flex-end;padding-bottom:max(12vh,88px)}
 .portal.home .film-track .film-chapter .vista-body{margin:0;max-width:min(100%,760px);isolation:isolate}
-.portal.home .film-track .vista-body::before{content:"";position:absolute;inset:-25% -12% -28% -30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 52% at 47% 51%,rgba(4,28,22,.58),rgba(4,28,22,.28) 45%,transparent 100%)}
 .portal.home .film-track .vista-location{font:600 12px/1.35 system-ui,sans-serif;letter-spacing:.16em;color:#fff6d9}
 .portal.home .film-track .vista-title{margin:12px 0 0;padding:0 0 14px;overflow:visible}
 .portal.home .film-track .vista-title :is(h1,h2){font:400 clamp(58px,6.6vw,100px)/1.02 Georgia,serif;letter-spacing:-.045em;text-wrap:balance;margin:0;color:white;-webkit-text-stroke:0}
@@ -301,7 +300,6 @@ html body .hv-global-nav.hv-tourism-nav .hv-story-menu>summary{width:44px}
  .portal.home .film-track .vista-actions{margin-top:16px}
  .portal.home .film-track .vista-actions a{font-size:14px;min-height:46px;padding:12px 18px}
  .portal.home .film-track .film-scroll-cue{left:6vw;right:auto;bottom:max(20px,env(safe-area-inset-bottom))}
- .portal.home .film-track .vista-body::before{inset:-22% -35% -22% -32%}
  .portal.discover .valley-sub a{font-size:12px}
 }
 @media(max-height:520px){

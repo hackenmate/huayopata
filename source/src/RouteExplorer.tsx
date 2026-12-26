@@ -21,7 +21,7 @@ export default function RouteExplorer({active=true,hash=location.hash}:{active?:
   return()=>{clearTimeout(timer);document.removeEventListener('visibilitychange',pause)};
  },[playing,step,size,active]);
  return <section className="trail" id="itinerarios" aria-labelledby="journeys-title">
-  <div className="trail-top"><div><h2 id="journeys-title">Elige tu itinerario</h2><p className="tour-section-lead">Selecciona la duración para ver las paradas de cada día.</p></div>
+  <div className="trail-top"><div><h2 id="journeys-title">¿Cuántos días tienes?</h2></div>
    <div className="trail-tabs" role="group" aria-label="Días disponibles">{journeys.map((item,i)=><button key={item.name} aria-pressed={route===i} onClick={()=>{select(0);setRoute(i)}}>{i+1} {i?'días':'día'}</button>)}</div>
   </div>
   <div className="trail-grid">

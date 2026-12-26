@@ -12,11 +12,11 @@ import './recorrido.css';
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ignoreMobileResize:true});
 const cards=[
- ['abra','La Convención  ·  Cusco  ·  Perú','world/huayopata-intro-poster','Huayopata','Del Abra Málaga a los campos de té de Huyro, sigue el curso del río Lucumayo.','','Explorar el distrito'],
- ['coffee','Valle del Lucumayo','coffee','Café de origen','Sigue el camino del café desde la cosecha de las cerezas hasta el secado del grano.','cafe','Ver cómo se cultiva'],
+ ['abra','La Convención  ·  Cusco  ·  Perú','world/huayopata-intro-poster','Huayopata','De las cumbres de Abra Málaga a los campos de té de Huyro.','','Explorar el distrito'],
+ ['coffee','Valle del Lucumayo','coffee','Café de origen','De la cosecha de las cerezas al secado del grano.','cafe','Conocer el café'],
  ['tea','Huayopata · La Convención','tea','El té de Huyro','En Huyro, la misma hoja da origen al té verde y al té negro.','te','Descubrir el proceso'],
- ['wamanmarka','Valle de Amaybamba','wamanmarka','Wamanmarka','Un patio, un ushnu y recintos de piedra cuentan la historia inca del valle.','wamanmarka','Conocer el sitio'],
- ['community','Pasto Grande · Huyro','valley','Un valle que celebra','En Pasto Grande, el Unu Raymi reúne a las comunidades en torno al agua.','comunidades','Explorar las tradiciones']
+ ['wamanmarka','Valle de Amaybamba','wamanmarka','Wamanmarka','Un patio, un ushnu y los recintos de piedra del valle.','wamanmarka','Conocer el sitio'],
+ ['community','Pasto Grande · Huyro','valley','Fiestas del valle','En Pasto Grande, el Unu Raymi celebra el agua.','comunidades','Ver tradiciones']
 ];
 const photo=(name:string)=>sitePath('assets/'+(name.includes('/')?'':'content/')+name+'.webp');
 const preferStill=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||(navigator as Navigator & {connection?:{saveData:boolean}}).connection?.saveData===true;
@@ -118,8 +118,6 @@ export default function ValleyHome({hash}:{hash:string}){
     gsap.fromTo(copyOuter,{opacity:1,y:0},{opacity:0,y:compact?-12:-24,ease:'none',immediateRender:false,
      scrollTrigger:{trigger:next,start:'top 78%',end:'top 54%',scrub:true}
     });
-    const cue=slot.querySelector('.film-scroll-cue');
-    if(cue)gsap.to(cue,{opacity:0,ease:'none',scrollTrigger:{trigger:next,start:'top bottom',end:'top 82%',scrub:true}});
    }
   });
  });
@@ -135,13 +133,13 @@ export default function ValleyHome({hash}:{hash:string}){
   return <div key={id} id={id} className="film-slot" data-slot={id}><section className="vista film-chapter" data-chapter={id} data-in-view={inView} data-paused={paused} aria-labelledby={'chapter-'+id}>
    <div data-landscape={id} className="vista-bg lit" style={{backgroundImage:'url('+poster+')',backgroundPosition:framing}}/>
    {warm&&<Scenery key={id+filmKey} sources={films} saved={paused} setSaved={setPaused} inView={inView} poster={poster} position={framing}/>}
-   <div className="vista-body"><div>
+   <div className="vista-body" inert={!inView}><div>
     <span className="vista-location">{label}</span>
     <div className="vista-title">{id==='abra'?<h1 id="chapter-abra">{title}</h1>:<h2 id={'chapter-'+id}>{title}</h2>}</div>
     <p>{body}</p>
     <div className="vista-actions"><a href={slug?sitePath('descubre/'+slug+'/'):'#descubre'}>{cta}<ArrowRight size={17} aria-hidden="true"/></a></div>
-   </div></div>
-   <nav className="stops" aria-label="Capítulos del recorrido">{cards.map(([key],j)=><a key={key} href={'#'+key} aria-current={i===j?'step':undefined} onClick={e=>{e.preventDefault();const target=document.getElementById(key);if(target)window.scrollTo({top:window.scrollY+target.getBoundingClientRect().top,behavior:preferStill()?'instant':'smooth'})}}><b>0{j+1}</b> {['El valle','Café','Té','Wamanmarka','Fiestas'][j]}</a>)}</nav>
+   </div>
+   <nav className="stops" aria-label="Capítulos del recorrido">{cards.map(([key],j)=><a key={key} href={'#'+key} aria-current={i===j?'step':undefined}><b>0{j+1}</b> {['El valle','Café','Té','Wamanmarka','Fiestas'][j]}</a>)}</nav></div>
   </section></div>
  })}
  </div><IntroShieldCurtain/></>

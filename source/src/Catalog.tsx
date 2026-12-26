@@ -43,8 +43,13 @@ const featured=['3700','6915','12465','12460','39','41'];
 const rank=(key:string)=>featured.includes(key)?featured.indexOf(key):featured.length;
 rows.sort((a,b)=>Number(a.archive)-Number(b.archive)||rank(a.key)-rank(b.key));
 export default function Catalog({initial}:{initial?:string}){
- const [group,change]=useState(initial&&Object.hasOwn(groups,initial)?initial:'todos');
- const [q,search]=useState(''),[page,go]=useState(0);
+ const [previous]=useState(()=>{
+   if(initial!=='volver' && !history.state?.hvCatalog)return null;
+   if(initial!=='volver')return history.state.hvCatalog as {group:string;q:string;page:number};
+   try{return JSON.parse(sessionStorage.getItem('hv-catalogo')||'null') as {group:string;q:string;page:number}|null}catch{return null}
+ });
+ const [group,change]=useState(previous?.group||(initial&&Object.hasOwn(groups,initial)?initial:'todos'));
+ const [q,search]=useState(previous?.q||''),[page,go]=useState(previous?.page||0);
  const [selected,pick]=useState(rows[0]);
  const dialog=useRef<HTMLDialogElement>(null);
  const section=useRef<HTMLElement>(null);
@@ -76,11 +81,11 @@ export default function Catalog({initial}:{initial?:string}){
  const detail=imageFor(selected);
  const r=selected,k=r.key,path=paths[k],product=r.group==='produccion',provider=['43','44'].includes(k);
  return <section ref={section} className="atlas">
- <div className="atlas-head"><div><span className="atlas-kicker">Explora Huayopata</span><h1>Qué ver y hacer</h1><p className="tour-section-lead">Busca un lugar, un producto o una experiencia del valle.</p></div><div className="atlas-search"><Search size={19} aria-hidden="true"/><input type="search" name="buscar" autoComplete="off" placeholder="Busca un lugar o producto…" aria-label="Buscar en esta sección" value={q} onChange={e=>{search(e.target.value);go(0)}}/>{q&&<button type="button" className="atlas-clear" aria-label="Limpiar búsqueda" onClick={()=>{search("");go(0)}}><X size={18} aria-hidden="true"/></button>}</div></div>
+ <div className="atlas-head"><div><span className="atlas-kicker">Explora Huayopata</span><h1>Qué ver y hacer</h1><p className="tour-section-lead">Filtra por categoría o busca por nombre.</p></div><div className="atlas-search"><Search size={19} aria-hidden="true"/><input type="search" name="buscar" autoComplete="off" placeholder="Busca un lugar o producto…" aria-label="Buscar en esta sección" value={q} onChange={e=>{search(e.target.value);go(0)}}/>{q&&<button type="button" className="atlas-clear" aria-label="Limpiar búsqueda" onClick={()=>{search("");go(0)}}><X size={18} aria-hidden="true"/></button>}</div></div>
  <label className="atlas-mobile-filter"><span>Categoría</span><select aria-label="Categoría del catálogo" value={group} onChange={e=>switchGroup(e.target.value)}>{Object.entries(groups).map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>
  <nav aria-label="Categorías del catálogo">{Object.entries(groups).map(([id,name])=><button key={id} aria-pressed={group===id} onClick={()=>switchGroup(id)}>{name}</button>)}</nav>
  <div className="atlas-tools"><span aria-live="polite">{results.length} {results.length===1?'ficha':'fichas'}{group==='archivo'?' · Referencias de 2015–2019 sin acceso confirmado':''}</span></div>
- <div className="atlas-grid" data-archive={group==='archivo'}>{results.slice(page*6,page*6+6).map(x=>{const Icon=icons[x.group]||Leaf;const img=imageFor(x);return <button className={'atlas-item '+x.group} aria-haspopup="dialog" key={x.id} onClick={()=>{pick(x);dialog.current?.showModal();setOpened(true)}}>
+ <div className="atlas-grid" data-archive={group==='archivo'}>{results.slice(page*6,page*6+6).map(x=>{const Icon=icons[x.group]||Leaf;const img=imageFor(x);return <button className={'atlas-item '+x.group} aria-haspopup="dialog" key={x.id} onClick={()=>{try{const hvCatalog={group,q,page};history.replaceState({...history.state,hvCatalog},'');sessionStorage.setItem('hv-catalogo',JSON.stringify(hvCatalog))}catch{}pick(x);dialog.current?.showModal();setOpened(true)}}>
  <span className="atlas-card-media">{img?<img src={photoSrc(img.file)} alt="" width="960" height="600" loading="lazy" decoding="async"/>:<Icon size={44} strokeWidth={1.4} aria-hidden="true"/>}{img?.context&&<span className="atlas-context">{img.context}</span>}<span className="atlas-arrow" aria-hidden="true"><ArrowUpRight size={20}/></span></span><span className="atlas-card-copy">{group==='todos'&&<small>{x.group==='produccion'?'Producción local':groups[x.group]}</small>}<strong>{x.nombre.split(' (validar')[0]}</strong>{img&&<span className="atlas-place"><MapPin size={14} aria-hidden="true"/>{img.place}</span>}</span></button>})}</div>
  {!results.length&&<p>Sin coincidencias en esta sección. <button onClick={()=>switchGroup(group)}>Ver todas las fichas</button></p>}
  {pages>1&&<div className="atlas-pages"><button disabled={!page} aria-label="Página anterior" onClick={()=>turn(page-1)}><ChevronLeft/></button>{page+1} de {pages}<button disabled={page+1>=pages} aria-label="Página siguiente" onClick={()=>turn(page+1)}><ChevronRight/></button></div>}
@@ -100,7 +105,7 @@ export default function Catalog({initial}:{initial?:string}){
  {!r.archive&&['45','46'].includes(k)&&<a href="https://omeka.uci.ac.cr/biblioteca/files/original/a2d49079319afc91851b4258a752e5ae.pdf" target="_blank" rel="noreferrer">Estudio del valle · UCI</a>}
  {product&&<a href={sitePath('?tema='+path+'#mapa')}>Consultar contactos de {path==='te'?'té':path==='cafe'?'café':path}</a>}
  {!r.archive&&k==='40'&&<a href={photos['40'].href} target="_blank" rel="noreferrer">Conocer La Chakra de Julia</a>}
- {path&&path!=='cacao'&&<a href={sitePath((r.group==='eventos'?'calendario/':'descubre/')+path+'/')}>{r.group==='eventos'?'Ver fechas de la celebración':r.group==='produccion'?'Conocer el producto':'Conocer el lugar'}</a>}
+ {path&&path!=='cacao'&&<a href={sitePath((r.group==='eventos'?'calendario/':'descubre/')+path+'/?desde=catalogo')}>{r.group==='eventos'?'Ver fechas de la celebración':r.group==='produccion'?'Conocer el producto':'Conocer el lugar'}</a>}
  {provider&&<a href={r.fuente} target="_blank" rel="noreferrer">Consultar al establecimiento</a>}
 
  {!provider&&r.fuente!==detail?.href&&<a href={r.fuente} target="_blank" rel="noreferrer">{r.archive?'Ver documento histórico':'Consultar fuente'}</a>}

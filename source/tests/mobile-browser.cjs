@@ -40,6 +40,11 @@ const blankTile=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0l
    await intro.waitFor({state:'detached'});
    await page.getByRole('heading',{name:'Huayopata',exact:true,level:1}).waitFor();
    await noOverflow(page,'first film '+width);
+   assert.ok(await page.locator('.film-chapter').evaluateAll(list=>list.every(chapter=>{
+    const panel=chapter.querySelector('.vista-body');
+    const title=panel.querySelector('h1,h2');
+    return getComputedStyle(panel,'::before').content==='none'&&getComputedStyle(title).textShadow==='none';
+   })),'no film shade or title shadows');
    assert.equal(await page.locator('.film-chapter').count(),5);
    assert.ok(await page.evaluate(()=>{
     const bar=document.querySelector('header.hv-tourism-nav').getBoundingClientRect();
@@ -54,7 +59,7 @@ const blankTile=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0l
    assert.ok(menuBounds.x>=0&&menuBounds.x+menuBounds.width<=width+1&&menuBounds.y+menuBounds.height<=height+1,'menu bounds '+width);
    await menu.locator('.hv-mobile-group>summary').tap();
    await menu.getByRole('link',{name:'Té de Huyro',exact:true}).tap();
-   await page.waitForURL('**/descubre/te');
+   await page.waitForURL('**/descubre/te/');
    await page.locator('.hv-story-hero h1').waitFor();
    await noOverflow(page,'story '+width);
    assert.equal(await page.locator('.hv-global-menu[open]').count(),0);

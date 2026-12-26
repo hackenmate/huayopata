@@ -14,18 +14,11 @@
 #root .atlas-item{border-color:var(--borde);background-color:var(--porcelana)}
 #root :is(.atlas-search,.vd-search,.vd .vd-search){background:var(--porcelana);border-color:#bfb29d}
 #root .film-chapter .vista-actions a{background:var(--miel)!important;color:#132f24!important;box-shadow:none}
-#root .film-track .film-slot .film-chapter .vista-body:before{
- background:linear-gradient(0deg,#0e1b13ed,transparent 29%),radial-gradient(ellipse 67% 56% at 15% 66%,#101c16dc 0%,#101a15a6 37%,transparent 85%)!important
-}
 #root .film-track .film-chapter .film-credit{font:500 11px/1.35 system-ui;color:#fff;background:#12221cd9;border-radius:4px;padding:3px 7px;text-shadow:none}
-#root .film-chapter .vista-title :is(h1,h2){text-shadow:0 2px 10px #100e092e!important}
-#root .film-chapter .vista-body p{color:#fff}
 #root .hv-story-page .hv-story-hero:before{background:linear-gradient(90deg,#102119f0,#102119bc 45%,transparent 92%)}
 #root .hv-story-page .hv-story-hero{color:var(--porcelana)}
 @media(max-width:760px){
- #root .film-track .film-slot .film-chapter .vista-body:before{background:linear-gradient(0deg,#0f1b14f7 0%,#111d16c9 22%,#111d16b8 39%,transparent 62%)!important}
  #root .hv-story-page .hv-story-hero:before{background:linear-gradient(0deg,#0f2119f2 0%,#102117cf 33%,#102117ae 48%,transparent 78%)}
- #root .stops a{font-size:clamp(11px,3.25vw,14px)}
 }
 @media(hover:hover){
  #root .film-chapter .vista-actions a:hover{background:#ffdfa1!important}
@@ -63,4 +56,11 @@
  #root .hv-story-card .hv-topic-label{padding-right:24px;overflow-wrap:anywhere}
  #root .hv-story-card .hv-topic-label strong{white-space:normal}
  #root .hv-story-card>svg{width:16px;height:16px}
+}
+#root .hv-story-toc .hv-return-button{background:none;color:var(--bosque);box-shadow:none;border:0;width:auto;flex-basis:auto;justify-content:flex-start}
+@media(max-width:760px){
+ #root .hv-story-page .hv-story-toc{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0;padding:6px 5%;border-bottom:1px solid var(--borde)}
+ #root .hv-story-toc .hv-return-button,#root .hv-story-toc summary{font-size:13px;padding:0;min-height:44px;display:flex;align-items:center;gap:6px}
+ #root .hv-story-toc details{width:auto}
+ #root .hv-story-toc details[open]{width:100%}
 }
