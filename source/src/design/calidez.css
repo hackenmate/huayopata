@@ -182,3 +182,37 @@
 @media(max-width:900px){
  #root .hv-story-page .hv-story-hero::before{inset:0 0 auto;height:40svh;background-position:center 55%}
 }
+/* Cuaderno del valle · ilustraciones exclusivas de las tres portadas */
+#root .atlas .atlas-head>div:first-child::before{content:"";display:block;width:clamp(118px,14vw,180px);aspect-ratio:3;margin:0 0 10px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%2060%22%20fill%3D%22none%22%20stroke%3D%22%23225442%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%221.8%22%3E%3Ccircle%20cx%3D%22111%22%20cy%3D%2225%22%20r%3D%2217%22%20fill%3D%22%23efb648%22%20stroke%3D%22none%22/%3E%3Cpath%20fill%3D%22%23bdd6bf%22%20stroke%3D%22none%22%20d%3D%22M5%2051Q30%2013%2086%2042Q118%2018%20172%2051Z%22/%3E%3Cpath%20d%3D%22M3%2050L33%2036%2044%2039%2073%208%2090%2027%2095%2023%20120%2044%20140%2033%20174%2049M56%2026L66%2024%2071%2029%2077%2020%2085%2022M17%2053Q54%2030%20104%2052M74%2054Q118%2036%20158%2053M135%2012q5-2%209%203%202-7%208-8%22/%3E%3Cpath%20fill%3D%22%23629365%22%20d%3D%22M32%2051Q12%2051%209%2030Q31%2032%2032%2051Q29%2025%2047%2020Q49%2044%2032%2051Z%22/%3E%3C/svg%3E") left center/contain no-repeat}
+#root .cal-site .festival-intro::before{content:"";display:block;width:clamp(118px,14vw,180px);aspect-ratio:3;margin:0 0 10px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%2060%22%20fill%3D%22none%22%20stroke%3D%22%23225442%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%221.8%22%3E%3Cpath%20d%3D%22M2%207Q85%2053%20178%206%22%20stroke%3D%22%23ffe7a4%22/%3E%3Cpath%20fill%3D%22%23ffc75a%22%20stroke%3D%22none%22%20d%3D%22M12%2012L33%2021%2015%2036ZM70%2029L92%2030%2081%2053ZM131%2023L153%2017%20149%2040Z%22/%3E%3Cpath%20fill%3D%22%23f59381%22%20stroke%3D%22none%22%20d%3D%22M40%2023L62%2028%2046%2047ZM101%2029L123%2025%20118%2048Z%22/%3E%3Cpath%20stroke%3D%22%23ffdc84%22%20d%3D%22M78%204v12m-6-6h12M157%2044v9m-4-5h8M14%2047l5%206m88-41%205-6%22/%3E%3C/svg%3E") left center/contain no-repeat}
+#root .hv-trip-page .hv-trip-heading h1::before{content:"";display:block;width:clamp(118px,14vw,180px);aspect-ratio:3;margin:0 0 10px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%2060%22%20fill%3D%22none%22%20stroke%3D%22%23225442%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%221.8%22%3E%3Ccircle%20cx%3D%22135%22%20cy%3D%2222%22%20r%3D%2216%22%20fill%3D%22%23f7bf52%22%20stroke%3D%22none%22/%3E%3Cpath%20fill%3D%22%23cfdebe%22%20stroke%3D%22none%22%20d%3D%22M4%2042L42%2011%2071%2035%2085%2025%20110%2042Z%22/%3E%3Cpath%20d%3D%22M2%2043L42%2011%2070%2034%2085%2025%20107%2042M31%2020L40%2023%2046%2018%2056%2022M92%2042Q127%2020%20175%2042%22/%3E%3Cpath%20d%3D%22M23%2050C62%2065%2098%2037%2065%2040S107%2065%20149%2044%22%20stroke%3D%22%23994523%22%20stroke-dasharray%3D%224%204%22/%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%2249%22%20r%3D%224%22%20fill%3D%22%23e8ad3b%22/%3E%3Cpath%20fill%3D%22%23ad482f%22%20stroke%3D%22none%22%20fill-rule%3D%22evenodd%22%20d%3D%22M152%2044Q140%2031%20140%2024a12%2012%200%201%201%2024%200Q164%2031%20152%2044M147%2024a5%205%200%201%200%2010%200a5%205%200%201%200-10%200%22/%3E%3C/svg%3E") left center/contain no-repeat}
+#root .atlas .atlas-item{--tinta:#285c74}
+#root .atlas .naturaleza{--tinta:#236045}
+#root .atlas .produccion{--tinta:#883d27}
+#root .atlas .patrimonio{--tinta:#8a5116}
+#root .atlas :is(.eventos,.comunidades){--tinta:#892648}
+#root .atlas .atlas-item .atlas-card-copy :is(small,strong){color:var(--tinta)}
+#root .atlas .atlas-item .atlas-card-media{border-bottom:3px solid var(--tinta);overflow:hidden}
+#root .cal-site .festival-gallery button[aria-pressed=true]{box-shadow:inset 0 -4px #db8536;font-weight:750}
+#root .cal-site .cal-card-image{border-bottom:3px solid #df9c37;overflow:hidden}
+#root .cal-site .cal-card-copy h3{color:#75243e}
+#root .hv-trip-page .trail-tabs button[aria-pressed=true]{box-shadow:inset 0 -4px #efb648}
+#root .hv-trip-page .trail-plan button[aria-current]{box-shadow:inset 4px 0 #ac4e29}
+#root .hv-trip-page .trail-plan button[aria-current] .trail-step-number{background:#984124;color:white}
+#root .hv-trip-page .hv-planning-panel[open]{border-top:3px solid #aa4e28}
+@media(max-width:600px){
+ #root .atlas .atlas-grid .atlas-item:nth-child(n):has(img){display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:0;border:0}
+ #root .atlas .atlas-grid .atlas-item:nth-child(n):has(img) .atlas-card-media{width:100%;height:clamp(170px,53vw,290px)}
+ #root .atlas .atlas-grid .atlas-item:nth-child(n):has(img) .atlas-card-copy{padding:0 0 6px}
+ #root .atlas .atlas-grid .atlas-item:nth-child(n):has(img) .atlas-arrow{display:grid;place-items:center}
+}
+@keyframes valle-tinta{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes valle-paso{from{translate:0 6px;opacity:.65}to{translate:0;opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ #root :is(.atlas .atlas-head>div:first-child,.cal-site .festival-intro,.hv-trip-page .hv-trip-heading h1)::before{animation:valle-tinta .85s ease-out}
+ #root .hv-trip-page :is(.hv-planning-panel[open] .hv-planning-body,.trail-plan button[aria-current]),#root .cal-site .festival-caption{animation:valle-paso .4s ease-out}
+ @media(hover:hover){
+  #root :is(.atlas .atlas-card-media,.cal-site .cal-card-image) img{transition:scale .65s ease-out}
+  #root :is(.atlas .atlas-item,.cal-site .cal-card):hover img{scale:1.04}
+ }
+}
