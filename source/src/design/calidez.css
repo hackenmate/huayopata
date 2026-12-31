@@ -64,3 +64,121 @@
  #root .hv-story-toc details{width:auto}
  #root .hv-story-toc details[open]{width:100%}
 }
+
+/* Lucumayo: the interior pages share type, but each has its own composition. */
+#root :is(.portal:not(.home),.hv-story-page,.cal-site){
+ --papel:#fffdf6;--porcelana:#fffef9;--bosque:#123e34;--cobre:#9e4025;--borde:#d9d7c7;--miel:#ffc666;
+}
+#root :is(.atlas-head,.hv-trip-heading,.valley-map-head,.hv-territory-copy) h1{
+ font-size:clamp(44px,5.35vw,88px);letter-spacing:-.05em;line-height:1.02
+}
+#root :is(.atlas-kicker,.hv-territory-copy>span:first-child,.cal-eyebrow){letter-spacing:.14em;font-size:11px}
+#root :is(.hv-story-card,.atlas-item,.hv-gallery-feature,.trail-scene,.festival-scene){box-shadow:none;border-radius:2px}
+#root .hv-discovery .hv-territory-spread{align-items:stretch;gap:0;grid-template-columns:44% 56%;background:#12493e}
+#root .hv-discovery .hv-territory-copy{padding:clamp(26px,4vw,72px);align-self:center;max-width:none;background:none}
+#root .hv-territory-copy :is(h1,p,summary,a),#root .hv-territory-copy details{color:#fff9e9}
+#root .hv-territory-copy h1{max-width:13ch;margin:18px 0 22px}
+#root .hv-territory-copy>span:first-child{color:#ffd78e}
+#root .hv-discovery .hv-territory-copy a.hv-destination-cta{background:#ffca74!important;color:#15392e!important}
+#root .hv-territory-copy details[open]{background:#fff9ed;color:#18382f;padding:12px}
+#root .hv-territory-copy details[open] :is(summary,a,p,strong){color:#18382f}
+#root .hv-discovery .hv-gallery-feature{margin:0;min-height:480px;height:100%;border-radius:0}
+#root .hv-discovery .hv-gallery-feature img{object-fit:cover;object-position:center 52%}
+#root .hv-discovery .hv-story-index nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px 20px}
+#root .hv-discovery .hv-story-card{grid-column:span 2;border:0;background:transparent}
+#root .hv-discovery .hv-story-card:nth-child(-n+2){grid-column:span 3}
+#root .hv-discovery .hv-story-card-photo{border-radius:2px}
+#root .hv-discovery .hv-story-card .hv-topic-label{padding-left:0}
+#root .hv-discovery .hv-story-card .hv-topic-label strong{font:400 clamp(24px,2.4vw,40px)/1.1 Georgia,serif;letter-spacing:-.035em}
+
+/* Photo index */
+#root .atlas .atlas-head{border-bottom:0;align-items:end}
+#root .atlas-head h1{margin-block:10px 0}
+#root .atlas-head .tour-section-lead{display:none}
+#root .atlas .atlas-search{border-radius:5px;border-color:#829b87;background:white}
+#root .atlas .atlas-grid{gap:32px 20px;grid-template-columns:repeat(12,minmax(0,1fr))}
+#root .atlas .atlas-item{grid-column:span 4;border:none;box-shadow:none;background:none;align-self:start}
+#root .atlas .atlas-item:nth-child(6n+1),#root .atlas .atlas-item:nth-child(6n+6){grid-column:span 5}
+#root .atlas .atlas-item:nth-child(6n+3),#root .atlas .atlas-item:nth-child(6n+4){grid-column:span 3}
+#root .atlas .atlas-card-media{height:clamp(210px,21vw,390px);aspect-ratio:auto;width:100%;border-radius:3px}
+#root .atlas .atlas-card-copy{padding:15px 0 0;gap:7px}
+#root .atlas .atlas-card-copy strong{font:400 clamp(23px,2.12vw,37px)/1.09 Georgia,serif;letter-spacing:-.035em;text-align:left;text-wrap:pretty}
+#root .atlas .atlas-card-copy small{color:#974226;font:700 11px/1.4 system-ui;text-transform:uppercase;letter-spacing:.11em}
+#root .atlas .atlas-place{font-size:14px}
+#root .atlas .atlas-arrow{background:#fffdf6;color:#103d32}
+
+/* Stories: retain each chapter's original image, with a solid reading column. */
+#root .hv-story-page{--story:#16473d;--accent:#ffcd76}
+#root .hv-topic-cafe{--story:#55261e;--accent:#ffbf87}
+#root .hv-topic-te{--story:#284726;--accent:#d9ef8c}
+#root .hv-topic-wamanmarka{--story:#813b27;--accent:#ffdb9a}
+#root .hv-topic-comunidades{--story:#772640;--accent:#ffd383}
+#root .hv-topic-abra-malaga{--story:#173f52;--accent:#abe1ed}
+#root .hv-story-page .hv-story-hero{display:flex;align-items:stretch;justify-content:start;padding:0;background-position:right center;background-size:auto 100%;background-repeat:no-repeat;background-color:var(--story);min-height:clamp(550px,74svh,850px)}
+#root .hv-story-page .hv-story-hero:before{background:none}
+#root .hv-story-page .hv-story-hero>div{margin:0;width:44%;max-width:none;padding:5vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:var(--story);border:none}
+#root .hv-story-page .hv-story-hero h1{font-size:clamp(42px,4.85vw,86px);line-height:1.02;color:#fffdf4;letter-spacing:-.045em;margin:20px 0}
+#root .hv-story-page .hv-story-hero>div>span{color:var(--accent)}
+#root .hv-story-page .hv-story-hero>div>a{background:var(--accent);color:#202d23}
+#root .hv-story-page .hv-story-hero p{font-size:clamp(17px,1.4vw,23px);color:white}
+#root .hv-story-intro p:first-letter{float:left;font:400 3.25em/.85 Georgia,serif;margin:.06em .1em 0 0;color:var(--story)}
+
+/* A festival poster and a route notebook */
+#root .cal-site .festival-cover{background:#77233d!important;color:#fff9ee;gap:4vw}
+#root .festival-intro h1{font-size:clamp(60px,7.4vw,130px);color:#fff9ee}
+#root .festival-intro h1 em,#root .festival-intro .cal-eyebrow{color:#ffd16b}
+#root .festival-intro .cal-button{background:#ffd16b;color:#43202a}
+#root .festival-gallery button[aria-pressed=true]{background:#ffd16b;color:#43202a;border-color:#ffd16b}
+#root .festival-gallery button{border-radius:3px}
+#root .hv-trip-page .trail-grid{border:0;border-radius:3px;box-shadow:none}
+#root .hv-trip-page .trail-plan{background:#e4efdf;color:#103f32;border:0;border-radius:0}
+#root .hv-trip-page .trail-plan h3{font:400 clamp(30px,3vw,49px)/1.07 Georgia,serif;letter-spacing:-.04em}
+#root .hv-trip-page .trail-plan button[aria-current]{background:#fffef7}
+#root .hv-trip-page .trail-scene>img{object-position:50% 65%}
+#root .hv-trip-page .trail-scene:after{background:linear-gradient(transparent 35%,#092a23de 100%)}
+#root .hv-trip-page .trail-tabs button[aria-pressed=true]{background:#114c3c;color:white}
+#root .vd .valley-map-head{border-bottom:0;padding-block:16px}
+#root .vd .valley-map-head h1{font-size:clamp(36px,4vw,67px)}
+#root .vd .trip-choices button{border-radius:4px}
+#root .vd .trip-choices button:nth-child(2){background:#235768}
+#root .vd .trip-choices button:nth-child(3){background:#88422b}
+#root .vd .vd-map-layout{box-shadow:none;border-radius:5px}
+@media(max-width:900px){
+ #root .hv-discovery .hv-territory-spread{grid-template-columns:1fr}
+ #root .hv-discovery .hv-territory-spread .hv-gallery-feature{order:-1;min-height:0;height:clamp(245px,36svh,410px)}
+ #root .hv-discovery .hv-territory-copy h1{max-width:20ch}
+ #root .hv-discovery .hv-story-index nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #root .hv-discovery .hv-story-index nav .hv-story-card:nth-child(n){grid-column:span 1}
+ #root .atlas .atlas-grid .atlas-item:nth-child(n){grid-column:span 6}
+ #root .hv-story-page .hv-story-hero{display:block;min-height:0;padding-top:40svh;background-size:cover;background-position:center top;background-origin:border-box;isolation:isolate}
+ #root .hv-story-page .hv-story-hero>div{width:100%;padding:28px 6vw 34px}
+ #root .hv-story-page .hv-story-hero h1{margin:12px 0;font-size:clamp(36px,8vw,58px)}
+ #root .hv-story-page .hv-story-hero p{font-size:17px}
+}
+@media(max-width:700px){
+ #root :is(.atlas-head,.hv-trip-heading,.hv-territory-copy) h1{font-size:clamp(35px,9vw,55px)}
+ #root .atlas .atlas-head{align-items:stretch}
+ #root .atlas .atlas-grid{gap:22px}
+ #root .atlas .atlas-grid .atlas-item:nth-child(n){grid-column:1/-1}
+ #root .atlas .atlas-grid .atlas-item:not(:first-child):has(img){display:grid;grid-template-columns:35% minmax(0,1fr);align-items:center;gap:14px;border-top:1px solid var(--borde);padding-top:18px}
+ #root .atlas .atlas-item:not(:first-child) .atlas-card-media{height:132px}
+ #root .atlas .atlas-item:not(:first-child) .atlas-card-copy{padding:0}
+ #root .atlas .atlas-item:not(:first-child) .atlas-card-copy strong{font-size:21px;overflow-wrap:anywhere}
+ #root .atlas-item:not(:first-child) .atlas-arrow{display:none}
+ #root .hv-discovery .hv-story-index nav{grid-template-columns:1fr}
+ #root .hv-discovery .hv-territory-copy{padding:24px 20px}
+ #root .hv-discovery .hv-territory-copy>p{font-size:16px}
+ #root .hv-discovery .hv-gallery-feature figcaption small{font-size:11px}
+ #root .cal-site .festival-intro h1{font-size:clamp(44px,12vw,74px)}
+ #root .cal-site .festival-intro h1{display:flex;flex-wrap:wrap;column-gap:.2em}
+ #root .cal-site .festival-intro h1 em{margin-left:0}
+ #root .vd .valley-map-head{padding-block:6px}
+}
+#root .hv-story-page .hv-story-hero{position:relative;background-size:0 0;isolation:isolate}
+#root .hv-story-page .hv-story-hero::before{content:"";position:absolute;inset:0 0 0 44%;z-index:0;background-image:inherit;background-position:center;background-size:cover;pointer-events:none;opacity:1}
+#root .hv-trip-page .trail-plan{align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+#root .hv-trip-page .trail-scene:after{background:linear-gradient(transparent 23%,#092a23a8 62%,#092a23eb)}
+#root .hv-trip-page .trail-scene img{object-position:center 74%}
+@media(max-width:900px){
+ #root .hv-story-page .hv-story-hero::before{inset:0 0 auto;height:40svh;background-position:center 55%}
+}
