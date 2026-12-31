@@ -99,7 +99,7 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
  const [mapReady,setMapReady]=useState(false),[tilesReady,setTilesReady]=useState(false),[mapError,setMapError]=useState(""),[loadMap,setLoadMap]=useState(false),[mapAttempt,setMapAttempt]=useState(0),[fit,setFit]=useState(0);
  const mount=useRef<HTMLDivElement>(null),map=useRef<LeafletMap|null>(null),layer=useRef<MarkerClusterGroup|null>(null),markers=useRef<Record<string,Marker>>({}),lib=useRef<typeof import("leaflet")|null>(null);
  const detailRef=useRef<HTMLDivElement>(null),selectionTrigger=useRef<HTMLButtonElement|null>(null);
- const selectFromMap=(p:ServicePlace)=>{setSelected(p);setMobileView("mapa")};
+ const selectFromMap=(p:ServicePlace)=>{leaveTour();setSelected(p);setMobileView("mapa")};
  const selectedRef=useRef(selectFromMap); selectedRef.current=selectFromMap;
  useEffect(()=>{if(selected&&window.innerWidth<=760)requestAnimationFrame(()=>detailRef.current?.focus({preventScroll:true}))},[selected]);
  const places=useMemo(()=>[...attractions.map(p=>{
@@ -181,24 +181,41 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
  useEffect(()=>{if(mobileView!=="mapa")setMoveMap(false)},[mobileView]);
  useEffect(()=>{const L=lib.current,m=map.current,g=layer.current;if(!mapReady||!L||!m||!g)return;g.clearLayers();markers.current={};
  mapped.forEach((p,index)=>{const number=String(index+1).padStart(2,"0");const marker=L.marker([p.lat!,p.lng!],{title:`Punto ${number}: ${p.name}`,icon:L.divIcon({className:"vd-pin-wrap",html:createPin(p,number),iconSize:[44,48],iconAnchor:[22,45]})}).addTo(g);const popup=document.createElement("div");const title=document.createElement("strong");title.textContent=p.name;const sub=document.createElement("p");sub.textContent=p.kind+" · "+p.area;const a=document.createElement("a");a.href=routeLink(p);a.target="_blank";a.rel="noreferrer";a.textContent="Cómo llegar ↗";const detail=document.createElement("p");detail.textContent=visitTip(p);popup.append(title,sub,detail,a);marker.bindPopup(popup);marker.on("click",()=>selectedRef.current(p));markers.current[p.id]=marker});
- if(mapped.length)m.fitBounds(L.latLngBounds(mapped.map(p=>[p.lat!,p.lng!])),{padding:[35,35],maxZoom:15,animate:false});
- },[mapReady,mapped,fit]);
- useEffect(()=>{
-  const marker=current?markers.current[current.id]:undefined,m=map.current;
-  let cancelled=false;
-  Object.entries(markers.current).forEach(([id,item])=>item.getElement()?.classList.toggle("is-active",id===current?.id));
-  m?.stop();
-  m?.closePopup();
-  if(marker&&m){
-   const open=()=>{if(!cancelled&&current&&markers.current[current.id]===marker){const popup=marker.getPopup();if(popup)popup.setLatLng(marker.getLatLng()).openOn(m);marker.getElement()?.classList.add("is-active")}};
-   const reveal=()=>{if(!cancelled)open()};
-   m.invalidateSize({pan:false});
-   m.setView(marker.getLatLng(),Math.max(m.getZoom(),17),{animate:false});
-   requestAnimationFrame(reveal);
-  }
-  return()=>{cancelled=true};
- },[current,mapReady,mapped,mobileView]);
+
+ },[mapReady,mapped]);
  const overview=!trip&&!query.trim()&&!topicContext&&!savedOnly&&category==='todos'&&!current;
+ const exactName=terms(query).join(' ');
+ const named=exactName?visible.find(p=>p.name.split('·').some(part=>terms(part).join(' ')===exactName)):undefined;
+ const target=current??named??(visible.length===1?visible[0]:undefined);
+ const noPoint=!!target&&(target.lat==null||target.lng==null);
+ useEffect(()=>{
+  const m=map.current,L=lib.current,container=mount.current;
+  if(!mapReady||!m||!L||!container)return;
+  m.stop();m.closePopup();
+  Object.entries(markers.current).forEach(([id,item])=>item.getElement()?.classList.toggle('is-active',id===current?.id));
+  if((overview&&zone!=='servicios')||(stage&&!current))return;
+  // A mobile list hides Leaflet. Fit only after layout has a measurable viewport.
+  const focus=()=>{
+   if(!container.clientWidth||!container.clientHeight||map.current!==m)return;
+   m.stop();m.invalidateSize({pan:false});
+   const marker=target?markers.current[target.id]:undefined;
+   if(marker){
+    m.setView(marker.getLatLng(),current?17:16,{animate:false});
+    if(current||named){
+     const popup=marker.getPopup();
+     if(popup)popup.setLatLng(marker.getLatLng()).openOn(m);
+     marker.getElement()?.classList.add('is-active');
+    }
+   }else if(noPoint||!mapped.length){
+    m.fitBounds(districtRing,{padding:[20,20],animate:false});
+   }else{
+    m.fitBounds(L.latLngBounds(mapped.map(p=>[p.lat!,p.lng!])),{padding:[35,35],maxZoom:15,animate:false});
+   }
+  };
+  const frame=requestAnimationFrame(focus);
+  const resize=new ResizeObserver(focus);resize.observe(container);
+  return()=>{cancelAnimationFrame(frame);resize.disconnect()};
+ },[current,target,noPoint,overview,zone,stage,mapReady,mapped,mobileView,fit,expanded]);
  useEffect(()=>{
   const m=map.current,L=lib.current;
   if(!mapReady||!m||!L||!overview||zone==='servicios')return;
@@ -235,7 +252,7 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
   m.stop();m.invalidateSize({pan:false});
   const point=mapped.find(p=>p.id===stage.pin);
   if(!point){
-   if(mapped.length)m.fitBounds(L.latLngBounds(mapped.map(p=>[p.lat!,p.lng!])),{padding:[38,38],maxZoom:14,animate:false});
+   m.fitBounds(districtRing,{padding:[20,20],animate:false});
    return;
   }
   const coords=L.latLng(point.lat!,point.lng!);
@@ -273,7 +290,7 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
   clearTopic();setCategory("todos");setQuery("");setSavedOnly(enabled);setSelected(null);setMobileView(enabled?"guardados":"lugares");
  }
  function choose(id:string){clearTopic();setMobileView("lugares");setCategory(id);setQuery("");setSavedOnly(false);setSelected(null);document.getElementById("resultados-servicios")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}
- function selectPlace(p:ServicePlace,trigger:HTMLButtonElement){selectionTrigger.current=trigger;setMobileView(v=>v==="guardados"?v:"lugares");setSelected(p);if(window.innerWidth<=760)requestAnimationFrame(()=>document.querySelector(".vd-detail")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"}))}
+ function selectPlace(p:ServicePlace,trigger:HTMLButtonElement){leaveTour();selectionTrigger.current=trigger;setMobileView(v=>v==="guardados"?v:"lugares");setSelected(p);if(window.innerWidth<=760)requestAnimationFrame(()=>document.querySelector(".vd-detail")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth",block:"start"}))}
  function toggle(p:ServicePlace){setSaved(s=>s.includes(p.id)?s.filter(id=>id!==p.id):[...s,p.id]);setNotice(saved.includes(p.id)?"Lugar retirado de tus guardados.":"Lugar guardado en este navegador.")}
  function download(){const list=places.filter(p=>saved.includes(p.id));const t=["MIS LUGARES · HUAYOPATA VIVA","Confirma atención y acceso antes de visitar.",...list.map(p=>p.name+"\n"+p.area+"\n"+routeLink(p)+"\n"+(p.phone||"")+"\n"+p.source)].join("\n\n");const url=URL.createObjectURL(new Blob([t],{type:"text/plain;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="Mis-lugares-Huayopata.txt";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);setNotice("Tus lugares están descargados. Los mapas necesitan conexión.")}
  function locate(){leaveTour();if(!navigator.geolocation){setNotice("Tu navegador no ofrece ubicación.");return}setNotice("Buscando tu ubicación…");navigator.geolocation.getCurrentPosition(pos=>{const L=lib.current,m=map.current;if(!L||!m)return;L.circleMarker([pos.coords.latitude,pos.coords.longitude],{radius:8}).addTo(m).bindPopup("Tu ubicación aproximada").openPopup();m.setView([pos.coords.latitude,pos.coords.longitude],14,{animate:false});setNotice("Ubicación mostrada. No se guarda en este sitio.")},()=>setNotice("No se pudo obtener tu ubicación. Puedes explorar el mapa manualmente."),{timeout:10000,maximumAge:60000})}
@@ -319,7 +336,8 @@ export default function ValleyDirectory({active=true}:{active?:boolean}){
  <option value="valle">Cusco → Quillabamba</option><option value="distrito">Distrito completo</option>
  {corridor.map((p,i)=><option key={p.name} value={p.name}>{i===3?'Salida':i+1} · {p.name}{i===1?' (capital)':''}</option>)}<option value="servicios">Todos los puntos</option></select>
  <div aria-live="polite">{corridor.find(p=>p.name===zone)?.description||<span>1 Amaybamba · 2 Huyro · 3 Huayopata</span>}</div>
- <small>Contorno distrital aproximado · <a href="https://github.com/juaneladio/peru-geojson" target="_blank" rel="noreferrer">Cartografía</a></small></div>}<div className="vd-map-tools"><span><MapPin size={15}/> Huayopata · Perú</span><div><button disabled={!mapReady} onClick={()=>{leaveTour();setZone("servicios");setFit(x=>x+1)}}>Ver puntos</button><button disabled={!mapReady} onClick={locate} aria-label="Mostrar mi ubicación"><LocateFixed size={18}/></button><button className="vd-touch-move" disabled={!mapReady} aria-pressed={moveMap} onClick={()=>setMoveMap(v=>!v)}>{moveMap?"Soltar mapa":"Mover mapa"}</button><button onClick={()=>setExpanded(!expanded)} aria-pressed={expanded}>{expanded?"Reducir":"Ampliar"}</button></div></div><div role="group" className="hv-layers" aria-label="Fondo del mapa">{backgrounds.map(({label,icon:Icon},index)=><button type="button" key={label} aria-pressed={index===baseIndex} onClick={()=>{setLayerNotice('');setBaseIndex(index)}}><Icon size={16} aria-hidden="true"/>{label}</button>)}</div>
+ <small>Contorno distrital aproximado · <a href="https://github.com/juaneladio/peru-geojson" target="_blank" rel="noreferrer">Cartografía</a></small></div>}<div className="vd-map-tools"><span><MapPin size={15}/> Huayopata · Perú</span><div><button disabled={!mapReady} onClick={()=>{leaveTour();setSelected(null);setZone("servicios");setFit(x=>x+1)}}>Ver puntos</button><button disabled={!mapReady} onClick={locate} aria-label="Mostrar mi ubicación"><LocateFixed size={18}/></button><button className="vd-touch-move" disabled={!mapReady} aria-pressed={moveMap} onClick={()=>setMoveMap(v=>!v)}>{moveMap?"Soltar mapa":"Mover mapa"}</button><button onClick={()=>setExpanded(!expanded)} aria-pressed={expanded}>{expanded?"Reducir":"Ampliar"}</button></div></div><div role="group" className="hv-layers" aria-label="Fondo del mapa">{backgrounds.map(({label,icon:Icon},index)=><button type="button" key={label} aria-pressed={index===baseIndex} onClick={()=>{setLayerNotice('');setBaseIndex(index)}}><Icon size={16} aria-hidden="true"/>{label}</button>)}</div>
+ {!trip&&(noPoint||!mapped.length)&&<p role="status" className="hv-layer-note">{noPoint?target?.name+' · Sin coordenadas verificadas.':'Sin puntos para esta búsqueda.'} Se muestra el distrito completo.</p>}
  {(layerNotice||baseIndex===1)&&<p role="status" className="hv-layer-note">{layerNotice||'Sentinel-2 · Imágenes de 2016. Para ubicar accesos actuales, consulta Calles.'}</p>}
  <div className={"vd-map"+(moveMap?" vd-map-moving":"")} ref={mount} aria-label="Mapa interactivo de servicios de Huayopata"/>{(!mapReady||!tilesReady)&&!mapError&&<div className="vd-map-loading" role="status">Preparando el mapa del valle…</div>}{mapError&&<div className="vd-map-recovery" role="status"><p>{mapError}</p><button onClick={()=>{setMapError("");setMapAttempt(v=>v+1)}}>Reintentar mapa ↻</button></div>}
  <div ref={detailRef} className="vd-detail" tabIndex={-1} aria-label={current?"Ficha de "+current.name:"Detalle del lugar"} aria-live="polite">{current?<><div className="vd-detail-head"><span className={"vd-list-icon vd-color-"+current.category}><Icon place={current}/></span><div><small>{current.kind}</small><h3>{current.name}</h3></div><button aria-label="Cerrar ficha" onClick={()=>{setSelected(null);selectionTrigger.current?.focus({preventScroll:window.innerWidth>760})}}><X size={18}/></button></div>{current.image&&<img className="vd-detail-photo" src={current.image} alt={"Imagen del capítulo "+current.name} loading="lazy"/>}<p>{current.description}</p>{current.topic&&<a className="vd-topic-link" href={sitePath("/descubre/"+current.topic)}>Explorar esta historia <ArrowUpRight size={17}/></a>}<div className="vd-place-facts"><div><span>UBICACIÓN</span><strong>{current.area}</strong><small>{current.lat!=null?`${current.lat.toFixed(5)}, ${current.lng?.toFixed(5)}`:current.contactOnly?"Contacto telefónico; sin marcador en el mapa":"Punto exacto por confirmar. Consulta con el establecimiento."}</small></div><div><span>{current.category==="emergencias"?"AL PEDIR AYUDA":"ANTES DE VISITAR"}</span><strong>{visitTip(current)}</strong><small>{current.category==="emergencias"?"Sigue las indicaciones del operador.":"Horario y disponibilidad no confirmados."}</small></div></div><div className="vd-detail-actions">{current.lat!=null&&mobileView!=="mapa"&&<button className="vd-show-on-map" onClick={()=>{setMobileView("mapa");requestAnimationFrame(()=>mount.current?.scrollIntoView({block:"start",behavior:"instant"}))}}><MapPin size={16} aria-hidden="true"/> Ver en el mapa</button>}{!current.contactOnly&&<a className="vd-primary" href={current.lat!=null?routeLink(current):searchLink(current)} target="_blank" rel="noreferrer"><Navigation size={16}/>{current.lat!=null?"Cómo llegar":"Buscar ubicación"}</a>}{current.phone&&<a href={"tel:"+current.phone}><Phone size={16}/> Llamar {current.phoneDisplay||current.phone}</a>}{current.whatsapp&&<a href={current.whatsapp} target="_blank" rel="noreferrer">WhatsApp ↗</a>}<button aria-pressed={saved.includes(current.id)} onClick={()=>toggle(current)}><Heart size={16}/>{saved.includes(current.id)?"Guardado":"Guardar"}</button></div><div className="vd-source"><span>Fuente: </span><a href={current.source} target="_blank" rel="noreferrer">{current.sourceLabel} <ExternalLink size={12}/></a><span> · {current.note}</span>{current.coordinateSource&&<a href={current.coordinateSource} target="_blank" rel="noreferrer"> Referencia cartográfica ↗</a>}{current.phoneSource&&<a href={current.phoneSource} target="_blank" rel="noreferrer"> Fuente del teléfono ↗</a>}</div></>:<div className="vd-map-invite"><MapPin/><div><h3>Selecciona un lugar</h3><p>Consulta cómo llegar y sus contactos disponibles.</p></div></div>}</div></div></div>
